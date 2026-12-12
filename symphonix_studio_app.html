@@ -1,0 +1,4887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b0e14" />
+  <meta name="description" content="Symphonix — Offline Acapella & Quartet Vocal Arranger, 88-Key 32nd-Note Piano Roll, and Live Choral Sheet Music Studio for PC, Android, and iOS." />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Symphonix" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23121622'/%3E%3Cpath d='M24 46V16l26-5v30' fill='none' stroke='%23f97316' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='18' cy='46' r='7' fill='%23fdba74'/%3E%3Ccircle cx='44' cy='41' r='7' fill='%23fdba74'/%3E%3C/svg%3E" />
+  <title>Symphonix — Acapella &amp; Quartet Arranger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-app: #0b0e14;
+      --bg-panel: #121622;
+      --bg-elevated: #181e2e;
+      --bg-hover: #21293e;
+      --border: #263047;
+      --border-strong: #374566;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent: #f97316;
+      --accent-soft: rgba(249, 115, 22, 0.18);
+      --sky: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --indigo: #6366f1;
+      --danger: #ef4444;
+      --radius-sm: 6px;
+      --radius-md: 9px;
+      --radius-lg: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-app);
+      color: var(--text-main);
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 12px;
+      user-select: none;
+    }
+
+    button, input, select, textarea {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .mono {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      z-index: 20;
+      flex-shrink: 0;
+    }
+
+    .brand-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.22), rgba(225, 29, 72, 0.18));
+      border: 1px solid rgba(249, 115, 22, 0.42);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #fdba74;
+      white-space: nowrap;
+    }
+
+    .bar-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 5px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .title-input {
+      width: 155px;
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 4px 6px;
+      outline: none;
+    }
+
+    .title-input:focus {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: var(--radius-sm);
+    }
+
+    select, input[type="number"], input[type="text"] {
+      background: #0f131d;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 4px 6px;
+      font-size: 11px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    select:focus, input[type="number"]:focus, input[type="text"]:focus {
+      border-color: var(--accent);
+    }
+
+    input[type="number"] {
+      width: 50px;
+      text-align: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 5px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.12s, border-color 0.12s, transform 0.08s;
+    }
+
+    .btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-xs {
+      padding: 3px 6px;
+      font-size: 10.5px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: #fb923c;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #ea580c;
+    }
+
+    .btn-play {
+      background: #15803d;
+      border-color: #22c55e;
+      color: #ffffff;
+      min-width: 34px;
+    }
+
+    .btn-play.playing {
+      background: #b45309;
+      border-color: #f59e0b;
+    }
+
+    .icon-btn {
+      min-width: 30px;
+      padding: 5px 7px;
+    }
+
+    .icon-btn-xs {
+      min-width: 27px;
+      padding: 4px 6px;
+    }
+
+    .btn-active-orange {
+      background: rgba(249, 115, 22, 0.24);
+      border-color: var(--accent);
+      color: #fdba74;
+    }
+
+    .btn-active-indigo {
+      background: rgba(99, 102, 241, 0.26);
+      border-color: var(--indigo);
+      color: #c7d2fe;
+    }
+
+    .pos-readout {
+      padding: 4px 8px;
+      background: #090c12;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: #4ade80;
+      font-weight: 800;
+      font-size: 11.5px;
+      letter-spacing: 0.04em;
+    }
+
+    .view-tabs {
+      display: flex;
+      background: #0c0f17;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .view-tab {
+      padding: 4px 9px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .view-tab.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .spacer {
+      flex: 1;
+      min-width: 4px;
+    }
+
+    .main-side-layout {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .side-channels-panel {
+      width: 205px;
+      min-width: 64px;
+      max-width: 340px;
+      background: var(--bg-panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      overflow: hidden;
+      z-index: 10;
+    }
+
+    .side-ch-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 6px;
+      border-bottom: 1px solid var(--border);
+      background: #0f131e;
+    }
+
+    .side-ch-title {
+      font-weight: 800;
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .side-channel-list {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 5px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .side-ch-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-left: 4px solid #f97316;
+      border-radius: var(--radius-md);
+      padding: 6px;
+      cursor: pointer;
+      transition: background 0.12s, border-color 0.12s;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .side-ch-card:hover {
+      background: var(--bg-hover);
+    }
+
+    .side-ch-card.active {
+      background: #1d263b;
+      border-color: var(--sky);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35);
+    }
+
+    .ch-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .ch-role-badge {
+      padding: 2px 5px;
+      border-radius: 4px;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 10px;
+      letter-spacing: 0.03em;
+      flex-shrink: 0;
+    }
+
+    .ch-name-col {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ch-name-line {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .ch-full-name {
+      font-weight: 700;
+      font-size: 11.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ch-rename-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      padding: 0 2px;
+      font-size: 10px;
+      cursor: pointer;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .ch-rename-btn:hover {
+      color: var(--sky);
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .ch-rename-input {
+      width: 100%;
+      background: #0b0e16;
+      color: var(--text-main);
+      border: 1px solid var(--sky);
+      border-radius: 4px;
+      padding: 1px 4px;
+      font-size: 11px;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .ch-sub-meta {
+      font-size: 9.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ch-ms-row {
+      display: flex;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .ms-mini {
+      width: 19px;
+      height: 19px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: #0e121b;
+      color: var(--text-muted);
+      font-size: 9.5px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ms-mini.mute-on {
+      background: rgba(239, 68, 68, 0.25);
+      border-color: var(--danger);
+      color: #fca5a5;
+    }
+
+    .ms-mini.solo-on {
+      background: rgba(245, 158, 11, 0.28);
+      border-color: var(--amber);
+      color: #fde047;
+    }
+
+    .ch-count-pill {
+      font-size: 9.5px;
+      color: var(--text-muted);
+      text-align: center;
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 4px;
+      padding: 1px 4px;
+    }
+
+    .ch-medium-controls,
+    .ch-full-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .ch-inst-select {
+      width: 100%;
+      font-size: 10.5px;
+      padding: 3px 5px;
+    }
+
+    .ch-vol-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .ch-vol-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .ch-mini-canvas-wrap {
+      width: 100%;
+      height: 24px;
+      background: #0b0e16;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .ch-mini-canvas-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .side-channels-panel.density-compact .ch-name-col,
+    .side-channels-panel.density-compact .ch-medium-controls,
+    .side-channels-panel.density-compact .ch-full-controls {
+      display: none;
+    }
+
+    .side-channels-panel.density-compact .ch-top-row {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .side-channels-panel.density-compact .ch-role-badge {
+      text-align: center;
+    }
+
+    .side-channels-panel.density-compact .ch-ms-row {
+      justify-content: center;
+    }
+
+    .side-channels-panel.density-medium .ch-full-controls,
+    .side-channels-panel.density-medium .ch-count-pill {
+      display: none;
+    }
+
+    .side-channels-panel.density-full .ch-count-pill {
+      display: none;
+    }
+
+    .vertical-resizer {
+      width: 5px;
+      background: var(--border);
+      cursor: col-resize;
+      flex-shrink: 0;
+      transition: background 0.15s;
+      touch-action: none;
+    }
+
+    .vertical-resizer:hover,
+    .vertical-resizer.dragging {
+      background: var(--accent);
+    }
+
+    .right-stage {
+      flex: 1;
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--bg-app);
+    }
+
+    .stage-pane {
+      display: none;
+      flex-direction: column;
+      min-height: 0;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .stage-pane.visible {
+      display: flex;
+    }
+
+    .roll-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 8px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .active-voice-pill {
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
+      background: #0d111a;
+      border: 1px solid var(--border-strong);
+      font-weight: 800;
+      font-size: 11px;
+    }
+
+    .tool-btn.active {
+      background: var(--sky);
+      border-color: #7dd3fc;
+      color: #082f49;
+    }
+
+    .roll-scroll-area {
+      flex: 1;
+      min-height: 0;
+      overflow: auto;
+      position: relative;
+      background: #0b0e14;
+      touch-action: none;
+    }
+
+    .roll-stage {
+      position: relative;
+    }
+
+    .sticky-corner {
+      position: sticky;
+      top: 0;
+      left: 0;
+      width: 68px;
+      height: 36px;
+      background: #141824;
+      border-right: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border-strong);
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .sticky-ruler {
+      position: sticky;
+      top: 0;
+      left: 68px;
+      height: 36px;
+      margin-top: -36px;
+      margin-left: 68px;
+      z-index: 12;
+      border-bottom: 1px solid var(--border-strong);
+      cursor: ew-resize;
+    }
+
+    .roll-body-row {
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .sticky-piano-keys {
+      position: sticky;
+      left: 0;
+      width: 68px;
+      flex-shrink: 0;
+      z-index: 11;
+      border-right: 1px solid var(--border-strong);
+      cursor: pointer;
+    }
+
+    #gridCanvas {
+      display: block;
+      cursor: cell;
+    }
+
+    .roll-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 10px;
+      background: #0e121c;
+      border-top: 1px solid var(--border);
+      font-size: 10.5px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .horizontal-resizer {
+      display: none;
+      height: 5px;
+      background: var(--border);
+      cursor: row-resize;
+      flex-shrink: 0;
+      touch-action: none;
+    }
+
+    .horizontal-resizer.visible {
+      display: block;
+    }
+
+    .horizontal-resizer:hover,
+    .horizontal-resizer.dragging {
+      background: var(--accent);
+    }
+
+    .sheet-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .sheet-scroll-wrap {
+      flex: 1;
+      min-height: 0;
+      overflow: auto;
+      padding: 14px;
+      background: #141926;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .sheet-paper {
+      width: 100%;
+      max-width: 1040px;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 8px;
+      padding: 20px 22px;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
+    }
+
+    .sheet-paper-header {
+      text-align: center;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 8px;
+    }
+
+    .sheet-paper-title {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .sheet-paper-meta {
+      font-size: 11.5px;
+      color: #475569;
+      margin-top: 3px;
+    }
+
+    .sheet-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 7px;
+    }
+
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .sheet-note-group {
+      cursor: pointer;
+    }
+
+    .sheet-note-group:hover .notehead-shape {
+      stroke: #0284c7;
+      stroke-width: 2.6;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 15, 0.76);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .modal-title {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .modal-section {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .modal-section-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: #fdba74;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .modal-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    textarea.abc-box {
+      width: 100%;
+      min-height: 130px;
+      background: #0b0e16;
+      color: #e2e8f0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px;
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      resize: vertical;
+    }
+
+    .shortcut-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 6px;
+    }
+
+    .shortcut-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 8px;
+      background: #0e131e;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 11px;
+    }
+
+    .kbd {
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: #1e293b;
+      border: 1px solid #475569;
+      color: #38bdf8;
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid var(--accent);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s, transform 0.18s;
+      z-index: 90;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .startup-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: radial-gradient(circle at 50% 25%, #171d2e 0%, #0b0e14 72%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+
+    .startup-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loading-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      max-width: 360px;
+      width: 100%;
+    }
+
+    .loading-logo-badge {
+      width: 62px;
+      height: 62px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.28), rgba(225, 29, 72, 0.24));
+      border: 1px solid rgba(249, 115, 22, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fdba74;
+      box-shadow: 0 12px 32px rgba(249, 115, 22, 0.22);
+      animation: pulseGlow 1.6s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); box-shadow: 0 12px 32px rgba(249, 115, 22, 0.22); }
+      50% { transform: scale(1.04); box-shadow: 0 16px 40px rgba(249, 115, 22, 0.38); }
+    }
+
+    .loading-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #f8fafc;
+    }
+
+    .loading-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: -8px;
+    }
+
+    .loading-bar-track {
+      width: 100%;
+      height: 6px;
+      background: #161c2b;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .loading-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f97316, #fb923c, #38bdf8);
+      border-radius: 999px;
+      transition: width 0.22s ease;
+    }
+
+    .loading-status {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-dim);
+    }
+
+    .chooser-card {
+      width: 100%;
+      max-width: 680px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .chooser-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .chooser-heading {
+      font-size: 18px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    .chooser-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .chooser-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 8px 12px;
+    }
+
+    .chooser-title-row label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .chooser-title-row input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #f8fafc;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 2px 4px;
+    }
+
+    .template-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+
+    .template-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: left;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .template-card:hover {
+      background: #1f273b;
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .template-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .template-badge {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      background: rgba(249, 115, 22, 0.18);
+      color: #fdba74;
+      border: 1px solid rgba(249, 115, 22, 0.35);
+    }
+
+    .template-card-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    .template-card-desc {
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+
+    .template-voices-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .t-pill {
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #fff;
+    }
+
+    .chooser-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 4px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        overflow: visible !important;
+      }
+      .top-bar, .side-channels-panel, .vertical-resizer, #paneRoll, #horizResizer, .sheet-toolbar, .modal-backdrop, .toast, .startup-overlay {
+        display: none !important;
+      }
+      .app-shell, .main-side-layout, .right-stage, #paneSheet, .sheet-scroll-wrap {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+      }
+      .sheet-paper {
+        box-shadow: none !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="loadingScreen" class="startup-overlay">
+    <div class="loading-box">
+      <div class="loading-logo-badge">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18V5l12-2v13"></path>
+          <circle cx="6" cy="18" r="3"></circle>
+          <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+      </div>
+      <div class="loading-title">Symphonix</div>
+      <div class="loading-sub">Acapella &amp; Quartet Vocal Arranger Studio</div>
+      <div class="loading-bar-track">
+        <div id="loadingBarFill" class="loading-bar-fill"></div>
+      </div>
+      <div id="loadingStatusText" class="loading-status">Initializing 88-key audio engine...</div>
+    </div>
+  </div>
+
+  <div id="projectChooserScreen" class="startup-overlay hidden">
+    <div class="chooser-card">
+      <div class="chooser-header">
+        <div>
+          <div class="chooser-heading">Start a New Arrangement</div>
+          <div class="chooser-desc">Choose an ensemble template to open a clean 88-key workspace. All voice names can be customized anytime.</div>
+        </div>
+        <span class="brand-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+          Symphonix
+        </span>
+      </div>
+
+      <div class="chooser-title-row">
+        <label for="chooserSongTitle">Project Name</label>
+        <input type="text" id="chooserSongTitle" value="Untitled Arrangement" placeholder="Enter song or arrangement title..." />
+      </div>
+
+      <div class="template-grid">
+        <button type="button" class="template-card" data-start-template="SATB">
+          <div class="template-card-top">
+            <span class="template-badge">CHOIR</span>
+            <span style="font-size:11px; color:var(--text-dim); font-weight:700;">5 Tracks</span>
+          </div>
+          <div class="template-card-title">SATB Project</div>
+          <div class="template-card-desc">Standard four-part mixed choir voicing plus vocal beatbox channel on an empty canvas.</div>
+          <div class="template-voices-pills">
+            <span class="t-pill" style="background:#f43f5e;">Soprano</span>
+            <span class="t-pill" style="background:#f59e0b;">Alto</span>
+            <span class="t-pill" style="background:#10b981;">Tenor</span>
+            <span class="t-pill" style="background:#3b82f6;">Bass</span>
+            <span class="t-pill" style="background:#a855f7;">Beatbox</span>
+          </div>
+        </button>
+
+        <button type="button" class="template-card" data-start-template="QUARTET">
+          <div class="template-card-top">
+            <span class="template-badge" style="background:rgba(56,189,248,0.16); color:#7dd3fc; border-color:rgba(56,189,248,0.35);">QUARTET</span>
+            <span style="font-size:11px; color:var(--text-dim); font-weight:700;">5 Tracks</span>
+          </div>
+          <div class="template-card-title">TLBB Project</div>
+          <div class="template-card-desc">Close-harmony barbershop &amp; vocal quartet voicing with 88-key piano accompaniment reference.</div>
+          <div class="template-voices-pills">
+            <span class="t-pill" style="background:#ec4899;">Tenor</span>
+            <span class="t-pill" style="background:#f97316;">Lead</span>
+            <span class="t-pill" style="background:#14b8a6;">Baritone</span>
+            <span class="t-pill" style="background:#6366f1;">Bass</span>
+            <span class="t-pill" style="background:#eab308;">Piano</span>
+          </div>
+        </button>
+
+        <button type="button" class="template-card" data-start-template="EMPTY">
+          <div class="template-card-top">
+            <span class="template-badge" style="background:rgba(34,197,94,0.16); color:#86efac; border-color:rgba(34,197,94,0.35);">BLANK</span>
+            <span style="font-size:11px; color:var(--text-dim); font-weight:700;">1+ Tracks</span>
+          </div>
+          <div class="template-card-title">Empty Project</div>
+          <div class="template-card-desc">Blank 88-key studio starting with a single renameable voice and no preset arrangement label.</div>
+          <div class="template-voices-pills">
+            <span class="t-pill" style="background:#f43f5e;">Voice 1</span>
+            <span class="t-pill" style="background:#334155;">+ Custom</span>
+          </div>
+        </button>
+      </div>
+
+      <div class="chooser-footer">
+        <span style="font-size:11px; color:var(--text-dim);">Offline Ready • PC, Android &amp; iOS</span>
+        <button type="button" class="btn btn-xs" id="btnResumeSaved" style="display:none;">Resume Last Session</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-pill">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+        Symphonix
+      </div>
+
+      <div class="bar-group">
+        <input type="text" id="songTitleInput" class="title-input" value="Untitled Arrangement" title="Song Title" />
+      </div>
+
+      <div class="bar-group">
+        <span style="color:var(--text-muted); font-size:10.5px; font-weight:700;">BPM</span>
+        <input type="number" id="bpmInput" min="40" max="240" value="104" title="Tempo (BPM)" />
+        <select id="timeSigSelect" title="Time Signature">
+          <option value="4/4" selected>4/4</option>
+          <option value="3/4">3/4</option>
+          <option value="6/8">6/8</option>
+          <option value="2/4">2/4</option>
+        </select>
+        <span style="color:var(--text-muted); font-size:10.5px; font-weight:700; margin-left:2px;">Bars</span>
+        <button class="btn btn-xs" id="btnBarDec" title="Remove Last Bar">−</button>
+        <span id="barCountBadge" class="mono" style="font-weight:800; padding:0 3px;">4</span>
+        <button class="btn btn-xs" id="btnBarInc" title="Add Bar">+</button>
+        <button class="btn btn-xs icon-btn-xs" id="btnSplitBar" title="Slice Region Anywhere at Playhead (Ctrl+B)" aria-label="Slice Region at Playhead">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><line x1="20" y1="4" x2="8.12" y2="15.88"></line><line x1="14.47" y1="14.48" x2="20" y2="20"></line><line x1="8.12" y1="8.12" x2="12" y2="12"></line></svg>
+        </button>
+      </div>
+
+      <div class="bar-group">
+        <span id="regionKeyBadge" style="color:#fdba74; font-size:10.5px; font-weight:800; padding:0 3px;" title="Active Region at Playhead">Key</span>
+        <select id="songKeySelect" title="Region Key & Scale (Applies to Region at Playhead)">
+          <option value="C_maj" selected>C Major</option>
+          <option value="G_maj">G Major</option>
+          <option value="D_maj">D Major</option>
+          <option value="A_maj">A Major</option>
+          <option value="E_maj">E Major</option>
+          <option value="B_maj">B Major</option>
+          <option value="Fs_maj">F# Major</option>
+          <option value="F_maj">F Major</option>
+          <option value="Bb_maj">Bb Major</option>
+          <option value="Eb_maj">Eb Major</option>
+          <option value="Ab_maj">Ab Major</option>
+          <option value="Db_maj">Db Major</option>
+          <option value="A_min">A Minor</option>
+          <option value="E_min">E Minor</option>
+          <option value="B_min">B Minor</option>
+          <option value="Fs_min">F# Minor</option>
+          <option value="Cs_min">C# Minor</option>
+          <option value="D_min">D Minor</option>
+          <option value="G_min">G Minor</option>
+          <option value="C_min">C Minor</option>
+          <option value="F_min">F Minor</option>
+          <option value="Bb_min">Bb Minor</option>
+        </select>
+        <button class="btn btn-xs" id="btnTransposeToKey" title="Transpose Notes in Active Region to New Key">Transpose ↕</button>
+      </div>
+
+      <div class="bar-group">
+        <button class="btn icon-btn" id="btnRewind" title="Rewind 1 Bar (R) • Shift+Click: Start" aria-label="Rewind">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5" stroke-width="2.4" stroke-linecap="round"></line></svg>
+        </button>
+        <button class="btn btn-play icon-btn" id="btnPlayPause" title="Play / Pause (Space)" aria-label="Play or Pause">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+        </button>
+        <button class="btn icon-btn" id="btnStop" title="Stop & Rewind (Enter)" aria-label="Stop">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"></rect></svg>
+        </button>
+        <button class="btn icon-btn btn-active-orange" id="btnLoop" title="Toggle Loop (L)" aria-label="Toggle Loop">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+        </button>
+        <div id="posReadout" class="pos-readout mono">01 : 1 : 00</div>
+      </div>
+
+      <div class="view-tabs" role="tablist">
+        <button class="view-tab active" data-view="roll" title="Tile Editor (F7)">Tiles</button>
+        <button class="view-tab" data-view="split" title="Tiles + Live Sheet Music (F8)">Tiles + Sheet</button>
+        <button class="view-tab" data-view="sheet" title="Full Choral Sheet Music (F9)">Sheet Music</button>
+      </div>
+
+      <div class="spacer"></div>
+
+      <div class="bar-group">
+        <button class="btn icon-btn" id="btnOpenChooser" title="New Project / Template Chooser" aria-label="New Project">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+        </button>
+        <button class="btn icon-btn" id="btnOpenImport" title="Import Sheet Music (MusicXML, MIDI, ABC)" aria-label="Import Sheet Music">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        </button>
+        <button class="btn btn-primary icon-btn" id="btnOpenExport" title="Export WAV / Project / Offline App" aria-label="Export or Save Offline App">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+        </button>
+        <button class="btn icon-btn" id="btnOpenKeys" title="Keyboard Shortcuts (?)" aria-label="Keyboard Shortcuts">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect><line x1="6" y1="8" x2="6.01" y2="8"></line><line x1="10" y1="8" x2="10.01" y2="8"></line><line x1="14" y1="8" x2="14.01" y2="8"></line><line x1="18" y1="8" x2="18.01" y2="8"></line><line x1="8" y1="12" x2="8.01" y2="12"></line><line x1="12" y1="12" x2="12.01" y2="12"></line><line x1="16" y1="12" x2="16.01" y2="12"></line><line x1="7" y1="16" x2="17" y2="16"></line></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="main-side-layout" id="mainSideLayout">
+      <aside class="side-channels-panel density-medium" id="sideChannelsPanel">
+        <div class="side-ch-header">
+          <span class="side-ch-title">Channels</span>
+          <div style="display:flex; gap:3px;">
+            <button class="btn btn-xs" id="btnAddVoice" title="Add Custom Voice Track">+ Voice</button>
+            <button class="btn btn-xs" id="btnToggleSideCh" title="Expand / Collapse Channels (Tab)">«</button>
+          </div>
+        </div>
+
+        <div class="side-channel-list" id="sideChannelList"></div>
+      </aside>
+
+      <div class="vertical-resizer" id="vertResizer" title="Drag to adjust Channels panel width"></div>
+
+      <main class="right-stage" id="rightStage">
+        <section class="stage-pane visible" id="paneRoll" style="flex:1;">
+          <div class="roll-toolbar">
+            <span id="activeVoiceBadge" class="active-voice-pill" style="color:#f43f5e;">SOP</span>
+
+            <div class="bar-group">
+              <button class="btn btn-xs icon-btn-xs tool-btn active" data-tool="draw" title="Draw & Drag-Length Tool (B)" aria-label="Draw Tool">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg>
+              </button>
+              <button class="btn btn-xs icon-btn-xs tool-btn" data-tool="select" title="Select / Marquee Tool (V)" aria-label="Select Tool">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="4 3"></rect></svg>
+              </button>
+              <button class="btn btn-xs icon-btn-xs tool-btn" data-tool="erase" title="Erase Tool (E)" aria-label="Erase Tool">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20H7L3 16c-.8-.8-.8-2 0-2.8L13.4 2.8c.8-.8 2-.8 2.8 0l5 5c.8.8.8 2 0 2.8L12 20"></path><path d="M6 11l7 7"></path></svg>
+              </button>
+              <button class="btn btn-xs icon-btn-xs tool-btn" data-tool="pan" title="Pan / Hand Tool (H)" aria-label="Pan Tool">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"></path><path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"></path><path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"></path><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path></svg>
+              </button>
+            </div>
+
+            <div class="bar-group">
+              <span style="color:var(--text-muted); font-size:10.5px; font-weight:700;">Grid</span>
+              <select id="snapSelect" title="Grid Snap Subdivision">
+                <option value="1">1/32</option>
+                <option value="2">1/16</option>
+                <option value="4" selected>1/8</option>
+                <option value="8">1/4</option>
+                <option value="16">1/2</option>
+                <option value="32">1/1</option>
+                <option value="0.5">Free</option>
+              </select>
+            </div>
+
+            <div class="bar-group">
+              <button class="btn btn-xs" id="btnDurDec" title="Shorten Selected / Default Length by 1/32 ([)">Len −</button>
+              <button class="btn btn-xs" id="btnDurInc" title="Lengthen Selected / Default Length by 1/32 (])">Len +</button>
+              <button class="btn btn-xs" id="btnOctDown" title="Transpose -1 Octave (Shift+Down)">-8va</button>
+              <button class="btn btn-xs" id="btnSemiDown" title="Transpose -1 Semitone (Down)">-1</button>
+              <button class="btn btn-xs" id="btnSemiUp" title="Transpose +1 Semitone (Up)">+1</button>
+              <button class="btn btn-xs" id="btnOctUp" title="Transpose +1 Octave (Shift+Up)">+8va</button>
+            </div>
+
+            <div class="bar-group">
+              <button class="btn btn-xs icon-btn-xs btn-active-indigo" id="btnGhost" title="Toggle Ghost Notes from Other Voices (G)" aria-label="Toggle Ghost Notes">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 10h.01"></path><path d="M15 10h.01"></path><path d="M12 2a8 8 0 0 0-8 8v12l3-3 2.5 2.5L12 19l2.5 2.5L17 19l3 3V10a8 8 0 0 0-8-8z"></path></svg>
+              </button>
+              <button class="btn btn-xs icon-btn-xs" id="btnUndo" title="Undo (Ctrl+Z)" aria-label="Undo">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"></path><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path></svg>
+              </button>
+              <button class="btn btn-xs icon-btn-xs" id="btnRedo" title="Redo (Ctrl+Y)" aria-label="Redo">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7v6h-6"></path><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"></path></svg>
+              </button>
+              <button class="btn btn-xs" id="btnSelectAll" title="Select All Notes in Voice (Ctrl+A)">All</button>
+              <span id="selectionBadge" style="font-size:10px; color:var(--text-muted); padding:0 3px;">0 sel</span>
+            </div>
+
+            <div class="bar-group">
+              <button class="btn btn-xs" id="btnZoomXOut" title="Zoom Out Horizontally (-)">X−</button>
+              <span id="zoomXLabel" class="mono" style="font-size:10px; color:var(--text-muted);">100%</span>
+              <button class="btn btn-xs" id="btnZoomXIn" title="Zoom In Horizontally (+)">X+</button>
+              <button class="btn btn-xs" id="btnZoomYOut" title="Zoom Out Vertically (Shift+-)">Y−</button>
+              <span id="zoomYLabel" class="mono" style="font-size:10px; color:var(--text-muted);">100%</span>
+              <button class="btn btn-xs" id="btnZoomYIn" title="Zoom In Vertically (Shift++)">Y+</button>
+              <button class="btn btn-xs" id="btnZoomFit" title="Fit Song Width">Fit</button>
+            </div>
+          </div>
+
+          <div class="roll-scroll-area" id="rollScrollArea">
+            <div class="roll-stage" id="rollStage">
+              <div class="sticky-corner">88 KEYS</div>
+              <canvas id="rulerCanvas" class="sticky-ruler"></canvas>
+              <div class="roll-body-row">
+                <canvas id="keysCanvas" class="sticky-piano-keys"></canvas>
+                <canvas id="gridCanvas"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="roll-status-bar">
+            <span id="statusLeft">88-Key Piano (A0–C8) • Drag green line to scrub • Slice anywhere with ✂ (Ctrl+B).</span>
+            <span id="statusRight" class="mono">32nd Grid • 4 Bars (4/4)</span>
+          </div>
+        </section>
+
+        <div class="horizontal-resizer" id="horizResizer" title="Drag to resize Tiles vs Sheet Music"></div>
+
+        <section class="stage-pane" id="paneSheet" style="flex:1;">
+          <div class="sheet-toolbar">
+            <span style="font-weight:800; color:#fdba74;">Live Choral Sheet Music</span>
+            <select id="sheetVoiceFilter" title="Filter Voices in Score">
+              <option value="ALL">All Voices (Grand Staff)</option>
+            </select>
+            <select id="arrangementTypeSelect" title="Score Arrangement Subtitle">
+              <option value="">Arrangement Label: None</option>
+              <option value="SATB Acapella Arrangement">SATB Acapella Arrangement</option>
+              <option value="TLBB Barbershop Quartet">TLBB Barbershop Quartet</option>
+              <option value="Vocal Acapella Arrangement">Vocal Acapella Arrangement</option>
+              <option value="Choral Arrangement">Choral Arrangement</option>
+              <option value="Duet / Trio Arrangement">Duet / Trio Arrangement</option>
+              <option value="Solo Vocal Arrangement">Solo Vocal Arrangement</option>
+            </select>
+            <button class="btn btn-xs" id="btnSheetZoomOut">Score −</button>
+            <span id="sheetZoomLabel" class="mono" style="font-size:10px; color:var(--text-muted);">100%</span>
+            <button class="btn btn-xs" id="btnSheetZoomIn">Score +</button>
+            <div class="spacer"></div>
+            <button class="btn btn-xs" id="btnExportXmlScore">Export .musicxml</button>
+            <button class="btn btn-xs" id="btnExportAbcScore">Export .abc</button>
+            <button class="btn btn-xs btn-primary" id="btnPrintScore">Print / Save PDF</button>
+          </div>
+
+          <div class="sheet-scroll-wrap" id="sheetScrollWrap">
+            <div class="sheet-paper" id="sheetPaper">
+              <div class="sheet-paper-header">
+                <div class="sheet-paper-title" id="sheetTitleDisplay">Untitled Arrangement</div>
+                <div class="sheet-paper-meta" id="sheetMetaDisplay">Key of C Major • ♩ = 104 BPM • 4/4 Time</div>
+                <div class="sheet-legend" id="sheetLegend"></div>
+              </div>
+              <div id="sheetSvgContainer"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="importModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="modal-title">Import Sheet Music (Offline)</span>
+        <button class="btn btn-xs" data-close-modal="importModal">✕</button>
+      </div>
+      <div class="modal-section">
+        <span class="modal-section-title">1. Import File (.musicxml, .xml, .mid, .midi, .abc)</span>
+        <input type="file" id="sheetFileInput" accept=".musicxml,.xml,.mid,.midi,.abc,.txt" />
+      </div>
+      <div class="modal-section">
+        <span class="modal-section-title">2. Or Paste ABC Notation</span>
+        <textarea id="abcPasteArea" class="abc-box">X:1
+T:Quartet Chorale Sample
+M:4/4
+L:1/8
+K:C
+V:1 name="Tenor"
+G4 A4 | B4 c4 | d4 c2 B2 | c8 |
+V:2 name="Lead"
+E4 F4 | G4 G4 | G4 F4 | E8 |
+V:3 name="Baritone"
+C4 C4 | D4 E4 | B,4 D4 | C8 |
+V:4 name="Bass"
+C,4 F,4 | G,4 E,4 | G,4 G,,4 | C,8 |</textarea>
+        <div class="modal-row">
+          <button class="btn btn-primary" id="btnParseAbc">Import ABC Score</button>
+          <button class="btn" id="btnLoadSampleAbc">Reset Sample ABC</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="exportModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="modal-title">Export Audio, Score &amp; Offline App</span>
+        <button class="btn btn-xs" data-close-modal="exportModal">✕</button>
+      </div>
+      <div class="modal-section">
+        <span class="modal-section-title">Offline Audio Mixdown</span>
+        <div class="modal-row">
+          <button class="btn btn-primary" id="btnExportWav">Render &amp; Download .WAV Audio</button>
+        </div>
+      </div>
+      <div class="modal-section">
+        <span class="modal-section-title">Project &amp; Sheet Music Files</span>
+        <div class="modal-row">
+          <button class="btn" id="btnSaveJson">Save Project (.json)</button>
+          <button class="btn" id="btnLoadJsonTrigger">Load Project (.json)</button>
+          <input type="file" id="jsonFileInput" accept=".json" style="display:none;" />
+          <button class="btn" id="btnExportXmlModal">Export .musicxml</button>
+          <button class="btn" id="btnExportAbcModal">Export .abc</button>
+        </div>
+      </div>
+      <div class="modal-section">
+        <span class="modal-section-title">Standalone Offline App (PC / Android / iOS)</span>
+        <p style="margin:0; font-size:11px; color:var(--text-muted);">
+          Download this self-contained HTML file to run Symphonix completely offline on Windows, macOS, Linux, Android, or iOS.
+        </p>
+        <div class="modal-row">
+          <button class="btn btn-primary" id="btnDownloadApp">Download Offline App (.html)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="keysModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="modal-title">PC Keyboard &amp; Touchpad Shortcuts</span>
+        <button class="btn btn-xs" data-close-modal="keysModal">✕</button>
+      </div>
+      <div class="shortcut-grid">
+        <div class="shortcut-item"><span>Play / Pause</span><span class="kbd">Space</span></div>
+        <div class="shortcut-item"><span>Rewind 1 Bar / Start</span><span class="kbd">R / Enter</span></div>
+        <div class="shortcut-item"><span>Slice Anywhere at Playhead</span><span class="kbd">Ctrl + B</span></div>
+        <div class="shortcut-item"><span>Draw / Select / Erase / Pan</span><span class="kbd">B / V / E / H</span></div>
+        <div class="shortcut-item"><span>Fine 1/64 Draw &amp; Resize</span><span class="kbd">Hold Alt</span></div>
+        <div class="shortcut-item"><span>Shorten / Lengthen 1/32</span><span class="kbd">[ / ]</span></div>
+        <div class="shortcut-item"><span>Undo / Redo</span><span class="kbd">Ctrl + Z / Y</span></div>
+        <div class="shortcut-item"><span>Copy / Cut / Paste</span><span class="kbd">Ctrl + C / X / V</span></div>
+        <div class="shortcut-item"><span>Duplicate / Select All</span><span class="kbd">Ctrl + D / A</span></div>
+        <div class="shortcut-item"><span>Pitch ±1 st / ±1 oct</span><span class="kbd">↑↓ / Shift+↑↓</span></div>
+        <div class="shortcut-item"><span>Nudge Timing 1/32</span><span class="kbd">← / →</span></div>
+        <div class="shortcut-item"><span>Ghost / Loop / Mute / Solo</span><span class="kbd">G / L / M / S</span></div>
+        <div class="shortcut-item"><span>Expand / Collapse Channels</span><span class="kbd">Tab</span></div>
+        <div class="shortcut-item"><span>Tiles / Split / Sheet View</span><span class="kbd">F7 / F8 / F9</span></div>
+        <div class="shortcut-item"><span>2D Pan Viewport</span><span class="kbd">2-Finger Scroll</span></div>
+        <div class="shortcut-item"><span>Zoom X / Zoom Y</span><span class="kbd">Ctrl / Alt + Wheel</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'symphonix_studio_v1';
+      // Standard 88-key grand piano range: A0 (MIDI 21) to C8 (MIDI 108)
+      const MIN_MIDI = 21;
+      const MAX_MIDI = 108;
+      const TOTAL_KEYS = MAX_MIDI - MIN_MIDI + 1;
+      const BEATBOX_NAMES = {
+        36: 'Vocal Kick',
+        37: 'Rim Click',
+        38: 'Lip Snare',
+        40: 'Throat Bass',
+        42: 'Closed Hat',
+        46: 'Open Hat',
+        49: 'Vocal Crash'
+      };
+
+      const SONG_KEYS = {
+        C_maj:  { label: 'C Major',  tonic: 0,  mode: 'maj', fifths: 0,  useFlats: false },
+        G_maj:  { label: 'G Major',  tonic: 7,  mode: 'maj', fifths: 1,  useFlats: false },
+        D_maj:  { label: 'D Major',  tonic: 2,  mode: 'maj', fifths: 2,  useFlats: false },
+        A_maj:  { label: 'A Major',  tonic: 9,  mode: 'maj', fifths: 3,  useFlats: false },
+        E_maj:  { label: 'E Major',  tonic: 4,  mode: 'maj', fifths: 4,  useFlats: false },
+        B_maj:  { label: 'B Major',  tonic: 11, mode: 'maj', fifths: 5,  useFlats: false },
+        Fs_maj: { label: 'F# Major', tonic: 6,  mode: 'maj', fifths: 6,  useFlats: false },
+        F_maj:  { label: 'F Major',  tonic: 5,  mode: 'maj', fifths: -1, useFlats: true  },
+        Bb_maj: { label: 'Bb Major', tonic: 10, mode: 'maj', fifths: -2, useFlats: true  },
+        Eb_maj: { label: 'Eb Major', tonic: 3,  mode: 'maj', fifths: -3, useFlats: true  },
+        Ab_maj: { label: 'Ab Major', tonic: 8,  mode: 'maj', fifths: -4, useFlats: true  },
+        Db_maj: { label: 'Db Major', tonic: 1,  mode: 'maj', fifths: -5, useFlats: true  },
+        A_min:  { label: 'A Minor',  tonic: 9,  mode: 'min', fifths: 0,  useFlats: false },
+        E_min:  { label: 'E Minor',  tonic: 4,  mode: 'min', fifths: 1,  useFlats: false },
+        B_min:  { label: 'B Minor',  tonic: 11, mode: 'min', fifths: 2,  useFlats: false },
+        Fs_min: { label: 'F# Minor', tonic: 6,  mode: 'min', fifths: 3,  useFlats: false },
+        Cs_min: { label: 'C# Minor', tonic: 1,  mode: 'min', fifths: 4,  useFlats: false },
+        D_min:  { label: 'D Minor',  tonic: 2,  mode: 'min', fifths: -1, useFlats: true  },
+        G_min:  { label: 'G Minor',  tonic: 7,  mode: 'min', fifths: -2, useFlats: true  },
+        C_min:  { label: 'C Minor',  tonic: 0,  mode: 'min', fifths: -3, useFlats: true  },
+        F_min:  { label: 'F Minor',  tonic: 5,  mode: 'min', fifths: -4, useFlats: true  },
+        Bb_min: { label: 'Bb Minor', tonic: 10, mode: 'min', fifths: -5, useFlats: true  }
+      };
+
+      const MAJOR_INTERVALS = [0, 2, 4, 5, 7, 9, 11];
+      const MINOR_INTERVALS = [0, 2, 3, 5, 7, 8, 10];
+      const SHARP_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+      const FLAT_NAMES  = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
+
+      // Regions support arbitrary tick start/end boundaries (startTick, endTick, key)
+      // so users can slice anywhere within a bar or region.
+      const state = {
+        title: 'Untitled Arrangement',
+        arrangementType: '',
+        bpm: 104,
+        timeSig: '4/4',
+        bars: 4,
+        songKey: 'C_maj',
+        regions: [{ id: 'reg_1', startTick: 0, endTick: 128, key: 'C_maj' }],
+        ensembleType: 'SATB',
+        activeVoiceId: 'soprano',
+        voices: [],
+        notes: [],
+        selectedIds: new Set(),
+        clipboard: [],
+        undoStack: [],
+        redoStack: [],
+        tool: 'draw',
+        snap: 4,
+        defaultDuration: 4,
+        ghostEnabled: true,
+        loopEnabled: true,
+        isPlaying: false,
+        playheadTick: 0,
+        viewMode: 'roll',
+        splitTopRatio: 0.56,
+        sidePanelWidth: 205,
+        tickWidth: 16,
+        rowHeight: 20,
+        sheetZoom: 1,
+        sheetVoiceFilter: 'ALL'
+      };
+
+      let idCounter = 1;
+      function genId() {
+        return 'n_' + Date.now().toString(36) + '_' + (idCounter++);
+      }
+
+      const memoryStorage = new Map();
+      function safeGetStorage(key) {
+        try {
+          if (window.localStorage) return window.localStorage.getItem(key);
+        } catch (e) {}
+        return memoryStorage.get(key) || null;
+      }
+
+      function safeSetStorage(key, val) {
+        try {
+          if (window.localStorage) {
+            window.localStorage.setItem(key, val);
+            return;
+          }
+        } catch (e) {}
+        memoryStorage.set(key, val);
+      }
+
+      function getKeyDef(keyCode) {
+        return SONG_KEYS[keyCode || state.songKey] || SONG_KEYS.C_maj;
+      }
+
+      function formatTickPosition(tick) {
+        const tpb = getTicksPerBar();
+        const safeTick = Math.max(0, Math.min(getTotalTicks(), Number(tick) || 0));
+        const bar = Math.floor(safeTick / tpb) + 1;
+        const beat = Math.floor((safeTick % tpb) / 8) + 1;
+        const sub = Math.round(safeTick % 8);
+        return 'B' + bar + '.' + beat + (sub ? (':' + sub) : '');
+      }
+
+      function normalizeRegions() {
+        const totalTicks = Math.max(1, getTotalTicks());
+        if (!Array.isArray(state.regions) || !state.regions.length) {
+          state.regions = [{ id: 'reg_1', startTick: 0, endTick: totalTicks, key: state.songKey || 'C_maj' }];
+          return;
+        }
+        const sorted = state.regions
+          .map((r, i) => {
+            const hasTicks = r.startTick != null || r.endTick != null;
+            const rawStart = hasTicks ? Number(r.startTick) : (Number(r.startBar) || 0) * getTicksPerBar();
+            const rawEnd = hasTicks ? Number(r.endTick) : (Number(r.endBar) || state.bars) * getTicksPerBar();
+            return {
+              id: r.id || ('reg_' + (i + 1)),
+              startTick: Math.max(0, Math.min(totalTicks - 0.5, isNaN(rawStart) ? 0 : rawStart)),
+              endTick: Math.max(0.5, Math.min(totalTicks, isNaN(rawEnd) ? totalTicks : rawEnd)),
+              key: SONG_KEYS[r.key] ? r.key : (state.songKey || 'C_maj')
+            };
+          })
+          .sort((a, b) => a.startTick - b.startTick);
+
+        const cleaned = [];
+        let cursor = 0;
+        for (let i = 0; i < sorted.length; i++) {
+          const r = sorted[i];
+          if (r.endTick <= cursor + 0.01) continue;
+          const start = cursor;
+          const end = (i === sorted.length - 1) ? totalTicks : Math.max(start + 0.5, Math.min(totalTicks, r.endTick));
+          cleaned.push({ id: r.id, startTick: start, endTick: end, key: r.key });
+          cursor = end;
+          if (cursor >= totalTicks - 0.01) break;
+        }
+        if (!cleaned.length) {
+          cleaned.push({ id: 'reg_1', startTick: 0, endTick: totalTicks, key: state.songKey || 'C_maj' });
+        } else {
+          cleaned[cleaned.length - 1].endTick = totalTicks;
+        }
+        state.regions = cleaned;
+      }
+
+      function getRegionIndexAtTick(tick) {
+        normalizeRegions();
+        const totalTicks = getTotalTicks();
+        const t = Math.max(0, Math.min(totalTicks - 0.001, Number(tick) || 0));
+        const idx = state.regions.findIndex(r => t >= r.startTick - 0.0001 && t < r.endTick - 0.0001);
+        return idx >= 0 ? idx : Math.max(0, state.regions.length - 1);
+      }
+
+      function getRegionAtTick(tick) {
+        return state.regions[getRegionIndexAtTick(tick)] || state.regions[0];
+      }
+
+      function isPitchInKey(midi, keyCode) {
+        const kd = getKeyDef(keyCode);
+        const intervals = kd.mode === 'min' ? MINOR_INTERVALS : MAJOR_INTERVALS;
+        const pc = ((midi % 12) - kd.tonic + 12) % 12;
+        return intervals.includes(pc);
+      }
+
+      function isTonicPitch(midi, keyCode) {
+        const kd = getKeyDef(keyCode);
+        return (midi % 12) === kd.tonic;
+      }
+
+      function midiToName(midi, keyCode) {
+        const kd = getKeyDef(keyCode);
+        const names = kd.useFlats ? FLAT_NAMES : SHARP_NAMES;
+        const oct = Math.floor(midi / 12) - 1;
+        return names[midi % 12] + oct;
+      }
+
+      function isBlackKey(midi) {
+        return [1, 3, 6, 8, 10].includes(midi % 12);
+      }
+
+      function getTicksPerBar() {
+        switch (state.timeSig) {
+          case '3/4': return 24;
+          case '6/8': return 24;
+          case '2/4': return 16;
+          default: return 32;
+        }
+      }
+
+      function getTotalTicks() {
+        return Math.max(1, state.bars) * getTicksPerBar();
+      }
+
+      function formatDurationLabel(ticks) {
+        const clean = Math.round(ticks * 100) / 100;
+        const map = {
+          32: '1/1 Whole',
+          24: '1/2• Dotted Half',
+          16: '1/2 Half',
+          12: '1/4• Dotted Quarter',
+          8:  '1/4 Quarter',
+          6:  '1/8• Dotted Eighth',
+          4:  '1/8 Eighth',
+          3:  '1/16• Dotted 16th',
+          2:  '1/16 Sixteenth',
+          1:  '1/32 Thirty-Second',
+          0.5:'1/64 Sixty-Fourth'
+        };
+        return map[clean] || (clean + '/32 Custom');
+      }
+
+      function isDottedTicks(ticks) {
+        const r = Math.round(ticks * 100) / 100;
+        return r === 3 || r === 6 || r === 12 || r === 24 || r === 48;
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+      }
+
+      function createEnsembleVoices(type) {
+        if (type === 'QUARTET') {
+          return [
+            { id: 'q_tenor',    short: 'TEN',  name: 'Tenor',    range: 'F3–C5', color: '#ec4899', inst: 'vocal_aah', volume: 0.85, mute: false, solo: false },
+            { id: 'q_lead',     short: 'LEAD', name: 'Lead',     range: 'C3–G4', color: '#f97316', inst: 'vocal_aah', volume: 0.92, mute: false, solo: false },
+            { id: 'q_baritone', short: 'BARI', name: 'Baritone', range: 'G2–E4', color: '#14b8a6', inst: 'vocal_ooh', volume: 0.84, mute: false, solo: false },
+            { id: 'q_bass',     short: 'BASS', name: 'Bass',     range: 'C2–C4', color: '#6366f1', inst: 'vocal_doo', volume: 0.90, mute: false, solo: false },
+            { id: 'q_piano',    short: 'PNO',  name: 'Piano',    range: 'A0–C8', color: '#eab308', inst: 'piano',     volume: 0.65, mute: false, solo: false }
+          ];
+        }
+        if (type === 'EMPTY') {
+          return [
+            { id: 'voice_1', short: 'V1', name: 'Voice 1', range: 'A0–C8', color: '#f43f5e', inst: 'vocal_aah', volume: 0.86, mute: false, solo: false }
+          ];
+        }
+        return [
+          { id: 'soprano', short: 'SOP', name: 'Soprano', range: 'C4–A5', color: '#f43f5e', inst: 'vocal_aah', volume: 0.88, mute: false, solo: false },
+          { id: 'alto',    short: 'ALT', name: 'Alto',    range: 'G3–D5', color: '#f59e0b', inst: 'vocal_ooh', volume: 0.84, mute: false, solo: false },
+          { id: 'tenor',   short: 'TEN', name: 'Tenor',   range: 'C3–G4', color: '#10b981', inst: 'vocal_ooh', volume: 0.84, mute: false, solo: false },
+          { id: 'bass',    short: 'BAS', name: 'Bass',    range: 'E2–C4', color: '#3b82f6', inst: 'vocal_doo', volume: 0.90, mute: false, solo: false },
+          { id: 'beatbox', short: 'BBX', name: 'Beatbox', range: 'Perc',  color: '#a855f7', inst: 'beatbox',   volume: 0.82, mute: false, solo: false }
+        ];
+      }
+
+      function pushUndo() {
+        const snapshot = JSON.stringify({
+          bars: state.bars,
+          timeSig: state.timeSig,
+          songKey: state.songKey,
+          regions: state.regions,
+          voices: state.voices,
+          notes: state.notes
+        });
+        state.undoStack.push(snapshot);
+        if (state.undoStack.length > 60) state.undoStack.shift();
+        state.redoStack.length = 0;
+      }
+
+      function undo() {
+        if (!state.undoStack.length) {
+          showToast('Nothing to undo');
+          return;
+        }
+        state.redoStack.push(JSON.stringify({
+          bars: state.bars,
+          timeSig: state.timeSig,
+          songKey: state.songKey,
+          regions: state.regions,
+          voices: state.voices,
+          notes: state.notes
+        }));
+        const prev = JSON.parse(state.undoStack.pop());
+        state.bars = prev.bars;
+        state.timeSig = prev.timeSig;
+        state.songKey = prev.songKey;
+        state.regions = prev.regions || [{ id: 'reg_1', startTick: 0, endTick: state.bars * getTicksPerBar(), key: prev.songKey }];
+        state.voices = prev.voices;
+        state.notes = prev.notes;
+        state.selectedIds.clear();
+        normalizeRegions();
+        syncControlsFromState();
+        refreshAllViews();
+        saveProjectToStorage();
+        showToast('Undo');
+      }
+
+      function redo() {
+        if (!state.redoStack.length) {
+          showToast('Nothing to redo');
+          return;
+        }
+        state.undoStack.push(JSON.stringify({
+          bars: state.bars,
+          timeSig: state.timeSig,
+          songKey: state.songKey,
+          regions: state.regions,
+          voices: state.voices,
+          notes: state.notes
+        }));
+        const next = JSON.parse(state.redoStack.pop());
+        state.bars = next.bars;
+        state.timeSig = next.timeSig;
+        state.songKey = next.songKey;
+        state.regions = next.regions || [{ id: 'reg_1', startTick: 0, endTick: state.bars * getTicksPerBar(), key: next.songKey }];
+        state.voices = next.voices;
+        state.notes = next.notes;
+        state.selectedIds.clear();
+        normalizeRegions();
+        syncControlsFromState();
+        refreshAllViews();
+        saveProjectToStorage();
+        showToast('Redo');
+      }
+
+      function saveProjectToStorage() {
+        const payload = {
+          title: state.title,
+          arrangementType: state.arrangementType,
+          bpm: state.bpm,
+          timeSig: state.timeSig,
+          bars: state.bars,
+          songKey: state.songKey,
+          regions: state.regions,
+          ensembleType: state.ensembleType,
+          activeVoiceId: state.activeVoiceId,
+          voices: state.voices,
+          notes: state.notes
+        };
+        safeSetStorage(STORAGE_KEY, JSON.stringify(payload));
+      }
+
+      function loadProjectFromStorage() {
+        const raw = safeGetStorage(STORAGE_KEY);
+        if (!raw) return false;
+        try {
+          const data = JSON.parse(raw);
+          if (!Array.isArray(data.voices) || !data.voices.length) return false;
+          state.title = data.title || 'Untitled Arrangement';
+          state.arrangementType = typeof data.arrangementType === 'string' ? data.arrangementType : '';
+          state.bpm = Number(data.bpm) || 104;
+          state.timeSig = data.timeSig || '4/4';
+          state.bars = Math.max(1, Math.min(64, Number(data.bars) || 4));
+          state.songKey = SONG_KEYS[data.songKey] ? data.songKey : 'C_maj';
+          state.regions = Array.isArray(data.regions) && data.regions.length
+            ? data.regions
+            : [{ id: 'reg_1', startTick: 0, endTick: getTotalTicks(), key: state.songKey }];
+          normalizeRegions();
+          state.ensembleType = data.ensembleType || 'SATB';
+          state.voices = data.voices;
+          state.activeVoiceId = state.voices.some(v => v.id === data.activeVoiceId) ? data.activeVoiceId : state.voices[0].id;
+          state.notes = Array.isArray(data.notes) ? data.notes : [];
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function startEmptyProject(templateType, customTitle) {
+        stopPlayback(true);
+        state.title = (customTitle || '').trim() || 'Untitled Arrangement';
+        state.ensembleType = templateType;
+        state.arrangementType = templateType === 'SATB'
+          ? 'SATB Acapella Arrangement'
+          : (templateType === 'QUARTET' ? 'TLBB Barbershop Quartet' : '');
+        state.bpm = 104;
+        state.timeSig = '4/4';
+        state.bars = 4;
+        state.songKey = 'C_maj';
+        state.regions = [{ id: 'reg_1', startTick: 0, endTick: getTotalTicks(), key: 'C_maj' }];
+        state.voices = createEnsembleVoices(templateType);
+        state.activeVoiceId = state.voices[0].id;
+        state.notes = [];
+        state.selectedIds.clear();
+        state.undoStack.length = 0;
+        state.redoStack.length = 0;
+        state.playheadTick = 0;
+
+        syncControlsFromState();
+        refreshAllViews();
+        saveProjectToStorage();
+
+        const chooser = document.getElementById('projectChooserScreen');
+        if (chooser) chooser.classList.add('hidden');
+        const label = templateType === 'SATB' ? 'SATB' : (templateType === 'QUARTET' ? 'TLBB' : 'Empty');
+        showToast('Opened ' + label + ' Project');
+      }
+
+      function runStartupSequence() {
+        const loadingEl = document.getElementById('loadingScreen');
+        const fillEl = document.getElementById('loadingBarFill');
+        const statusEl = document.getElementById('loadingStatusText');
+        const chooserEl = document.getElementById('projectChooserScreen');
+        const resumeBtn = document.getElementById('btnResumeSaved');
+        const chooserTitle = document.getElementById('chooserSongTitle');
+
+        const hasSaved = Boolean(safeGetStorage(STORAGE_KEY));
+        if (resumeBtn) resumeBtn.style.display = hasSaved ? 'inline-flex' : 'none';
+        if (chooserTitle) chooserTitle.value = 'Untitled Arrangement';
+
+        const steps = [
+          { pct: 32, text: 'Loading 88-key 32nd-note piano roll...' },
+          { pct: 68, text: 'Preparing vocal formant & instrument synths...' },
+          { pct: 100, text: 'Ready!' }
+        ];
+        let idx = 0;
+        const timer = setInterval(() => {
+          if (idx < steps.length) {
+            if (fillEl) fillEl.style.width = steps[idx].pct + '%';
+            if (statusEl) statusEl.textContent = steps[idx].text;
+            idx++;
+          } else {
+            clearInterval(timer);
+            if (loadingEl) loadingEl.classList.add('hidden');
+            if (chooserEl) chooserEl.classList.remove('hidden');
+          }
+        }, 200);
+      }
+
+      class OfflineVocalSynth {
+        constructor() {
+          this.ctx = null;
+          this.noiseBuffer = null;
+        }
+
+        ensureContext() {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+          if (this.ctx && !this.noiseBuffer) {
+            this.noiseBuffer = this.createNoiseBuffer(this.ctx);
+          }
+          return this.ctx;
+        }
+
+        createNoiseBuffer(audioCtx) {
+          const len = audioCtx.sampleRate * 1.5;
+          const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+          return buf;
+        }
+
+        midiToFreq(midi) {
+          return 440 * Math.pow(2, (midi - 69) / 12);
+        }
+
+        triggerNote(audioCtx, noiseBuf, voice, midi, startTime, durationSec) {
+          if (!audioCtx) return;
+          const vol = Math.max(0, Math.min(1, voice.volume != null ? voice.volume : 0.85));
+          if (vol <= 0.001) return;
+
+          const inst = voice.inst || 'vocal_aah';
+          const dur = Math.max(0.05, durationSec);
+
+          if (inst === 'beatbox') {
+            this.triggerBeatbox(audioCtx, noiseBuf, midi, startTime, vol);
+            return;
+          }
+
+          const freq = this.midiToFreq(midi);
+          const master = audioCtx.createGain();
+          master.connect(audioCtx.destination);
+
+          if (inst === 'piano') {
+            const osc1 = audioCtx.createOscillator();
+            const osc2 = audioCtx.createOscillator();
+            const filter = audioCtx.createBiquadFilter();
+            osc1.type = 'triangle';
+            osc2.type = 'sine';
+            osc1.frequency.setValueAtTime(freq, startTime);
+            osc2.frequency.setValueAtTime(freq * 2, startTime);
+
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(Math.min(6000, freq * 6), startTime);
+            filter.frequency.exponentialRampToValueAtTime(Math.max(400, freq * 1.8), startTime + dur + 0.25);
+
+            const subGain = audioCtx.createGain();
+            subGain.gain.setValueAtTime(0.32, startTime);
+
+            osc1.connect(filter);
+            osc2.connect(subGain);
+            subGain.connect(filter);
+            filter.connect(master);
+
+            master.gain.setValueAtTime(0.0001, startTime);
+            master.gain.linearRampToValueAtTime(vol * 0.34, startTime + 0.012);
+            master.gain.exponentialRampToValueAtTime(Math.max(0.001, vol * 0.14), startTime + dur);
+            master.gain.exponentialRampToValueAtTime(0.0001, startTime + dur + 0.28);
+
+            osc1.start(startTime);
+            osc2.start(startTime);
+            osc1.stop(startTime + dur + 0.3);
+            osc2.stop(startTime + dur + 0.3);
+            return;
+          }
+
+          if (inst === 'acoustic_guitar' || inst === 'electric_guitar') {
+            const osc = audioCtx.createOscillator();
+            const filter = audioCtx.createBiquadFilter();
+            osc.type = inst === 'electric_guitar' ? 'sawtooth' : 'triangle';
+            osc.frequency.setValueAtTime(freq, startTime);
+
+            filter.type = 'lowpass';
+            filter.Q.setValueAtTime(inst === 'electric_guitar' ? 4.5 : 1.5, startTime);
+            filter.frequency.setValueAtTime(inst === 'electric_guitar' ? freq * 5.5 : freq * 4.2, startTime);
+            filter.frequency.exponentialRampToValueAtTime(Math.max(280, freq * 1.3), startTime + dur + 0.18);
+
+            osc.connect(filter);
+            filter.connect(master);
+
+            master.gain.setValueAtTime(0.0001, startTime);
+            master.gain.linearRampToValueAtTime(vol * 0.28, startTime + 0.01);
+            master.gain.exponentialRampToValueAtTime(Math.max(0.001, vol * 0.11), startTime + dur);
+            master.gain.exponentialRampToValueAtTime(0.0001, startTime + dur + 0.2);
+
+            osc.start(startTime);
+            osc.stop(startTime + dur + 0.22);
+            return;
+          }
+
+          const formants = {
+            vocal_ooh: [320, 800, 2300],
+            vocal_aah: [730, 1090, 2440],
+            vocal_mmm: [260, 1150, 2200],
+            vocal_doo: [340, 860, 2350]
+          }[inst] || [650, 1080, 2400];
+
+          const osc = audioCtx.createOscillator();
+          const vib = audioCtx.createOscillator();
+          const vibGain = audioCtx.createGain();
+          osc.type = inst === 'vocal_mmm' ? 'triangle' : 'sawtooth';
+          osc.frequency.setValueAtTime(freq, startTime);
+
+          vib.type = 'sine';
+          vib.frequency.setValueAtTime(5.2, startTime);
+          vibGain.gain.setValueAtTime(0, startTime);
+          vibGain.gain.linearRampToValueAtTime(freq * 0.006, startTime + Math.min(0.35, dur * 0.6));
+          vib.connect(vibGain);
+          vibGain.connect(osc.frequency);
+
+          const mix = audioCtx.createGain();
+          mix.gain.setValueAtTime(inst === 'vocal_mmm' ? 0.55 : 0.42, startTime);
+
+          formants.forEach((fFreq, idx) => {
+            const bp = audioCtx.createBiquadFilter();
+            bp.type = 'bandpass';
+            bp.frequency.setValueAtTime(inst === 'vocal_doo' && idx === 0 ? 680 : fFreq, startTime);
+            if (inst === 'vocal_doo' && idx === 0) {
+              bp.frequency.exponentialRampToValueAtTime(fFreq, startTime + 0.065);
+            }
+            bp.Q.setValueAtTime(idx === 0 ? 5.5 : 7.5, startTime);
+            const fg = audioCtx.createGain();
+            fg.gain.setValueAtTime(idx === 0 ? 1.0 : (idx === 1 ? 0.62 : 0.28), startTime);
+            osc.connect(bp);
+            bp.connect(fg);
+            fg.connect(mix);
+          });
+
+          mix.connect(master);
+
+          const attack = inst === 'vocal_doo' ? 0.015 : 0.04;
+          master.gain.setValueAtTime(0.0001, startTime);
+          master.gain.linearRampToValueAtTime(vol * 0.36, startTime + attack);
+          master.gain.setValueAtTime(vol * 0.32, startTime + Math.max(attack, dur - 0.03));
+          master.gain.exponentialRampToValueAtTime(0.0001, startTime + dur + 0.09);
+
+          osc.start(startTime);
+          vib.start(startTime);
+          osc.stop(startTime + dur + 0.11);
+          vib.stop(startTime + dur + 0.11);
+        }
+
+        triggerBeatbox(audioCtx, noiseBuf, midi, startTime, vol) {
+          const pc = midi % 12;
+          if (pc === 0 || pc === 4) {
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(pc === 4 ? 95 : 155, startTime);
+            osc.frequency.exponentialRampToValueAtTime(38, startTime + 0.16);
+            g.gain.setValueAtTime(vol * 0.65, startTime);
+            g.gain.exponentialRampToValueAtTime(0.001, startTime + 0.22);
+            osc.connect(g);
+            g.connect(audioCtx.destination);
+            osc.start(startTime);
+            osc.stop(startTime + 0.24);
+          } else if (pc === 2 || pc === 1) {
+            const src = audioCtx.createBufferSource();
+            src.buffer = noiseBuf;
+            const hp = audioCtx.createBiquadFilter();
+            hp.type = 'bandpass';
+            hp.frequency.setValueAtTime(pc === 1 ? 2600 : 1800, startTime);
+            const g = audioCtx.createGain();
+            g.gain.setValueAtTime(vol * 0.45, startTime);
+            g.gain.exponentialRampToValueAtTime(0.001, startTime + 0.14);
+            src.connect(hp);
+            hp.connect(g);
+            g.connect(audioCtx.destination);
+            src.start(startTime);
+            src.stop(startTime + 0.16);
+          } else {
+            const src = audioCtx.createBufferSource();
+            src.buffer = noiseBuf;
+            const hp = audioCtx.createBiquadFilter();
+            hp.type = 'highpass';
+            hp.frequency.setValueAtTime(6500, startTime);
+            const g = audioCtx.createGain();
+            const decay = pc === 10 || pc === 1 ? 0.22 : 0.055;
+            g.gain.setValueAtTime(vol * 0.3, startTime);
+            g.gain.exponentialRampToValueAtTime(0.001, startTime + decay);
+            src.connect(hp);
+            hp.connect(g);
+            g.connect(audioCtx.destination);
+            src.start(startTime);
+            src.stop(startTime + decay + 0.02);
+          }
+        }
+
+        previewNote(voice, midi, durationTicks = 4) {
+          const ctx = this.ensureContext();
+          if (!ctx) return;
+          const secPerTick = (60 / state.bpm) / 8;
+          this.triggerNote(ctx, this.noiseBuffer, voice, midi, ctx.currentTime, Math.max(0.14, durationTicks * secPerTick));
+        }
+      }
+
+      const synth = new OfflineVocalSynth();
+
+      let playbackRaf = null;
+      let lastFramePerf = 0;
+
+      function isVoiceAudible(voice) {
+        const anySolo = state.voices.some(v => v.solo);
+        if (anySolo) return Boolean(voice.solo);
+        return !voice.mute;
+      }
+
+      function togglePlayPause() {
+        if (state.isPlaying) {
+          pausePlayback();
+        } else {
+          startPlayback();
+        }
+      }
+
+      function startPlayback() {
+        synth.ensureContext();
+        if (state.playheadTick >= getTotalTicks()) state.playheadTick = 0;
+        state.isPlaying = true;
+        lastFramePerf = performance.now();
+        updateTransportUI();
+        playbackRaf = requestAnimationFrame(playbackStep);
+      }
+
+      function pausePlayback() {
+        state.isPlaying = false;
+        if (playbackRaf) cancelAnimationFrame(playbackRaf);
+        playbackRaf = null;
+        updateTransportUI();
+        drawAllCanvases();
+        updateSheetPlayhead();
+      }
+
+      function stopPlayback(resetToZero = true) {
+        state.isPlaying = false;
+        if (playbackRaf) cancelAnimationFrame(playbackRaf);
+        playbackRaf = null;
+        if (resetToZero) state.playheadTick = 0;
+        updateTransportUI();
+        drawAllCanvases();
+        updateSheetPlayhead();
+      }
+
+      function rewindPlayback(toStart = false) {
+        const tpb = getTicksPerBar();
+        if (toStart || state.playheadTick <= 0) {
+          state.playheadTick = 0;
+        } else {
+          const currentBarStart = Math.floor(state.playheadTick / tpb) * tpb;
+          state.playheadTick = (state.playheadTick - currentBarStart) > 1
+            ? currentBarStart
+            : Math.max(0, currentBarStart - tpb);
+        }
+        updateTransportUI();
+        drawAllCanvases();
+        updateSheetPlayhead();
+      }
+
+      function playbackStep(nowPerf) {
+        if (!state.isPlaying) return;
+        const dtSec = Math.min(0.1, (nowPerf - lastFramePerf) / 1000);
+        lastFramePerf = nowPerf;
+
+        const ticksPerSec = (state.bpm / 60) * 8;
+        const prevTick = state.playheadTick;
+        let nextTick = prevTick + dtSec * ticksPerSec;
+        const totalTicks = getTotalTicks();
+
+        scheduleNotesInRange(prevTick, nextTick);
+
+        if (nextTick >= totalTicks) {
+          if (state.loopEnabled) {
+            const overflow = nextTick - totalTicks;
+            scheduleNotesInRange(0, overflow);
+            nextTick = overflow;
+          } else {
+            state.playheadTick = 0;
+            pausePlayback();
+            return;
+          }
+        }
+
+        state.playheadTick = nextTick;
+        updateTransportUI();
+        drawAllCanvases();
+        updateSheetPlayhead();
+        playbackRaf = requestAnimationFrame(playbackStep);
+      }
+
+      function scheduleNotesInRange(fromTick, toTick) {
+        const ctx = synth.ctx;
+        if (!ctx) return;
+        const secPerTick = (60 / state.bpm) / 8;
+        const now = ctx.currentTime;
+
+        for (let i = 0; i < state.notes.length; i++) {
+          const n = state.notes[i];
+          if (n.start >= fromTick && n.start < toTick) {
+            const v = state.voices.find(x => x.id === n.voiceId);
+            if (!v || !isVoiceAudible(v)) continue;
+            const offsetSec = Math.max(0, (n.start - fromTick) * secPerTick);
+            synth.triggerNote(ctx, synth.noiseBuffer, v, n.midi, now + offsetSec, n.duration * secPerTick);
+          }
+        }
+      }
+
+      function updateTransportUI() {
+        const btn = document.getElementById('btnPlayPause');
+        if (btn) {
+          btn.classList.toggle('playing', state.isPlaying);
+          btn.innerHTML = state.isPlaying
+            ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>'
+            : '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>';
+        }
+        const loopBtn = document.getElementById('btnLoop');
+        if (loopBtn) {
+          loopBtn.classList.toggle('btn-active-orange', state.loopEnabled);
+        }
+        const tpb = getTicksPerBar();
+        const tickInt = Math.floor(state.playheadTick);
+        const bar = Math.floor(tickInt / tpb) + 1;
+        const rem = tickInt % tpb;
+        const beat = Math.floor(rem / 8) + 1;
+        const sub = rem % 8;
+        const readout = document.getElementById('posReadout');
+        if (readout) {
+          readout.textContent = String(bar).padStart(2, '0') + ' : ' + beat + ' : ' + String(sub).padStart(2, '0');
+        }
+        syncActiveRegionKeyUI();
+      }
+
+      let lastActiveRegionKey = 'C_maj';
+      function syncActiveRegionKeyUI() {
+        const regIdx = getRegionIndexAtTick(state.playheadTick);
+        const reg = state.regions[regIdx];
+        if (!reg) return;
+        const badge = document.getElementById('regionKeyBadge');
+        if (badge) {
+          badge.textContent = state.regions.length > 1
+            ? ('Reg ' + (regIdx + 1) + ' (' + formatTickPosition(reg.startTick) + '–' + formatTickPosition(reg.endTick) + ')')
+            : 'Key';
+        }
+        const keySel = document.getElementById('songKeySelect');
+        if (keySel && document.activeElement !== keySel && keySel.value !== reg.key) {
+          keySel.value = reg.key;
+        }
+        lastActiveRegionKey = reg.key;
+      }
+
+      // Slice any region at the exact playhead position (anywhere in any bar or region)
+      function splitAtPlayhead() {
+        normalizeRegions();
+        const totalTicks = getTotalTicks();
+        const step = state.snap && state.snap > 0 ? state.snap : 1;
+        const sliceTick = Math.max(0.5, Math.min(totalTicks - 0.5, Math.round(state.playheadTick / step) * step));
+
+        const regIdx = state.regions.findIndex(r => sliceTick > r.startTick + 0.01 && sliceTick < r.endTick - 0.01);
+        if (regIdx < 0) {
+          showToast('Move playhead inside a region (not right on a boundary) to slice');
+          return;
+        }
+
+        const targetReg = state.regions[regIdx];
+        pushUndo();
+
+        // Also slice any sustained note tiles crossing sliceTick
+        const straddling = state.notes.filter(n => n.start < sliceTick - 0.01 && (n.start + n.duration) > sliceTick + 0.01);
+        const newPieces = [];
+        straddling.forEach(n => {
+          const leftDur = Math.round((sliceTick - n.start) * 100) / 100;
+          const rightDur = Math.round((n.start + n.duration - sliceTick) * 100) / 100;
+          if (leftDur >= 0.5 && rightDur >= 0.5) {
+            n.duration = leftDur;
+            newPieces.push({
+              id: genId(),
+              voiceId: n.voiceId,
+              midi: n.midi,
+              start: sliceTick,
+              duration: rightDur,
+              lyric: n.lyric || ''
+            });
+          }
+        });
+        if (newPieces.length) state.notes.push(...newPieces);
+
+        const leftReg = {
+          id: targetReg.id,
+          startTick: targetReg.startTick,
+          endTick: sliceTick,
+          key: targetReg.key
+        };
+        const rightReg = {
+          id: 'reg_' + Date.now(),
+          startTick: sliceTick,
+          endTick: targetReg.endTick,
+          key: targetReg.key
+        };
+        state.regions.splice(regIdx, 1, leftReg, rightReg);
+        state.playheadTick = sliceTick;
+
+        syncControlsFromState();
+        refreshAllViews();
+        saveProjectToStorage();
+        showToast('Sliced at ' + formatTickPosition(sliceTick) + ' • Choose a new Key for Region ' + (regIdx + 2));
+      }
+
+      function renderSideChannels() {
+        const list = document.getElementById('sideChannelList');
+        const filterSel = document.getElementById('sheetVoiceFilter');
+        if (!list) return;
+
+        list.innerHTML = '';
+        if (filterSel) {
+          const prevVal = state.sheetVoiceFilter;
+          filterSel.innerHTML = '<option value="ALL">All Voices (Grand Staff)</option>';
+          state.voices.forEach(v => {
+            const opt = document.createElement('option');
+            opt.value = v.id;
+            opt.textContent = v.name + ' (' + v.short + ')';
+            filterSel.appendChild(opt);
+          });
+          filterSel.value = state.voices.some(v => v.id === prevVal) ? prevVal : 'ALL';
+        }
+
+        state.voices.forEach((voice, idx) => {
+          const count = state.notes.filter(n => n.voiceId === voice.id).length;
+          const card = document.createElement('div');
+          card.className = 'side-ch-card' + (voice.id === state.activeVoiceId ? ' active' : '');
+          card.style.borderLeftColor = voice.color;
+
+          card.innerHTML = `
+            <div class="ch-top-row">
+              <span class="ch-role-badge" style="background:${voice.color};">${escapeHtml(voice.short)}</span>
+              <div class="ch-name-col">
+                <div class="ch-name-line">
+                  <span class="ch-full-name" title="Double-click to rename">${escapeHtml(voice.name)}</span>
+                  <button type="button" class="ch-rename-btn" title="Rename Voice">✎</button>
+                </div>
+                <div class="ch-sub-meta">${escapeHtml(voice.range)} • ${count} note${count === 1 ? '' : 's'}</div>
+              </div>
+              <div class="ch-ms-row">
+                <button type="button" class="ms-mini ${voice.mute ? 'mute-on' : ''}" data-act="mute" title="Mute (M)">M</button>
+                <button type="button" class="ms-mini ${voice.solo ? 'solo-on' : ''}" data-act="solo" title="Solo (S)">S</button>
+              </div>
+            </div>
+            <div class="ch-count-pill">${count}</div>
+            <div class="ch-medium-controls">
+              <select class="ch-inst-select" title="Voice Formant / Instrument">
+                <option value="vocal_aah" ${voice.inst === 'vocal_aah' ? 'selected' : ''}>Vocal Aah</option>
+                <option value="vocal_ooh" ${voice.inst === 'vocal_ooh' ? 'selected' : ''}>Vocal Ooh</option>
+                <option value="vocal_mmm" ${voice.inst === 'vocal_mmm' ? 'selected' : ''}>Vocal Mmm</option>
+                <option value="vocal_doo" ${voice.inst === 'vocal_doo' ? 'selected' : ''}>Vocal Doo</option>
+                <option value="piano" ${voice.inst === 'piano' ? 'selected' : ''}>Grand Piano</option>
+                <option value="acoustic_guitar" ${voice.inst === 'acoustic_guitar' ? 'selected' : ''}>Acoustic Guitar</option>
+                <option value="electric_guitar" ${voice.inst === 'electric_guitar' ? 'selected' : ''}>Electric Guitar</option>
+                <option value="beatbox" ${voice.inst === 'beatbox' ? 'selected' : ''}>Vocal Beatbox</option>
+              </select>
+            </div>
+            <div class="ch-full-controls">
+              <div class="ch-vol-row">
+                <span>Vol</span>
+                <input type="range" min="0" max="100" value="${Math.round((voice.volume != null ? voice.volume : 0.85) * 100)}" />
+                ${state.voices.length > 1 ? '<button type="button" class="ms-mini" data-act="remove" title="Delete Voice">✕</button>' : ''}
+              </div>
+              <div class="ch-mini-canvas-wrap"><canvas width="180" height="24"></canvas></div>
+            </div>
+          `;
+
+          card.addEventListener('click', (e) => {
+            if (e.target.closest('button') || e.target.closest('select') || e.target.closest('input')) return;
+            state.activeVoiceId = voice.id;
+            state.selectedIds.clear();
+            renderSideChannels();
+            updateActiveVoiceBadge();
+            drawAllCanvases();
+          });
+
+          const nameSpan = card.querySelector('.ch-full-name');
+          const renameBtn = card.querySelector('.ch-rename-btn');
+          const startInlineRename = (e) => {
+            e.stopPropagation();
+            const nameLine = card.querySelector('.ch-name-line');
+            if (!nameLine) return;
+            const inp = document.createElement('input');
+            inp.type = 'text';
+            inp.className = 'ch-rename-input';
+            inp.value = voice.name;
+            nameLine.innerHTML = '';
+            nameLine.appendChild(inp);
+            inp.focus();
+            inp.select();
+
+            const commitRename = () => {
+              const cleaned = inp.value.trim();
+              if (cleaned) {
+                voice.name = cleaned;
+                voice.short = cleaned.replace(/[^a-zA-Z0-9]/g, '').slice(0, 4).toUpperCase() || ('V' + (idx + 1));
+                saveProjectToStorage();
+              }
+              renderSideChannels();
+              updateActiveVoiceBadge();
+              renderLiveSheetMusic();
+            };
+            inp.addEventListener('blur', commitRename);
+            inp.addEventListener('keydown', (ke) => {
+              if (ke.key === 'Enter') { ke.preventDefault(); inp.blur(); }
+              if (ke.key === 'Escape') { ke.preventDefault(); renderSideChannels(); }
+            });
+          };
+          if (nameSpan) nameSpan.addEventListener('dblclick', startInlineRename);
+          if (renameBtn) renameBtn.addEventListener('click', startInlineRename);
+
+          card.querySelector('[data-act="mute"]').addEventListener('click', (e) => {
+            e.stopPropagation();
+            voice.mute = !voice.mute;
+            renderSideChannels();
+            saveProjectToStorage();
+          });
+
+          card.querySelector('[data-act="solo"]').addEventListener('click', (e) => {
+            e.stopPropagation();
+            voice.solo = !voice.solo;
+            renderSideChannels();
+            saveProjectToStorage();
+          });
+
+          const instSel = card.querySelector('.ch-inst-select');
+          if (instSel) {
+            instSel.addEventListener('change', (e) => {
+              voice.inst = e.target.value;
+              if (voice.inst === 'beatbox') voice.range = 'Perc';
+              renderSideChannels();
+              drawAllCanvases();
+              saveProjectToStorage();
+            });
+          }
+
+          const volSlider = card.querySelector('input[type="range"]');
+          if (volSlider) {
+            volSlider.addEventListener('input', (e) => {
+              voice.volume = Number(e.target.value) / 100;
+              saveProjectToStorage();
+            });
+          }
+
+          const rmBtn = card.querySelector('[data-act="remove"]');
+          if (rmBtn) {
+            rmBtn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              if (state.voices.length <= 1) return;
+              pushUndo();
+              state.voices = state.voices.filter(v => v.id !== voice.id);
+              state.notes = state.notes.filter(n => n.voiceId !== voice.id);
+              if (state.activeVoiceId === voice.id) state.activeVoiceId = state.voices[0].id;
+              refreshAllViews();
+              saveProjectToStorage();
+            });
+          }
+
+          const miniCanvas = card.querySelector('canvas');
+          if (miniCanvas) drawMiniPreview(miniCanvas, voice);
+
+          list.appendChild(card);
+        });
+
+        updateActiveVoiceBadge();
+      }
+
+      function drawMiniPreview(canvas, voice) {
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+        const total = getTotalTicks();
+        const vNotes = state.notes.filter(n => n.voiceId === voice.id);
+        ctx.fillStyle = voice.color;
+        vNotes.forEach(n => {
+          const x = (n.start / total) * w;
+          const nw = Math.max(2, (n.duration / total) * w);
+          const normY = 1 - ((n.midi - MIN_MIDI) / Math.max(1, MAX_MIDI - MIN_MIDI));
+          const y = Math.max(2, Math.min(h - 4, normY * (h - 4)));
+          ctx.fillRect(x, y, nw, 2.5);
+        });
+      }
+
+      function updateActiveVoiceBadge() {
+        const badge = document.getElementById('activeVoiceBadge');
+        const v = state.voices.find(x => x.id === state.activeVoiceId) || state.voices[0];
+        if (badge && v) {
+          badge.textContent = v.short + ' • ' + v.name;
+          badge.style.color = v.color;
+          badge.style.borderColor = v.color;
+        }
+      }
+
+      function applySidePanelWidth(px) {
+        const panel = document.getElementById('sideChannelsPanel');
+        if (!panel) return;
+        const clamped = Math.max(64, Math.min(340, Math.round(px)));
+        state.sidePanelWidth = clamped;
+        panel.style.width = clamped + 'px';
+        panel.classList.remove('density-compact', 'density-medium', 'density-full');
+        if (clamped < 125) {
+          panel.classList.add('density-compact');
+        } else if (clamped < 245) {
+          panel.classList.add('density-medium');
+        } else {
+          panel.classList.add('density-full');
+        }
+        const toggleBtn = document.getElementById('btnToggleSideCh');
+        if (toggleBtn) toggleBtn.textContent = clamped < 125 ? '»' : '«';
+      }
+
+      function getCanvasMetrics() {
+        const totalTicks = getTotalTicks();
+        const gridW = Math.max(400, Math.ceil(totalTicks * state.tickWidth));
+        const gridH = TOTAL_KEYS * state.rowHeight;
+        return { totalTicks, gridW, gridH };
+      }
+
+      function resizeRollCanvases() {
+        const ruler = document.getElementById('rulerCanvas');
+        const keys = document.getElementById('keysCanvas');
+        const grid = document.getElementById('gridCanvas');
+        const stage = document.getElementById('rollStage');
+        if (!ruler || !keys || !grid || !stage) return;
+
+        const { gridW, gridH } = getCanvasMetrics();
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+
+        stage.style.width = (68 + gridW) + 'px';
+        stage.style.height = (36 + gridH) + 'px';
+
+        ruler.style.width = gridW + 'px';
+        ruler.style.height = '36px';
+        ruler.width = Math.round(gridW * dpr);
+        ruler.height = Math.round(36 * dpr);
+
+        keys.style.width = '68px';
+        keys.style.height = gridH + 'px';
+        keys.width = Math.round(68 * dpr);
+        keys.height = Math.round(gridH * dpr);
+
+        grid.style.width = gridW + 'px';
+        grid.style.height = gridH + 'px';
+        grid.width = Math.round(gridW * dpr);
+        grid.height = Math.round(gridH * dpr);
+
+        drawAllCanvases();
+      }
+
+      function drawAllCanvases() {
+        drawRulerCanvas();
+        drawKeysCanvas();
+        drawGridCanvas();
+      }
+
+      function drawRulerCanvas() {
+        const canvas = document.getElementById('rulerCanvas');
+        if (!canvas) return;
+        normalizeRegions();
+        const ctx = canvas.getContext('2d');
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        const { totalTicks, gridW } = getCanvasMetrics();
+        const tpb = getTicksPerBar();
+        const activeRegIdx = getRegionIndexAtTick(state.playheadTick);
+
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.fillStyle = '#141824';
+        ctx.fillRect(0, 0, gridW, 36);
+
+        const regColors = ['#f97316', '#38bdf8', '#a855f7', '#10b981', '#ec4899', '#eab308'];
+        state.regions.forEach((reg, idx) => {
+          const rx = reg.startTick * state.tickWidth;
+          const rw = (reg.endTick - reg.startTick) * state.tickWidth;
+          const col = regColors[idx % regColors.length];
+          const isActive = idx === activeRegIdx;
+          ctx.fillStyle = isActive ? hexToRgba(col, 0.28) : hexToRgba(col, 0.14);
+          ctx.fillRect(rx + 1, 1, Math.max(2, rw - 2), 14);
+          ctx.strokeStyle = isActive ? col : hexToRgba(col, 0.55);
+          ctx.lineWidth = isActive ? 1.4 : 1;
+          ctx.strokeRect(rx + 1, 1, Math.max(2, rw - 2), 14);
+
+          ctx.fillStyle = isActive ? '#ffffff' : '#cbd5e1';
+          ctx.font = '800 9.5px Manrope, sans-serif';
+          ctx.textBaseline = 'middle';
+          const kd = getKeyDef(reg.key);
+          const tag = 'Reg ' + (idx + 1) + ': ' + kd.label;
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(rx + 3, 1, Math.max(0, rw - 6), 14);
+          ctx.clip();
+          ctx.fillText(tag, rx + 6, 8.5);
+          ctx.restore();
+        });
+
+        ctx.font = '700 10.5px Manrope, sans-serif';
+        ctx.textBaseline = 'middle';
+
+        for (let t = 0; t <= totalTicks; t += 8) {
+          const x = t * state.tickWidth;
+          const isBar = (t % tpb) === 0;
+          ctx.strokeStyle = isBar ? '#475569' : '#263047';
+          ctx.lineWidth = isBar ? 1.5 : 1;
+          ctx.beginPath();
+          ctx.moveTo(x, isBar ? 16 : 24);
+          ctx.lineTo(x, 36);
+          ctx.stroke();
+
+          if (isBar && t < totalTicks) {
+            const barNum = Math.floor(t / tpb) + 1;
+            ctx.fillStyle = '#cbd5e1';
+            ctx.fillText('Bar ' + barNum, x + 5, 26);
+          }
+        }
+
+        const px = state.playheadTick * state.tickWidth;
+        ctx.fillStyle = '#22c55e';
+        ctx.beginPath();
+        ctx.moveTo(px - 6, 15);
+        ctx.lineTo(px + 6, 15);
+        ctx.lineTo(px, 26);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      function drawKeysCanvas() {
+        const canvas = document.getElementById('keysCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        const activeVoice = state.voices.find(v => v.id === state.activeVoiceId);
+        const isBeatbox = activeVoice && activeVoice.inst === 'beatbox';
+        const activeReg = getRegionAtTick(state.playheadTick);
+        const regKey = activeReg ? activeReg.key : state.songKey;
+
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.font = '700 10px Manrope, sans-serif';
+        ctx.textBaseline = 'middle';
+
+        for (let i = 0; i < TOTAL_KEYS; i++) {
+          const midi = MAX_MIDI - i;
+          const y = i * state.rowHeight;
+          const black = isBlackKey(midi);
+          const tonic = isTonicPitch(midi, regKey);
+
+          ctx.fillStyle = black ? '#171c2b' : '#e2e8f0';
+          ctx.fillRect(0, y, 68, state.rowHeight);
+
+          if (tonic && !isBeatbox) {
+            ctx.fillStyle = '#f97316';
+            ctx.fillRect(0, y, 4, state.rowHeight);
+          }
+
+          ctx.strokeStyle = '#334155';
+          ctx.lineWidth = 0.8;
+          ctx.beginPath();
+          ctx.moveTo(0, y + state.rowHeight);
+          ctx.lineTo(68, y + state.rowHeight);
+          ctx.stroke();
+
+          const label = isBeatbox && BEATBOX_NAMES[midi]
+            ? BEATBOX_NAMES[midi].slice(0, 9)
+            : midiToName(midi, regKey);
+
+          ctx.fillStyle = black ? '#94a3b8' : (tonic ? '#c2410c' : '#0f172a');
+          ctx.textAlign = 'right';
+          ctx.fillText(label, 62, y + state.rowHeight / 2);
+        }
+        ctx.restore();
+      }
+
+      function drawGridCanvas() {
+        const canvas = document.getElementById('gridCanvas');
+        if (!canvas) return;
+        normalizeRegions();
+        const ctx = canvas.getContext('2d');
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        const { totalTicks, gridW, gridH } = getCanvasMetrics();
+        const tpb = getTicksPerBar();
+
+        ctx.save();
+        ctx.scale(dpr, dpr);
+
+        state.regions.forEach(reg => {
+          const rx = reg.startTick * state.tickWidth;
+          const rw = (reg.endTick - reg.startTick) * state.tickWidth;
+          for (let i = 0; i < TOTAL_KEYS; i++) {
+            const midi = MAX_MIDI - i;
+            const y = i * state.rowHeight;
+            const black = isBlackKey(midi);
+            const inKey = isPitchInKey(midi, reg.key);
+
+            ctx.fillStyle = black
+              ? '#0c1018'
+              : (inKey ? '#121826' : '#0e131e');
+            ctx.fillRect(rx, y, rw, state.rowHeight);
+
+            if (isTonicPitch(midi, reg.key)) {
+              ctx.strokeStyle = 'rgba(249, 115, 22, 0.28)';
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(rx, y + state.rowHeight);
+              ctx.lineTo(rx + rw, y + state.rowHeight);
+              ctx.stroke();
+            } else {
+              ctx.strokeStyle = '#182032';
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(rx, y + state.rowHeight);
+              ctx.lineTo(rx + rw, y + state.rowHeight);
+              ctx.stroke();
+            }
+          }
+        });
+
+        for (let t = 0; t <= totalTicks; t += 1) {
+          const x = t * state.tickWidth;
+          const isBar = (t % tpb) === 0;
+          const isBeat = (t % 8) === 0;
+          const isEighth = (t % 4) === 0;
+          const isSixteenth = (t % 2) === 0;
+
+          if (!isSixteenth && state.tickWidth < 11) continue;
+          if (!isEighth && state.tickWidth < 6) continue;
+
+          ctx.strokeStyle = isBar
+            ? '#3b4a6b'
+            : isBeat
+              ? '#26324b'
+              : isEighth
+                ? '#1c2538'
+                : isSixteenth
+                  ? '#151c2c'
+                  : '#111724';
+          ctx.lineWidth = isBar ? 1.5 : 1;
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, gridH);
+          ctx.stroke();
+        }
+
+        for (let r = 1; r < state.regions.length; r++) {
+          const sx = state.regions[r].startTick * state.tickWidth;
+          ctx.save();
+          ctx.strokeStyle = '#f97316';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([5, 4]);
+          ctx.beginPath();
+          ctx.moveTo(sx, 0);
+          ctx.lineTo(sx, gridH);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        if (state.ghostEnabled) {
+          state.notes.forEach(n => {
+            if (n.voiceId === state.activeVoiceId) return;
+            const v = state.voices.find(x => x.id === n.voiceId);
+            if (!v || v.mute) return;
+            const row = MAX_MIDI - n.midi;
+            if (row < 0 || row >= TOTAL_KEYS) return;
+            const x = n.start * state.tickWidth;
+            const w = Math.max(4, n.duration * state.tickWidth - 1);
+            const y = row * state.rowHeight + 2;
+            const h = Math.max(6, state.rowHeight - 4);
+
+            ctx.fillStyle = hexToRgba(v.color, 0.16);
+            ctx.strokeStyle = hexToRgba(v.color, 0.38);
+            ctx.lineWidth = 1;
+            roundRectPath(ctx, x, y, w, h, 4);
+            ctx.fill();
+            ctx.stroke();
+          });
+        }
+
+        const activeVoice = state.voices.find(v => v.id === state.activeVoiceId);
+        const activeColor = activeVoice ? activeVoice.color : '#38bdf8';
+
+        ctx.font = '700 10px Manrope, sans-serif';
+        ctx.textBaseline = 'middle';
+
+        state.notes.forEach(n => {
+          if (n.voiceId !== state.activeVoiceId) return;
+          const row = MAX_MIDI - n.midi;
+          if (row < 0 || row >= TOTAL_KEYS) return;
+          const x = n.start * state.tickWidth;
+          const w = Math.max(5, n.duration * state.tickWidth - 1);
+          const y = row * state.rowHeight + 1.5;
+          const h = Math.max(7, state.rowHeight - 3);
+          const selected = state.selectedIds.has(n.id);
+          const dotted = isDottedTicks(n.duration);
+
+          ctx.fillStyle = selected ? '#38bdf8' : activeColor;
+          roundRectPath(ctx, x, y, w, h, 4);
+          ctx.fill();
+
+          ctx.strokeStyle = selected ? '#ffffff' : (dotted ? '#fde047' : 'rgba(255,255,255,0.45)');
+          ctx.lineWidth = selected ? 1.8 : 1.1;
+          ctx.stroke();
+
+          if (w > 22) {
+            ctx.fillStyle = selected ? '#082f49' : '#ffffff';
+            ctx.textAlign = 'left';
+            const noteReg = getRegionAtTick(n.start);
+            const lbl = midiToName(n.midi, noteReg && noteReg.key) + (dotted ? '•' : '') + (n.lyric ? ' "' + n.lyric + '"' : '');
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(x + 2, y, w - 4, h);
+            ctx.clip();
+            ctx.fillText(lbl, x + 5, y + h / 2);
+            ctx.restore();
+          }
+        });
+
+        if (dragState && dragState.mode === 'marquee') {
+          const rx = Math.min(dragState.startX, dragState.curX);
+          const ry = Math.min(dragState.startY, dragState.curY);
+          const rw = Math.abs(dragState.curX - dragState.startX);
+          const rh = Math.abs(dragState.curY - dragState.startY);
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.16)';
+          ctx.strokeStyle = '#38bdf8';
+          ctx.lineWidth = 1.2;
+          ctx.fillRect(rx, ry, rw, rh);
+          ctx.strokeRect(rx, ry, rw, rh);
+        }
+
+        // Draggable green playhead line across the grid
+        const playX = state.playheadTick * state.tickWidth;
+        const draggingPlayhead = dragState && dragState.mode === 'playhead';
+        ctx.save();
+        ctx.strokeStyle = draggingPlayhead ? '#86efac' : '#22c55e';
+        ctx.lineWidth = draggingPlayhead ? 3 : 2;
+        ctx.beginPath();
+        ctx.moveTo(playX, 0);
+        ctx.lineTo(playX, gridH);
+        ctx.stroke();
+
+        ctx.fillStyle = '#22c55e';
+        ctx.beginPath();
+        ctx.arc(playX, 10, draggingPlayhead ? 6 : 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.restore();
+      }
+
+      function roundRectPath(ctx, x, y, w, h, r) {
+        const rad = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + rad, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rad);
+        ctx.arcTo(x + w, y + h, x, y + h, rad);
+        ctx.arcTo(x, y + h, x, y, rad);
+        ctx.arcTo(x, y, x + w, y, rad);
+        ctx.closePath();
+      }
+
+      function hexToRgba(hex, alpha) {
+        const clean = (hex || '#38bdf8').replace('#', '');
+        const num = parseInt(clean.length === 3
+          ? clean.split('').map(c => c + c).join('')
+          : clean, 16);
+        const r = (num >> 16) & 255;
+        const g = (num >> 8) & 255;
+        const b = num & 255;
+        return 'rgba(' + r + ',' + g + ',' + b + ',' + alpha + ')';
+      }
+
+      let dragState = null;
+
+      function getStepSize(altKey) {
+        if (altKey) return 0.5;
+        return state.snap || 1;
+      }
+
+      function snapTick(rawTick, altKey) {
+        const step = getStepSize(altKey);
+        return Math.max(0, Math.round(rawTick / step) * step);
+      }
+
+      function isNearPlayheadLine(x) {
+        const playX = state.playheadTick * state.tickWidth;
+        return Math.abs(x - playX) <= 7;
+      }
+
+      function setPlayheadFromGridX(x, altKey) {
+        const rawTick = Math.max(0, Math.min(getTotalTicks(), x / state.tickWidth));
+        state.playheadTick = snapTick(rawTick, altKey);
+        updateTransportUI();
+        drawAllCanvases();
+        updateSheetPlayhead();
+      }
+
+      function hitTestNote(x, y) {
+        const activeNotes = state.notes.filter(n => n.voiceId === state.activeVoiceId);
+        for (let i = activeNotes.length - 1; i >= 0; i--) {
+          const n = activeNotes[i];
+          const row = MAX_MIDI - n.midi;
+          const ny = row * state.rowHeight;
+          if (y >= ny && y <= ny + state.rowHeight) {
+            const nx = n.start * state.tickWidth;
+            const nw = Math.max(6, n.duration * state.tickWidth);
+            if (x >= nx - 3 && x <= nx + nw + 3) {
+              const edgeZone = Math.min(8, nw * 0.28);
+              if (x <= nx + edgeZone) return { note: n, edge: 'left' };
+              if (x >= nx + nw - edgeZone) return { note: n, edge: 'right' };
+              return { note: n, edge: 'body' };
+            }
+          }
+        }
+        return null;
+      }
+
+      function setupCanvasEvents() {
+        const grid = document.getElementById('gridCanvas');
+        const ruler = document.getElementById('rulerCanvas');
+        const keys = document.getElementById('keysCanvas');
+        const scrollArea = document.getElementById('rollScrollArea');
+        if (!grid || !ruler || !keys || !scrollArea) return;
+
+        ruler.addEventListener('pointerdown', (e) => {
+          ruler.setPointerCapture(e.pointerId);
+          const rect = ruler.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          setPlayheadFromGridX(x, e.altKey);
+          dragState = { mode: 'playhead', source: 'ruler' };
+        });
+
+        ruler.addEventListener('pointermove', (e) => {
+          if (!dragState || dragState.mode !== 'playhead') return;
+          const rect = ruler.getBoundingClientRect();
+          setPlayheadFromGridX(e.clientX - rect.left, e.altKey);
+        });
+
+        const finishRulerPointer = (e) => {
+          if (dragState && dragState.mode === 'playhead' && dragState.source === 'ruler') {
+            try { ruler.releasePointerCapture(e.pointerId); } catch (err) {}
+            dragState = null;
+          }
+        };
+        ruler.addEventListener('pointerup', finishRulerPointer);
+        ruler.addEventListener('pointercancel', finishRulerPointer);
+
+        keys.addEventListener('pointerdown', (e) => {
+          const rect = keys.getBoundingClientRect();
+          const row = Math.floor((e.clientY - rect.top) / state.rowHeight);
+          const midi = Math.max(MIN_MIDI, Math.min(MAX_MIDI, MAX_MIDI - row));
+          const v = state.voices.find(x => x.id === state.activeVoiceId);
+          if (v) synth.previewNote(v, midi, 4);
+        });
+
+        grid.addEventListener('pointermove', (e) => {
+          const rect = grid.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+
+          if (!dragState) {
+            if (isNearPlayheadLine(x)) {
+              grid.style.cursor = 'ew-resize';
+              return;
+            }
+            if (state.tool === 'pan') {
+              grid.style.cursor = 'grab';
+              return;
+            }
+            if (state.tool === 'erase') {
+              grid.style.cursor = 'not-allowed';
+              return;
+            }
+            const hit = hitTestNote(x, y);
+            if (hit && (hit.edge === 'left' || hit.edge === 'right')) {
+              grid.style.cursor = 'ew-resize';
+            } else if (hit) {
+              grid.style.cursor = 'move';
+            } else {
+              grid.style.cursor = state.tool === 'select' ? 'crosshair' : 'cell';
+            }
+            return;
+          }
+
+          if (dragState.mode === 'playhead') {
+            setPlayheadFromGridX(x, e.altKey);
+            return;
+          }
+
+          if (dragState.mode === 'pan') {
+            scrollArea.scrollLeft = dragState.startScrollLeft - (e.clientX - dragState.clientX);
+            scrollArea.scrollTop = dragState.startScrollTop - (e.clientY - dragState.clientY);
+            return;
+          }
+
+          if (dragState.mode === 'erase') {
+            const hit = hitTestNote(x, y);
+            if (hit) {
+              state.notes = state.notes.filter(n => n.id !== hit.note.id);
+              state.selectedIds.delete(hit.note.id);
+              drawAllCanvases();
+              renderSideChannels();
+            }
+            return;
+          }
+
+          if (dragState.mode === 'marquee') {
+            dragState.curX = x;
+            dragState.curY = y;
+            const minX = Math.min(dragState.startX, x);
+            const maxX = Math.max(dragState.startX, x);
+            const minY = Math.min(dragState.startY, y);
+            const maxY = Math.max(dragState.startY, y);
+
+            state.selectedIds.clear();
+            state.notes.forEach(n => {
+              if (n.voiceId !== state.activeVoiceId) return;
+              const nx1 = n.start * state.tickWidth;
+              const nx2 = (n.start + n.duration) * state.tickWidth;
+              const row = MAX_MIDI - n.midi;
+              const ny1 = row * state.rowHeight;
+              const ny2 = ny1 + state.rowHeight;
+              if (nx2 >= minX && nx1 <= maxX && ny2 >= minY && ny1 <= maxY) {
+                state.selectedIds.add(n.id);
+              }
+            });
+            updateSelectionBadge();
+            drawAllCanvases();
+            return;
+          }
+
+          if (dragState.mode === 'draw_create') {
+            const step = e.altKey ? 0.5 : 1;
+            const curTick = Math.max(0, Math.round((x / state.tickWidth) / step) * step);
+            const delta = curTick - dragState.anchorTick;
+            const note = dragState.note;
+            if (Math.abs(delta) >= step) {
+              dragState.didDragLength = true;
+              if (delta >= 0) {
+                note.start = dragState.anchorTick;
+                note.duration = Math.max(step, Math.min(getTotalTicks() - note.start, delta));
+              } else {
+                note.start = Math.max(0, curTick);
+                note.duration = Math.max(step, dragState.anchorTick - note.start);
+              }
+              state.defaultDuration = note.duration;
+            }
+            const statusLeft = document.getElementById('statusLeft');
+            if (statusLeft) {
+              statusLeft.textContent = 'Drawing ' + midiToName(note.midi) + ' • Length: ' + note.duration + '/32 (' + formatDurationLabel(note.duration) + ')';
+            }
+            drawAllCanvases();
+            return;
+          }
+
+          if (dragState.mode === 'resize_right') {
+            const step = e.altKey ? 0.5 : 1;
+            const curTick = Math.round((x / state.tickWidth) / step) * step;
+            const deltaTicks = curTick - dragState.origEnd;
+            dragState.items.forEach(item => {
+              const newDur = Math.max(step, Math.min(getTotalTicks() - item.note.start, item.origDur + deltaTicks));
+              item.note.duration = newDur;
+              state.defaultDuration = newDur;
+            });
+            const primary = dragState.items[0].note;
+            const statusLeft = document.getElementById('statusLeft');
+            if (statusLeft) {
+              statusLeft.textContent = 'Resizing ' + midiToName(primary.midi) + ' • Length: ' + primary.duration + '/32 (' + formatDurationLabel(primary.duration) + ')';
+            }
+            drawAllCanvases();
+            return;
+          }
+
+          if (dragState.mode === 'resize_left') {
+            const step = e.altKey ? 0.5 : 1;
+            const curTick = Math.max(0, Math.round((x / state.tickWidth) / step) * step);
+            const deltaTicks = curTick - dragState.origStart;
+            dragState.items.forEach(item => {
+              const endTick = item.origStart + item.origDur;
+              const newStart = Math.max(0, Math.min(endTick - step, item.origStart + deltaTicks));
+              item.note.start = newStart;
+              item.note.duration = endTick - newStart;
+              state.defaultDuration = item.note.duration;
+            });
+            const primary = dragState.items[0].note;
+            const statusLeft = document.getElementById('statusLeft');
+            if (statusLeft) {
+              statusLeft.textContent = 'Resizing ' + midiToName(primary.midi) + ' • Length: ' + primary.duration + '/32 (' + formatDurationLabel(primary.duration) + ')';
+            }
+            drawAllCanvases();
+            return;
+          }
+
+          if (dragState.mode === 'move') {
+            const step = getStepSize(e.altKey);
+            const rawDeltaTick = (x - dragState.startX) / state.tickWidth;
+            const dTick = Math.round(rawDeltaTick / step) * step;
+            const dRow = Math.round((y - dragState.startY) / state.rowHeight);
+
+            dragState.items.forEach(item => {
+              const newStart = Math.max(0, Math.min(getTotalTicks() - item.note.duration, item.origStart + dTick));
+              const newMidi = Math.max(MIN_MIDI, Math.min(MAX_MIDI, item.origMidi - dRow));
+              if (item.note.id === dragState.primaryId && newMidi !== item.note.midi) {
+                const v = state.voices.find(vx => vx.id === state.activeVoiceId);
+                if (v) synth.previewNote(v, newMidi, 2);
+              }
+              item.note.start = newStart;
+              item.note.midi = newMidi;
+            });
+            drawAllCanvases();
+          }
+        });
+
+        grid.addEventListener('pointerdown', (e) => {
+          grid.setPointerCapture(e.pointerId);
+          const rect = grid.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+
+          if (e.button === 1 || state.tool === 'pan') {
+            dragState = {
+              mode: 'pan',
+              clientX: e.clientX,
+              clientY: e.clientY,
+              startScrollLeft: scrollArea.scrollLeft,
+              startScrollTop: scrollArea.scrollTop
+            };
+            grid.style.cursor = 'grabbing';
+            return;
+          }
+
+          if (isNearPlayheadLine(x)) {
+            setPlayheadFromGridX(x, e.altKey);
+            dragState = { mode: 'playhead', source: 'grid' };
+            return;
+          }
+
+          if (e.button === 2 || state.tool === 'erase') {
+            const hit = hitTestNote(x, y);
+            pushUndo();
+            if (hit) {
+              state.notes = state.notes.filter(n => n.id !== hit.note.id);
+              state.selectedIds.delete(hit.note.id);
+            }
+            dragState = { mode: 'erase' };
+            drawAllCanvases();
+            renderSideChannels();
+            return;
+          }
+
+          const hit = hitTestNote(x, y);
+
+          if (hit && (hit.edge === 'right' || hit.edge === 'left')) {
+            pushUndo();
+            if (!state.selectedIds.has(hit.note.id)) {
+              state.selectedIds.clear();
+              state.selectedIds.add(hit.note.id);
+              updateSelectionBadge();
+            }
+            const targets = state.notes.filter(n => state.selectedIds.has(n.id));
+            dragState = {
+              mode: hit.edge === 'right' ? 'resize_right' : 'resize_left',
+              origEnd: hit.note.start + hit.note.duration,
+              origStart: hit.note.start,
+              items: targets.map(n => ({ note: n, origStart: n.start, origDur: n.duration }))
+            };
+            drawAllCanvases();
+            return;
+          }
+
+          if (hit && hit.edge === 'body') {
+            if (e.shiftKey) {
+              if (state.selectedIds.has(hit.note.id)) state.selectedIds.delete(hit.note.id);
+              else state.selectedIds.add(hit.note.id);
+              updateSelectionBadge();
+              drawAllCanvases();
+              return;
+            }
+            pushUndo();
+            if (!state.selectedIds.has(hit.note.id)) {
+              state.selectedIds.clear();
+              state.selectedIds.add(hit.note.id);
+              updateSelectionBadge();
+            }
+            const v = state.voices.find(vx => vx.id === state.activeVoiceId);
+            if (v) synth.previewNote(v, hit.note.midi, hit.note.duration);
+            const targets = state.notes.filter(n => state.selectedIds.has(n.id));
+            dragState = {
+              mode: 'move',
+              primaryId: hit.note.id,
+              startX: x,
+              startY: y,
+              items: targets.map(n => ({ note: n, origStart: n.start, origMidi: n.midi }))
+            };
+            drawAllCanvases();
+            return;
+          }
+
+          if (state.tool === 'select') {
+            if (!e.shiftKey) state.selectedIds.clear();
+            updateSelectionBadge();
+            dragState = { mode: 'marquee', startX: x, startY: y, curX: x, curY: y };
+            drawAllCanvases();
+            return;
+          }
+
+          const row = Math.floor(y / state.rowHeight);
+          const midi = Math.max(MIN_MIDI, Math.min(MAX_MIDI, MAX_MIDI - row));
+          const step = getStepSize(e.altKey);
+          const startTick = Math.max(0, Math.min(getTotalTicks() - step, Math.floor((x / state.tickWidth) / step) * step));
+          const initialDur = Math.max(step, Math.min(getTotalTicks() - startTick, state.defaultDuration || step));
+
+          pushUndo();
+          const newNote = {
+            id: genId(),
+            voiceId: state.activeVoiceId,
+            midi,
+            start: startTick,
+            duration: initialDur,
+            lyric: ''
+          };
+          state.notes.push(newNote);
+          state.selectedIds.clear();
+          state.selectedIds.add(newNote.id);
+          updateSelectionBadge();
+
+          const v = state.voices.find(vx => vx.id === state.activeVoiceId);
+          if (v) synth.previewNote(v, midi, initialDur);
+
+          dragState = {
+            mode: 'draw_create',
+            note: newNote,
+            anchorTick: startTick,
+            didDragLength: false
+          };
+          drawAllCanvases();
+        });
+
+        const finishPointer = (e) => {
+          if (!dragState) return;
+          const wasPlayhead = dragState.mode === 'playhead';
+          try { grid.releasePointerCapture(e.pointerId); } catch (err) {}
+          dragState = null;
+          if (wasPlayhead) {
+            drawAllCanvases();
+            updateSheetPlayhead();
+            return;
+          }
+          renderSideChannels();
+          renderLiveSheetMusic();
+          saveProjectToStorage();
+        };
+
+        grid.addEventListener('pointerup', finishPointer);
+        grid.addEventListener('pointercancel', finishPointer);
+        grid.addEventListener('contextmenu', (e) => e.preventDefault());
+
+        scrollArea.addEventListener('wheel', (e) => {
+          if (e.ctrlKey || e.metaKey) {
+            e.preventDefault();
+            const rect = scrollArea.getBoundingClientRect();
+            const mouseX = e.clientX - rect.left + scrollArea.scrollLeft - 68;
+            const anchorTick = Math.max(0, mouseX / state.tickWidth);
+            const factor = e.deltaY < 0 ? 1.15 : 0.87;
+            setZoomX(state.tickWidth * factor);
+            scrollArea.scrollLeft = Math.max(0, anchorTick * state.tickWidth - (e.clientX - rect.left - 68));
+          } else if (e.altKey) {
+            e.preventDefault();
+            const factor = e.deltaY < 0 ? 1.12 : 0.89;
+            setZoomY(state.rowHeight * factor);
+          } else if (e.shiftKey) {
+            e.preventDefault();
+            scrollArea.scrollLeft += e.deltaY;
+          }
+        }, { passive: false });
+
+        let pinchDist = 0;
+        scrollArea.addEventListener('touchstart', (e) => {
+          if (e.touches.length === 2) {
+            const dx = e.touches[0].clientX - e.touches[1].clientX;
+            const dy = e.touches[0].clientY - e.touches[1].clientY;
+            pinchDist = Math.hypot(dx, dy);
+          }
+        }, { passive: true });
+
+        scrollArea.addEventListener('touchmove', (e) => {
+          if (e.touches.length === 2 && pinchDist > 0) {
+            e.preventDefault();
+            const dx = e.touches[0].clientX - e.touches[1].clientX;
+            const dy = e.touches[0].clientY - e.touches[1].clientY;
+            const newDist = Math.hypot(dx, dy);
+            const ratio = newDist / pinchDist;
+            pinchDist = newDist;
+            setZoomX(state.tickWidth * ratio);
+          }
+        }, { passive: false });
+      }
+
+      function setZoomX(newTickWidth) {
+        state.tickWidth = Math.max(5, Math.min(48, newTickWidth));
+        const lbl = document.getElementById('zoomXLabel');
+        if (lbl) lbl.textContent = Math.round((state.tickWidth / 16) * 100) + '%';
+        resizeRollCanvases();
+      }
+
+      function setZoomY(newRowHeight) {
+        state.rowHeight = Math.max(12, Math.min(36, Math.round(newRowHeight)));
+        const lbl = document.getElementById('zoomYLabel');
+        if (lbl) lbl.textContent = Math.round((state.rowHeight / 20) * 100) + '%';
+        resizeRollCanvases();
+      }
+
+      function fitZoomToViewport() {
+        const scrollArea = document.getElementById('rollScrollArea');
+        if (!scrollArea) return;
+        const availW = Math.max(300, scrollArea.clientWidth - 76);
+        setZoomX(availW / Math.max(1, getTotalTicks()));
+      }
+
+      function updateSelectionBadge() {
+        const badge = document.getElementById('selectionBadge');
+        if (badge) badge.textContent = state.selectedIds.size + ' sel';
+      }
+
+      function getSelectedNotes() {
+        return state.notes.filter(n => state.selectedIds.has(n.id));
+      }
+
+      function deleteSelectedNotes() {
+        const sel = getSelectedNotes();
+        if (!sel.length) return;
+        pushUndo();
+        state.notes = state.notes.filter(n => !state.selectedIds.has(n.id));
+        state.selectedIds.clear();
+        updateSelectionBadge();
+        refreshAllViews();
+        saveProjectToStorage();
+      }
+
+      function copySelectedNotes() {
+        const sel = getSelectedNotes();
+        if (!sel.length) {
+          showToast('Select notes first');
+          return;
+        }
+        const minStart = Math.min(...sel.map(n => n.start));
+        state.clipboard = sel.map(n => ({
+          midi: n.midi,
+          offset: n.start - minStart,
+          duration: n.duration,
+          lyric: n.lyric || ''
+        }));
+        showToast('Copied ' + sel.length + ' note' + (sel.length === 1 ? '' : 's'));
+      }
+
+      function cutSelectedNotes() {
+        copySelectedNotes();
+        deleteSelectedNotes();
+      }
+
+      function pasteClipboardNotes() {
+        if (!state.clipboard.length) {
+          showToast('Clipboard is empty');
+          return;
+        }
+        pushUndo();
+        const baseTick = snapTick(state.playheadTick, false);
+        state.selectedIds.clear();
+        state.clipboard.forEach(item => {
+          const start = Math.min(getTotalTicks() - 1, baseTick + item.offset);
+          const id = genId();
+          state.notes.push({
+            id,
+            voiceId: state.activeVoiceId,
+            midi: item.midi,
+            start,
+            duration: item.duration,
+            lyric: item.lyric
+          });
+          state.selectedIds.add(id);
+        });
+        updateSelectionBadge();
+        refreshAllViews();
+        saveProjectToStorage();
+        showToast('Pasted ' + state.clipboard.length + ' note' + (state.clipboard.length === 1 ? '' : 's'));
+      }
+
+      function duplicateSelectedNotes() {
+        const sel = getSelectedNotes();
+        if (!sel.length) return;
+        pushUndo();
+        const minStart = Math.min(...sel.map(n => n.start));
+        const maxEnd = Math.max(...sel.map(n => n.start + n.duration));
+        const span = Math.max(1, maxEnd - minStart);
+        state.selectedIds.clear();
+        sel.forEach(n => {
+          const id = genId();
+          state.notes.push({
+            id,
+            voiceId: n.voiceId,
+            midi: n.midi,
+            start: Math.min(getTotalTicks() - 1, n.start + span),
+            duration: n.duration,
+            lyric: n.lyric || ''
+          });
+          state.selectedIds.add(id);
+        });
+        updateSelectionBadge();
+        refreshAllViews();
+        saveProjectToStorage();
+      }
+
+      function transposeNotes(semis, onlySelected = true) {
+        const targets = onlySelected && state.selectedIds.size > 0
+          ? getSelectedNotes()
+          : state.notes.filter(n => n.voiceId === state.activeVoiceId);
+        if (!targets.length) return;
+        pushUndo();
+        targets.forEach(n => {
+          n.midi = Math.max(MIN_MIDI, Math.min(MAX_MIDI, n.midi + semis));
+        });
+        refreshAllViews();
+        saveProjectToStorage();
+      }
+
+      function adjustDuration(deltaTicks) {
+        const sel = getSelectedNotes();
+        if (sel.length > 0) {
+          pushUndo();
+          sel.forEach(n => {
+            n.duration = Math.max(0.5, Math.min(getTotalTicks() - n.start, n.duration + deltaTicks));
+            state.defaultDuration = n.duration;
+          });
+          refreshAllViews();
+          saveProjectToStorage();
+        } else {
+          state.defaultDuration = Math.max(0.5, Math.min(32, (state.defaultDuration || 4) + deltaTicks));
+          showToast('Default draw length: ' + state.defaultDuration + '/32');
+        }
+      }
+
+      function nudgeSelectedTiming(deltaTicks) {
+        const sel = getSelectedNotes();
+        if (!sel.length) return;
+        pushUndo();
+        sel.forEach(n => {
+          n.start = Math.max(0, Math.min(getTotalTicks() - n.duration, n.start + deltaTicks));
+        });
+        refreshAllViews();
+        saveProjectToStorage();
+      }
+
+      function midiToDiatonicStep(midi, keyCode) {
+        const kd = getKeyDef(keyCode);
+        const oct = Math.floor(midi / 12) - 1;
+        const pc = midi % 12;
+        const sharpMap = [0, 0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 6];
+        const flatMap  = [0, 1, 1, 2, 2, 3, 4, 4, 5, 5, 6, 6];
+        const stepInOct = kd.useFlats ? flatMap[pc] : sharpMap[pc];
+        return oct * 7 + stepInOct;
+      }
+
+      function renderKeySignatureMarks(svgParts, xStart, fifths, trebleTopY, bassTopY, trebleBottomStep, bassBottomStep, stepPx) {
+        const sharpStepsTreble = [38, 35, 39, 36, 33, 37];
+        const flatStepsTreble  = [34, 37, 33, 36, 32, 35];
+        const sharpStepsBass   = [24, 21, 25, 22, 19, 23];
+        const flatStepsBass    = [20, 23, 19, 22, 18, 21];
+        const countAcc = Math.abs(fifths || 0);
+        const sym = (fifths || 0) >= 0 ? '♯' : '♭';
+        for (let k = 0; k < countAcc; k++) {
+          const kx = xStart + k * 8.5;
+          const tStep = (fifths || 0) >= 0 ? sharpStepsTreble[k] : flatStepsTreble[k];
+          const bStep = (fifths || 0) >= 0 ? sharpStepsBass[k] : flatStepsBass[k];
+          const ty = (trebleTopY + 36) - (tStep - trebleBottomStep) * stepPx;
+          const by = (bassTopY + 36) - (bStep - bassBottomStep) * stepPx;
+          svgParts.push(`<text x="${kx}" y="${ty + 4}" font-size="12.5" font-weight="700" fill="#0f172a">${sym}</text>`);
+          svgParts.push(`<text x="${kx}" y="${by + 4}" font-size="12.5" font-weight="700" fill="#0f172a">${sym}</text>`);
+        }
+        return countAcc * 8.5;
+      }
+
+      function renderLiveSheetMusic() {
+        const container = document.getElementById('sheetSvgContainer');
+        const titleDisp = document.getElementById('sheetTitleDisplay');
+        const metaDisp = document.getElementById('sheetMetaDisplay');
+        const legendEl = document.getElementById('sheetLegend');
+        if (!container) return;
+        normalizeRegions();
+
+        const firstReg = state.regions[0];
+        const kd = getKeyDef(firstReg ? firstReg.key : state.songKey);
+        if (titleDisp) titleDisp.textContent = state.title || 'Untitled Arrangement';
+        if (metaDisp) {
+          const prefix = state.arrangementType ? (state.arrangementType + ' • ') : '';
+          const keySummary = state.regions.length > 1
+            ? state.regions.map((r, i) => 'Reg ' + (i + 1) + ': ' + getKeyDef(r.key).label).join(' → ')
+            : ('Key of ' + kd.label);
+          metaDisp.textContent = prefix + keySummary + ' • ♩ = ' + state.bpm + ' BPM • ' + state.timeSig + ' Time';
+        }
+
+        const visibleVoices = state.sheetVoiceFilter === 'ALL'
+          ? state.voices
+          : state.voices.filter(v => v.id === state.sheetVoiceFilter);
+
+        if (legendEl) {
+          legendEl.innerHTML = visibleVoices.map(v =>
+            `<span class="legend-chip"><span class="legend-dot" style="background:${v.color};"></span>${escapeHtml(v.name)} (${escapeHtml(v.short)})</span>`
+          ).join('');
+        }
+
+        const tpb = getTicksPerBar();
+        const barsPerSystem = 2;
+        const systems = Math.max(1, Math.ceil(state.bars / barsPerSystem));
+        const sysHeight = 230;
+        const leftMargin = 72;
+        const keySigWidth = Math.abs(kd.fifths) * 9.5 + 18;
+        const usableWidth = 980 - leftMargin - keySigWidth - 16;
+        const barWidth = usableWidth / barsPerSystem;
+        const svgW = 980;
+        const svgH = systems * sysHeight + 36;
+
+        const trebleBottomStep = 30;
+        const bassBottomStep = 18;
+        const stepPx = 4.5;
+
+        const svgParts = [`<svg id="choralScoreSvg" viewBox="0 0 ${svgW} ${svgH}" style="width:${Math.round(state.sheetZoom * 100)}%; height:auto; display:block; margin:0 auto;">`];
+
+        for (let s = 0; s < systems; s++) {
+          const topY = 30 + s * sysHeight;
+          const trebleTopY = topY + 38;
+          const bassTopY = topY + 128;
+
+          svgParts.push(`<line x1="${leftMargin}" y1="${trebleTopY}" x2="${leftMargin}" y2="${bassTopY + 36}" stroke="#0f172a" stroke-width="2" />`);
+          svgParts.push(`<text x="${leftMargin - 12}" y="${trebleTopY + 32}" font-size="40" font-family="Georgia, serif" fill="#0f172a" text-anchor="end">𝄞</text>`);
+          svgParts.push(`<text x="${leftMargin - 12}" y="${bassTopY + 30}" font-size="34" font-family="Georgia, serif" fill="#0f172a" text-anchor="end">𝄢</text>`);
+
+          for (let l = 0; l < 5; l++) {
+            const ty = trebleTopY + l * 9;
+            const by = bassTopY + l * 9;
+            svgParts.push(`<line x1="${leftMargin}" y1="${ty}" x2="${svgW - 14}" y2="${ty}" stroke="#334155" stroke-width="1" />`);
+            svgParts.push(`<line x1="${leftMargin}" y1="${by}" x2="${svgW - 14}" y2="${by}" stroke="#334155" stroke-width="1" />`);
+          }
+
+          renderKeySignatureMarks(svgParts, leftMargin + 8, kd.fifths, trebleTopY, bassTopY, trebleBottomStep, bassBottomStep, stepPx);
+
+          if (s === 0) {
+            const [num, den] = state.timeSig.split('/');
+            const tsX = leftMargin + keySigWidth - 6;
+            svgParts.push(`<text x="${tsX}" y="${trebleTopY + 15}" font-size="15" font-weight="700" font-family="Georgia, serif" fill="#0f172a">${num}</text>`);
+            svgParts.push(`<text x="${tsX}" y="${trebleTopY + 33}" font-size="15" font-weight="700" font-family="Georgia, serif" fill="#0f172a">${den}</text>`);
+            svgParts.push(`<text x="${tsX}" y="${bassTopY + 15}" font-size="15" font-weight="700" font-family="Georgia, serif" fill="#0f172a">${num}</text>`);
+            svgParts.push(`<text x="${tsX}" y="${bassTopY + 33}" font-size="15" font-weight="700" font-family="Georgia, serif" fill="#0f172a">${den}</text>`);
+          }
+
+          for (let b = 0; b < barsPerSystem; b++) {
+            const barIdx = s * barsPerSystem + b;
+            if (barIdx >= state.bars) break;
+            const barStartX = leftMargin + keySigWidth + 14 + b * barWidth;
+            const barEndX = barStartX + barWidth;
+            const barStartTick = barIdx * tpb;
+            const barEndTick = barStartTick + tpb;
+            const barReg = getRegionAtTick(barStartTick);
+            const barKd = getKeyDef(barReg && barReg.key);
+            const prevReg = barIdx > 0 ? getRegionAtTick((barIdx - 1) * tpb) : null;
+            const isBarKeyChange = barIdx > 0 && barReg && prevReg && barReg.id !== prevReg.id;
+
+            svgParts.push(`<text x="${barStartX + 2}" y="${trebleTopY - 8}" font-size="10" font-weight="700" fill="#64748b">${barIdx + 1}</text>`);
+            let barNotesLeftPad = 14;
+            if (isBarKeyChange) {
+              svgParts.push(`<line x1="${barStartX - 3}" y1="${trebleTopY}" x2="${barStartX - 3}" y2="${bassTopY + 36}" stroke="#0f172a" stroke-width="1.2" />`);
+              const sigSpan = renderKeySignatureMarks(svgParts, barStartX + 4, barKd.fifths, trebleTopY, bassTopY, trebleBottomStep, bassBottomStep, stepPx);
+              svgParts.push(`<text x="${barStartX + 16}" y="${trebleTopY - 8}" font-size="10" font-weight="800" fill="#ea580c">Key: ${escapeHtml(barKd.label)}</text>`);
+              barNotesLeftPad = 12 + sigSpan;
+            }
+            svgParts.push(`<line x1="${barEndX}" y1="${trebleTopY}" x2="${barEndX}" y2="${bassTopY + 36}" stroke="#334155" stroke-width="${barIdx === state.bars - 1 ? 2.4 : 1.1}" />`);
+
+            // Render any mid-bar key signature changes occurring inside this bar
+            state.regions.slice(1).forEach((reg, rIdx) => {
+              if (reg.startTick > barStartTick + 0.01 && reg.startTick < barEndTick - 0.01) {
+                const relSplit = (reg.startTick - barStartTick) / tpb;
+                const splitX = barStartX + relSplit * barWidth;
+                const rKd = getKeyDef(reg.key);
+                svgParts.push(`<line x1="${splitX}" y1="${trebleTopY - 4}" x2="${splitX}" y2="${bassTopY + 40}" stroke="#ea580c" stroke-width="1.4" stroke-dasharray="3,2" />`);
+                const midSigW = renderKeySignatureMarks(svgParts, splitX + 4, rKd.fifths, trebleTopY, bassTopY, trebleBottomStep, bassBottomStep, stepPx);
+                svgParts.push(`<text x="${splitX + 4}" y="${trebleTopY - 8}" font-size="9.5" font-weight="800" fill="#ea580c">R${rIdx + 2}: ${escapeHtml(rKd.label)}</text>`);
+                if (midSigW > 0) {
+                  svgParts.push(`<rect x="${splitX + 2}" y="${trebleTopY - 2}" width="${midSigW + 4}" height="40" fill="#ffffff" fill-opacity="0.72" />`);
+                  renderKeySignatureMarks(svgParts, splitX + 4, rKd.fifths, trebleTopY, bassTopY, trebleBottomStep, bassBottomStep, stepPx);
+                }
+              }
+            });
+
+            const barNotes = state.notes.filter(n => {
+              if (n.start < barStartTick || n.start >= barEndTick) return false;
+              const v = state.voices.find(vx => vx.id === n.voiceId);
+              if (!v || v.inst === 'beatbox') return false;
+              if (state.sheetVoiceFilter !== 'ALL' && n.voiceId !== state.sheetVoiceFilter) return false;
+              return true;
+            });
+
+            barNotes.sort((aNote, bNote) => (aNote.start - bNote.start) || (bNote.midi - aNote.midi));
+
+            barNotes.forEach(n => {
+              const v = state.voices.find(vx => vx.id === n.voiceId);
+              const color = v ? v.color : '#0f172a';
+              const rel = (n.start - barStartTick) / tpb;
+              const nx = barStartX + barNotesLeftPad + rel * Math.max(24, barWidth - barNotesLeftPad - 12);
+              const isTreble = n.midi >= 60;
+              const noteReg = getRegionAtTick(n.start);
+              const step = midiToDiatonicStep(n.midi, noteReg && noteReg.key);
+              const ny = isTreble
+                ? (trebleTopY + 36) - (step - trebleBottomStep) * stepPx
+                : (bassTopY + 36) - (step - bassBottomStep) * stepPx;
+
+              const isHollow = n.duration >= 16;
+              const hasStem = n.duration < 32;
+              const hasFlag = n.duration <= 4;
+              const dotted = isDottedTicks(n.duration);
+
+              if (isTreble) {
+                for (let ls = 28; ls >= step; ls -= 2) {
+                  const ly = (trebleTopY + 36) - (ls - trebleBottomStep) * stepPx;
+                  svgParts.push(`<line x1="${nx - 9}" y1="${ly}" x2="${nx + 9}" y2="${ly}" stroke="#334155" stroke-width="1.15" />`);
+                }
+                for (let ls = 40; ls <= step; ls += 2) {
+                  const ly = (trebleTopY + 36) - (ls - trebleBottomStep) * stepPx;
+                  svgParts.push(`<line x1="${nx - 9}" y1="${ly}" x2="${nx + 9}" y2="${ly}" stroke="#334155" stroke-width="1.15" />`);
+                }
+              } else {
+                for (let ls = 28; ls <= step; ls += 2) {
+                  const ly = (bassTopY + 36) - (ls - bassBottomStep) * stepPx;
+                  svgParts.push(`<line x1="${nx - 9}" y1="${ly}" x2="${nx + 9}" y2="${ly}" stroke="#334155" stroke-width="1.15" />`);
+                }
+                for (let ls = 16; ls >= step; ls -= 2) {
+                  const ly = (bassTopY + 36) - (ls - bassBottomStep) * stepPx;
+                  svgParts.push(`<line x1="${nx - 9}" y1="${ly}" x2="${nx + 9}" y2="${ly}" stroke="#334155" stroke-width="1.15" />`);
+                }
+              }
+
+              svgParts.push(`<g class="sheet-note-group" data-note-id="${n.id}">`);
+              svgParts.push(`<ellipse class="notehead-shape" cx="${nx}" cy="${ny}" rx="5.2" ry="3.8" transform="rotate(-18 ${nx} ${ny})" fill="${isHollow ? '#ffffff' : color}" stroke="${color}" stroke-width="1.7" />`);
+
+              if (hasStem) {
+                const stemUp = isTreble ? (n.midi < 71) : (n.midi < 50);
+                const sx = stemUp ? nx + 4.6 : nx - 4.6;
+                const sy2 = stemUp ? ny - 26 : ny + 26;
+                svgParts.push(`<line x1="${sx}" y1="${ny}" x2="${sx}" y2="${sy2}" stroke="${color}" stroke-width="1.5" />`);
+                if (hasFlag) {
+                  svgParts.push(`<path d="M ${sx} ${sy2} Q ${sx + 8} ${sy2 + (stemUp ? 7 : -7)} ${sx + 4} ${sy2 + (stemUp ? 14 : -14)}" fill="none" stroke="${color}" stroke-width="1.5" />`);
+                }
+              }
+
+              if (dotted) {
+                svgParts.push(`<circle cx="${nx + 8.5}" cy="${ny - 1.5}" r="1.8" fill="${color}" />`);
+              }
+
+              if (n.lyric) {
+                const lyricY = isTreble ? trebleTopY + 54 : bassTopY + 54;
+                svgParts.push(`<text x="${nx}" y="${lyricY}" font-size="10.5" font-weight="700" fill="#1e293b" text-anchor="middle">${escapeHtml(n.lyric)}</text>`);
+              }
+              svgParts.push(`</g>`);
+            });
+          }
+        }
+
+        svgParts.push(`<line id="sheetPlayheadLine" x1="-20" y1="20" x2="-20" y2="210" stroke="#22c55e" stroke-width="2" />`);
+        svgParts.push(`</svg>`);
+        container.innerHTML = svgParts.join('');
+
+        container.querySelectorAll('.sheet-note-group').forEach(el => {
+          el.addEventListener('click', () => {
+            const id = el.getAttribute('data-note-id');
+            const note = state.notes.find(x => x.id === id);
+            if (!note) return;
+            const v = state.voices.find(vx => vx.id === note.voiceId);
+            if (v) synth.previewNote(v, note.midi, note.duration);
+            const nextLyric = window.prompt('Edit vocal syllable / lyric for ' + midiToName(note.midi) + ':', note.lyric || '');
+            if (nextLyric !== null) {
+              pushUndo();
+              note.lyric = nextLyric.trim();
+              renderLiveSheetMusic();
+              drawAllCanvases();
+              saveProjectToStorage();
+            }
+          });
+        });
+
+        updateSheetPlayhead();
+      }
+
+      function updateSheetPlayhead() {
+        const line = document.getElementById('sheetPlayheadLine');
+        if (!line) return;
+        const kd = getKeyDef();
+        const tpb = getTicksPerBar();
+        const barsPerSystem = 2;
+        const sysHeight = 230;
+        const leftMargin = 72;
+        const keySigWidth = Math.abs(kd.fifths) * 9.5 + 18;
+        const usableWidth = 980 - leftMargin - keySigWidth - 16;
+        const barWidth = usableWidth / barsPerSystem;
+
+        const barIdx = Math.min(state.bars - 1, Math.floor(state.playheadTick / tpb));
+        const sysIdx = Math.floor(barIdx / barsPerSystem);
+        const colIdx = barIdx % barsPerSystem;
+        const rel = (state.playheadTick - barIdx * tpb) / tpb;
+        const x = leftMargin + keySigWidth + 14 + colIdx * barWidth + 14 + rel * (barWidth - 26);
+        const topY = 30 + sysIdx * sysHeight + 32;
+        line.setAttribute('x1', String(x));
+        line.setAttribute('x2', String(x));
+        line.setAttribute('y1', String(topY));
+        line.setAttribute('y2', String(topY + 140));
+      }
+
+      function parseAbcNotation(abcText) {
+        const lines = abcText.split(/\r?\n/);
+        let parsedTitle = '';
+        let parsedTimeSig = state.timeSig;
+        let defaultLen = 0.125;
+        let currentVoiceIdx = 0;
+        const voiceMap = new Map();
+        const importedNotes = [];
+        let maxTick = 0;
+
+        const pitchBase = { C: 60, D: 62, E: 64, F: 65, G: 67, A: 69, B: 71 };
+
+        lines.forEach(rawLine => {
+          const line = rawLine.trim();
+          if (!line || line.startsWith('%')) return;
+          if (line.startsWith('T:')) {
+            parsedTitle = line.slice(2).trim();
+            return;
+          }
+          if (line.startsWith('M:')) {
+            const m = line.slice(2).trim();
+            if (['4/4', '3/4', '6/8', '2/4'].includes(m)) parsedTimeSig = m;
+            return;
+          }
+          if (line.startsWith('L:')) {
+            const parts = line.slice(2).trim().split('/');
+            if (parts.length === 2 && Number(parts[1]) > 0) {
+              defaultLen = Number(parts[0]) / Number(parts[1]);
+            }
+            return;
+          }
+          if (line.startsWith('V:')) {
+            const token = line.slice(2).trim().split(/\s+/)[0];
+            if (!voiceMap.has(token)) {
+              voiceMap.set(token, voiceMap.size);
+            }
+            currentVoiceIdx = voiceMap.get(token);
+            return;
+          }
+          if (/^[A-Za-z]:/.test(line)) return;
+
+          const voice = state.voices[currentVoiceIdx % state.voices.length];
+          if (!voice) return;
+          if (!voiceMap.has('__cursor_' + currentVoiceIdx)) {
+            voiceMap.set('__cursor_' + currentVoiceIdx, 0);
+          }
+          let cursor = voiceMap.get('__cursor_' + currentVoiceIdx);
+
+          const tokenRegex = /([\^_=]?)([A-Ga-gz])([,']*)(\d*(?:\/\d*)?)/g;
+          let match;
+          while ((match = tokenRegex.exec(line)) !== null) {
+            const acc = match[1];
+            const letter = match[2];
+            const octMarks = match[3];
+            const lenStr = match[4];
+
+            let mult = 1;
+            if (lenStr) {
+              if (lenStr.includes('/')) {
+                const [numS, denS] = lenStr.split('/');
+                const num = numS ? Number(numS) : 1;
+                const den = denS ? Number(denS) : 2;
+                mult = num / den;
+              } else {
+                mult = Number(lenStr);
+              }
+            }
+            const ticks = Math.max(1, Math.round(defaultLen * 32 * mult));
+
+            if (letter === 'z') {
+              cursor += ticks;
+              continue;
+            }
+
+            const upper = letter.toUpperCase();
+            let midi = pitchBase[upper] + (letter === upper ? 0 : 12);
+            for (let c = 0; c < octMarks.length; c++) {
+              if (octMarks[c] === "'") midi += 12;
+              if (octMarks[c] === ',') midi -= 12;
+            }
+            if (acc === '^') midi += 1;
+            if (acc === '_') midi -= 1;
+            midi = Math.max(MIN_MIDI, Math.min(MAX_MIDI, midi));
+
+            importedNotes.push({
+              id: genId(),
+              voiceId: voice.id,
+              midi,
+              start: cursor,
+              duration: ticks,
+              lyric: ''
+            });
+            cursor += ticks;
+            if (cursor > maxTick) maxTick = cursor;
+          }
+          voiceMap.set('__cursor_' + currentVoiceIdx, cursor);
+        });
+
+        if (!importedNotes.length) {
+          showToast('No notes found in ABC text');
+          return;
+        }
+
+        pushUndo();
+        if (parsedTitle) state.title = parsedTitle;
+        state.timeSig = parsedTimeSig;
+        const tpb = getTicksPerBar();
+        state.bars = Math.max(1, Math.min(64, Math.ceil(maxTick / tpb)));
+        state.regions = [{ id: 'reg_1', startTick: 0, endTick: getTotalTicks(), key: state.songKey }];
+        state.notes = importedNotes;
+        state.selectedIds.clear();
+        syncControlsFromState();
+        refreshAllViews();
+        saveProjectToStorage();
+        closeModal('importModal');
+        showToast('Imported ' + importedNotes.length + ' notes from ABC');
+      }
+
+      function parseMusicXml(xmlText) {
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(xmlText, 'application/xml');
+        const parts = Array.from(doc.querySelectorAll('part'));
+        if (!parts.length) {
+          showToast('Invalid MusicXML file');
+          return;
+        }
+
+        const stepToSemi = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+        const importedNotes = [];
+        let maxTick = 0;
+
+        const workTitle = doc.querySelector('work-title, movement-title');
+        if (workTitle && workTitle.textContent.trim()) {
+          state.title = workTitle.textContent.trim();
+        }
+
+        parts.forEach((part, pIdx) => {
+          const voice = state.voices[pIdx % state.voices.length];
+          if (!voice) return;
+          let divisions = 8;
+          let cursor = 0;
+
+          part.querySelectorAll('measure').forEach(measure => {
+            const divEl = measure.querySelector('attributes > divisions');
+            if (divEl) divisions = Math.max(1, Number(divEl.textContent) || 8);
+
+            measure.querySelectorAll('note').forEach(noteEl => {
+              const isChord = Boolean(noteEl.querySelector('chord'));
+              const isRest = Boolean(noteEl.querySelector('rest'));
+              const durVal = Number(noteEl.querySelector('duration')?.textContent || divisions);
+              const ticks = Math.max(1, Math.round((durVal / divisions) * 8));
+              const noteStart = isChord ? Math.max(0, cursor - ticks) : cursor;
+
+              if (!isRest) {
+                const step = noteEl.querySelector('pitch > step')?.textContent?.trim() || 'C';
+                const alter = Number(noteEl.querySelector('pitch > alter')?.textContent || 0);
+                const octave = Number(noteEl.querySelector('pitch > octave')?.textContent || 4);
+                const lyricText = noteEl.querySelector('lyric > text')?.textContent?.trim() || '';
+                const midi = Math.max(MIN_MIDI, Math.min(MAX_MIDI, (octave + 1) * 12 + (stepToSemi[step] || 0) + alter));
+
+                importedNotes.push({
+                  id: genId(),
+                  voiceId: voice.id,
+                  midi,
+                  start: noteStart,
+                  duration: ticks,
+                  lyric: lyricText
+                });
+              }
+
+              if (!isChord) {
+                cursor += ticks;
+                if (cursor > maxTick) maxTick = cursor;
+              }
+            });
+          });
+        });
+
+        if (!importedNotes.length) {
+          showToast('No pitched notes found in MusicXML');
+          return;
+        }
+
+        pushUndo();
+        const tpb = getTicksPerBar();
+        state.bars = Math.max(1, Math.min(64, Math.ceil(maxTick / tpb)));
+        state.regions = [{ id: 'reg_1', startTick: 0, endTick: getTotalTicks(), key: state.songKey }];
+        state.notes = importedNotes;
+        state.selectedIds.clear();
+        syncControlsFromState();
+        refreshAllViews();
+        saveProjectToStorage();
+        closeModal('importModal');
+        showToast('Imported ' + importedNotes.length + ' notes from MusicXML');
+      }
+
+      function parseMidiBinary(arrayBuffer) {
+        const bytes = new Uint8Array(arrayBuffer);
+        if (bytes.length < 14 || String.fromCharCode(...bytes.slice(0, 4)) !== 'MThd') {
+          showToast('Invalid Standard MIDI file');
+          return;
+        }
+        const division = (bytes[12] << 8) | bytes[13];
+        let pos = 14;
+        let trackIdx = 0;
+        const importedNotes = [];
+        let maxTick = 0;
+
+        while (pos + 8 <= bytes.length) {
+          const chunkId = String.fromCharCode(...bytes.slice(pos, pos + 4));
+          const chunkLen = ((bytes[pos + 4] << 24) >>> 0) | (bytes[pos + 5] << 16) | (bytes[pos + 6] << 8) | bytes[pos + 7];
+          pos += 8;
+          if (chunkId === 'MTrk') {
+            const voice = state.voices[trackIdx % state.voices.length];
+            let absMidiTicks = 0;
+            let runningStatus = 0;
+            const activeMap = new Map();
+            let p = pos;
+            const end = Math.min(bytes.length, pos + chunkLen);
+
+            while (p < end) {
+              let delta = 0;
+              while (p < end) {
+                const b = bytes[p++];
+                delta = (delta << 7) | (b & 0x7f);
+                if (!(b & 0x80)) break;
+              }
+              absMidiTicks += delta;
+              if (p >= end) break;
+              let status = bytes[p];
+              if (status & 0x80) {
+                runningStatus = status;
+                p++;
+              } else {
+                status = runningStatus;
+              }
+              const type = status & 0xf0;
+              if (type === 0x90 || type === 0x80) {
+                const pitch = bytes[p++];
+                const vel = bytes[p++];
+                if (type === 0x90 && vel > 0) {
+                  activeMap.set(pitch, absMidiTicks);
+                } else if (activeMap.has(pitch) && voice) {
+                  const st = activeMap.get(pitch);
+                  activeMap.delete(pitch);
+                  const start32 = Math.round((st / division) * 8);
+                  const dur32 = Math.max(1, Math.round(((absMidiTicks - st) / division) * 8));
+                  const midi = Math.max(MIN_MIDI, Math.min(MAX_MIDI, pitch));
+                  importedNotes.push({
+                    id: genId(),
+                    voiceId: voice.id,
+                    midi,
+                    start: start32,
+                    duration: dur32,
+                    lyric: ''
+                  });
+                  if (start32 + dur32 > maxTick) maxTick = start32 + dur32;
+                }
+              } else if (type === 0xa0 || type === 0xb0 || type === 0xe0) {
+                p += 2;
+              } else if (type === 0xc0 || type === 0xd0) {
+                p += 1;
+              } else if (status === 0xff) {
+                p += 1;
+                let mLen = 0;
+                while (p < end) {
+                  const b = bytes[p++];
+                  mLen = (mLen << 7) | (b & 0x7f);
+                  if (!(b & 0x80)) break;
+                }
+                p += mLen;
+              }
+            }
+            if (importedNotes.some(n => n.voiceId === (voice && voice.id))) trackIdx++;
+          }
+          pos += chunkLen;
+        }
+
+        if (!importedNotes.length) {
+          showToast('No playable MIDI notes found');
+          return;
+        }
+
+        pushUndo();
+        const tpb = getTicksPerBar();
+        state.bars = Math.max(1, Math.min(64, Math.ceil(maxTick / tpb)));
+        state.regions = [{ id: 'reg_1', startTick: 0, endTick: getTotalTicks(), key: state.songKey }];
+        state.notes = importedNotes;
+        state.selectedIds.clear();
+        syncControlsFromState();
+        refreshAllViews();
+        saveProjectToStorage();
+        closeModal('importModal');
+        showToast('Imported ' + importedNotes.length + ' MIDI notes');
+      }
+
+      function exportMusicXmlFile() {
+        const kd = getKeyDef();
+        const [beats, beatType] = state.timeSig.split('/');
+        const semiToXml = [
+          { step: 'C', alter: 0 }, { step: 'C', alter: 1 }, { step: 'D', alter: 0 },
+          { step: 'E', alter: -1 }, { step: 'E', alter: 0 }, { step: 'F', alter: 0 },
+          { step: 'F', alter: 1 }, { step: 'G', alter: 0 }, { step: 'A', alter: -1 },
+          { step: 'A', alter: 0 }, { step: 'B', alter: -1 }, { step: 'B', alter: 0 }
+        ];
+        const tpb = getTicksPerBar();
+
+        let xml = `<?xml version="1.0" encoding="UTF-8"?>\n<score-partwise version="3.1">\n  <work><work-title>${escapeHtml(state.title)}</work-title></work>\n  <part-list>\n`;
+        state.voices.forEach((v, idx) => {
+          xml += `    <score-part id="P${idx + 1}"><part-name>${escapeHtml(v.name)}</part-name></score-part>\n`;
+        });
+        xml += `  </part-list>\n`;
+
+        state.voices.forEach((v, idx) => {
+          xml += `  <part id="P${idx + 1}">\n`;
+          for (let b = 0; b < state.bars; b++) {
+            xml += `    <measure number="${b + 1}">\n`;
+            if (b === 0) {
+              xml += `      <attributes><divisions>8</divisions><key><fifths>${kd.fifths}</fifths></key><time><beats>${beats}</beats><beat-type>${beatType}</beat-type></time></attributes>\n`;
+            }
+            const bStart = b * tpb;
+            const bEnd = bStart + tpb;
+            const bNotes = state.notes
+              .filter(n => n.voiceId === v.id && n.start >= bStart && n.start < bEnd)
+              .sort((a, c) => a.start - c.start);
+
+            let cursor = bStart;
+            bNotes.forEach(n => {
+              if (n.start > cursor) {
+                xml += `      <note><rest/><duration>${Math.round(n.start - cursor)}</duration></note>\n`;
+              }
+              const info = semiToXml[n.midi % 12];
+              const oct = Math.floor(n.midi / 12) - 1;
+              const dur = Math.max(1, Math.round(n.duration));
+              xml += `      <note><pitch><step>${info.step}</step>${info.alter ? `<alter>${info.alter}</alter>` : ''}<octave>${oct}</octave></pitch><duration>${dur}</duration>${n.lyric ? `<lyric><text>${escapeHtml(n.lyric)}</text></lyric>` : ''}</note>\n`;
+              cursor = Math.max(cursor, n.start + dur);
+            });
+            if (cursor < bEnd) {
+              xml += `      <note><rest/><duration>${Math.round(bEnd - cursor)}</duration></note>\n`;
+            }
+            xml += `    </measure>\n`;
+          }
+          xml += `  </part>\n`;
+        });
+        xml += `</score-partwise>`;
+
+        downloadTextFile((state.title || 'symphonix-score') + '.musicxml', xml, 'application/vnd.recordare.musicxml+xml');
+        showToast('Exported .musicxml');
+      }
+
+      function exportAbcFile() {
+        const kd = getKeyDef();
+        const tpb = getTicksPerBar();
+        const pitchNames = ['C', '^C', 'D', '_E', 'E', 'F', '^F', 'G', '_A', 'A', '_B', 'B'];
+        let abc = `X:1\nT:${state.title}\nM:${state.timeSig}\nL:1/32\nK:${kd.label.split(' ')[0]}\n`;
+
+        state.voices.forEach((v, idx) => {
+          abc += `V:${idx + 1} name="${v.name}"\n`;
+          for (let b = 0; b < state.bars; b++) {
+            const bStart = b * tpb;
+            const bEnd = bStart + tpb;
+            const bNotes = state.notes
+              .filter(n => n.voiceId === v.id && n.start >= bStart && n.start < bEnd)
+              .sort((a, c) => a.start - c.start);
+            let cursor = bStart;
+            let barStr = '';
+            bNotes.forEach(n => {
+              if (n.start > cursor) {
+                barStr += 'z' + Math.round(n.start - cursor) + ' ';
+              }
+              const pc = n.midi % 12;
+              const oct = Math.floor(n.midi / 12) - 1;
+              let sym = pitchNames[pc];
+              if (oct >= 5) {
+                sym = sym.toLowerCase() + "'".repeat(oct - 5);
+              } else if (oct <= 3) {
+                sym = sym + ','.repeat(4 - oct);
+              }
+              barStr += sym + Math.max(1, Math.round(n.duration)) + ' ';
+              cursor = Math.max(cursor, n.start + n.duration);
+            });
+            if (cursor < bEnd) {
+              barStr += 'z' + Math.round(bEnd - cursor) + ' ';
+            }
+            abc += barStr.trim() + ' | ';
+          }
+          abc += '\n';
+        });
+
+        downloadTextFile((state.title || 'symphonix-score') + '.abc', abc, 'text/plain');
+        showToast('Exported .abc');
+      }
+
+      async function exportOfflineWav() {
+        const OfflineCtx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+        if (!OfflineCtx) {
+          showToast('OfflineAudioContext not supported in this browser');
+          return;
+        }
+        showToast('Rendering WAV audio...');
+        const secPerTick = (60 / state.bpm) / 8;
+        const totalSec = getTotalTicks() * secPerTick + 0.6;
+        const sampleRate = 44100;
+        const offCtx = new OfflineCtx(2, Math.ceil(totalSec * sampleRate), sampleRate);
+        const noiseBuf = synth.createNoiseBuffer(offCtx);
+
+        state.notes.forEach(n => {
+          const v = state.voices.find(vx => vx.id === n.voiceId);
+          if (!v || !isVoiceAudible(v)) return;
+          synth.triggerNote(offCtx, noiseBuf, v, n.midi, n.start * secPerTick, n.duration * secPerTick);
+        });
+
+        const rendered = await offCtx.startRendering();
+        const wavBlob = audioBufferToWavBlob(rendered);
+        const url = URL.createObjectURL(wavBlob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = (state.title || 'Symphonix-Mix') + '.wav';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        showToast('Downloaded WAV audio');
+      }
+
+      function audioBufferToWavBlob(buffer) {
+        const numCh = buffer.numberOfChannels;
+        const sampleRate = buffer.sampleRate;
+        const len = buffer.length * numCh * 2;
+        const ab = new ArrayBuffer(44 + len);
+        const view = new DataView(ab);
+        const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+
+        writeStr(0, 'RIFF');
+        view.setUint32(4, 36 + len, true);
+        writeStr(8, 'WAVE');
+        writeStr(12, 'fmt ');
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);
+        view.setUint16(22, numCh, true);
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate * numCh * 2, true);
+        view.setUint16(32, numCh * 2, true);
+        view.setUint16(34, 16, true);
+        writeStr(36, 'data');
+        view.setUint32(40, len, true);
+
+        let offset = 44;
+        for (let i = 0; i < buffer.length; i++) {
+          for (let ch = 0; ch < numCh; ch++) {
+            const sample = Math.max(-1, Math.min(1, buffer.getChannelData(ch)[i]));
+            view.setInt16(offset, sample < 0 ? sample * 0x8000 : sample * 0x7fff, true);
+            offset += 2;
+          }
+        }
+        return new Blob([ab], { type: 'audio/wav' });
+      }
+
+      function downloadTextFile(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+      }
+
+      function setViewMode(mode) {
+        state.viewMode = mode;
+        document.querySelectorAll('.view-tab').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-view') === mode);
+        });
+        const paneRoll = document.getElementById('paneRoll');
+        const paneSheet = document.getElementById('paneSheet');
+        const hResizer = document.getElementById('horizResizer');
+        if (!paneRoll || !paneSheet || !hResizer) return;
+
+        if (mode === 'roll') {
+          paneRoll.classList.add('visible');
+          paneRoll.style.flex = '1';
+          paneSheet.classList.remove('visible');
+          hResizer.classList.remove('visible');
+        } else if (mode === 'sheet') {
+          paneRoll.classList.remove('visible');
+          paneSheet.classList.add('visible');
+          paneSheet.style.flex = '1';
+          hResizer.classList.remove('visible');
+        } else {
+          paneRoll.classList.add('visible');
+          paneSheet.classList.add('visible');
+          hResizer.classList.add('visible');
+          paneRoll.style.flex = String(state.splitTopRatio);
+          paneSheet.style.flex = String(1 - state.splitTopRatio);
+        }
+        resizeRollCanvases();
+        renderLiveSheetMusic();
+      }
+
+      function setTool(tool) {
+        state.tool = tool;
+        document.querySelectorAll('.tool-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-tool') === tool);
+        });
+      }
+
+      function syncControlsFromState() {
+        normalizeRegions();
+        const titleInp = document.getElementById('songTitleInput');
+        if (titleInp) titleInp.value = state.title;
+        const bpmInp = document.getElementById('bpmInput');
+        if (bpmInp) bpmInp.value = state.bpm;
+        const tsSel = document.getElementById('timeSigSelect');
+        if (tsSel) tsSel.value = state.timeSig;
+        const barBadge = document.getElementById('barCountBadge');
+        if (barBadge) barBadge.textContent = String(state.bars);
+        syncActiveRegionKeyUI();
+        const arrSel = document.getElementById('arrangementTypeSelect');
+        if (arrSel) arrSel.value = state.arrangementType || '';
+        const statusRight = document.getElementById('statusRight');
+        if (statusRight) {
+          const regPart = state.regions.length > 1 ? (' • ' + state.regions.length + ' Key Regions') : '';
+          statusRight.textContent = '32nd Grid • ' + state.bars + ' Bars (' + state.timeSig + ')' + regPart;
+        }
+        updateTransportUI();
+      }
+
+      function refreshAllViews() {
+        renderSideChannels();
+        resizeRollCanvases();
+        renderLiveSheetMusic();
+        updateSelectionBadge();
+      }
+
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('open');
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('open');
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function bindUiEvents() {
+        const on = (id, ev, fn) => {
+          const el = document.getElementById(id);
+          if (el) el.addEventListener(ev, fn);
+        };
+
+        document.querySelectorAll('[data-start-template]').forEach(card => {
+          card.addEventListener('click', () => {
+            const tpl = card.getAttribute('data-start-template');
+            const titleVal = document.getElementById('chooserSongTitle')?.value || 'Untitled Arrangement';
+            startEmptyProject(tpl, titleVal);
+          });
+        });
+
+        on('btnResumeSaved', 'click', () => {
+          if (loadProjectFromStorage()) {
+            syncControlsFromState();
+            refreshAllViews();
+            const chooser = document.getElementById('projectChooserScreen');
+            if (chooser) chooser.classList.add('hidden');
+            showToast('Resumed last saved session');
+          }
+        });
+
+        on('btnOpenChooser', 'click', () => {
+          const chooserTitle = document.getElementById('chooserSongTitle');
+          if (chooserTitle) chooserTitle.value = state.title || 'Untitled Arrangement';
+          const resumeBtn = document.getElementById('btnResumeSaved');
+          if (resumeBtn) resumeBtn.style.display = safeGetStorage(STORAGE_KEY) ? 'inline-flex' : 'none';
+          const chooser = document.getElementById('projectChooserScreen');
+          if (chooser) chooser.classList.remove('hidden');
+        });
+
+        on('songTitleInput', 'input', (e) => {
+          state.title = e.target.value;
+          renderLiveSheetMusic();
+          saveProjectToStorage();
+        });
+
+        on('bpmInput', 'change', (e) => {
+          state.bpm = Math.max(40, Math.min(240, Number(e.target.value) || 104));
+          e.target.value = state.bpm;
+          renderLiveSheetMusic();
+          saveProjectToStorage();
+        });
+
+        on('timeSigSelect', 'change', (e) => {
+          pushUndo();
+          state.timeSig = e.target.value;
+          normalizeRegions();
+          syncControlsFromState();
+          refreshAllViews();
+          saveProjectToStorage();
+        });
+
+        on('btnBarDec', 'click', () => {
+          if (state.bars <= 1) return;
+          pushUndo();
+          state.bars -= 1;
+          normalizeRegions();
+          const maxT = getTotalTicks();
+          state.notes = state.notes.filter(n => n.start < maxT);
+          syncControlsFromState();
+          refreshAllViews();
+          saveProjectToStorage();
+        });
+
+        on('btnBarInc', 'click', () => {
+          if (state.bars >= 64) return;
+          pushUndo();
+          state.bars += 1;
+          normalizeRegions();
+          syncControlsFromState();
+          refreshAllViews();
+          saveProjectToStorage();
+        });
+
+        on('btnSplitBar', 'click', splitAtPlayhead);
+
+        on('songKeySelect', 'focus', () => {
+          const reg = getRegionAtTick(state.playheadTick);
+          lastActiveRegionKey = reg ? reg.key : state.songKey;
+        });
+        on('songKeySelect', 'change', (e) => {
+          const regIdx = getRegionIndexAtTick(state.playheadTick);
+          const reg = state.regions[regIdx];
+          if (!reg) return;
+          pushUndo();
+          reg.key = e.target.value;
+          if (regIdx === 0) state.songKey = e.target.value;
+          lastActiveRegionKey = e.target.value;
+          syncControlsFromState();
+          drawAllCanvases();
+          renderLiveSheetMusic();
+          saveProjectToStorage();
+          const prefix = state.regions.length > 1 ? ('Region ' + (regIdx + 1) + ' key set to ') : 'Key set to ';
+          showToast(prefix + getKeyDef(reg.key).label);
+        });
+
+        on('btnTransposeToKey', 'click', () => {
+          const regIdx = getRegionIndexAtTick(state.playheadTick);
+          const reg = state.regions[regIdx];
+          if (!reg) return;
+          const oldKd = SONG_KEYS[lastActiveRegionKey] || SONG_KEYS.C_maj;
+          const newKd = getKeyDef(reg.key);
+          let diff = newKd.tonic - oldKd.tonic;
+          if (diff > 6) diff -= 12;
+          if (diff < -6) diff += 12;
+          if (diff === 0) {
+            showToast('Select a new Key first to transpose this region');
+            return;
+          }
+          pushUndo();
+          let movedCount = 0;
+          state.notes.forEach(n => {
+            if (n.start < reg.startTick - 0.001 || n.start >= reg.endTick - 0.001) return;
+            const v = state.voices.find(vx => vx.id === n.voiceId);
+            if (v && v.inst === 'beatbox') return;
+            n.midi = Math.max(MIN_MIDI, Math.min(MAX_MIDI, n.midi + diff));
+            movedCount++;
+          });
+          lastActiveRegionKey = reg.key;
+          refreshAllViews();
+          saveProjectToStorage();
+          const scope = state.regions.length > 1 ? ('Region ' + (regIdx + 1) + ' (' + movedCount + ' notes)') : 'song';
+          showToast('Transposed ' + scope + ' ' + (diff > 0 ? '+' : '') + diff + ' st to ' + newKd.label);
+        });
+
+        on('btnRewind', 'click', (e) => rewindPlayback(e.shiftKey));
+        on('btnPlayPause', 'click', togglePlayPause);
+        on('btnStop', 'click', () => stopPlayback(true));
+        on('btnLoop', 'click', () => {
+          state.loopEnabled = !state.loopEnabled;
+          updateTransportUI();
+        });
+
+        document.querySelectorAll('.view-tab').forEach(btn => {
+          btn.addEventListener('click', () => setViewMode(btn.getAttribute('data-view')));
+        });
+
+        document.querySelectorAll('.tool-btn').forEach(btn => {
+          btn.addEventListener('click', () => setTool(btn.getAttribute('data-tool')));
+        });
+
+        on('snapSelect', 'change', (e) => {
+          state.snap = Number(e.target.value);
+        });
+
+        on('btnDurDec', 'click', () => adjustDuration(-1));
+        on('btnDurInc', 'click', () => adjustDuration(1));
+        on('btnOctDown', 'click', () => transposeNotes(-12, true));
+        on('btnSemiDown', 'click', () => transposeNotes(-1, true));
+        on('btnSemiUp', 'click', () => transposeNotes(1, true));
+        on('btnOctUp', 'click', () => transposeNotes(12, true));
+
+        on('btnGhost', 'click', () => {
+          state.ghostEnabled = !state.ghostEnabled;
+          document.getElementById('btnGhost')?.classList.toggle('btn-active-indigo', state.ghostEnabled);
+          drawAllCanvases();
+        });
+
+        on('btnUndo', 'click', undo);
+        on('btnRedo', 'click', redo);
+
+        on('btnSelectAll', 'click', () => {
+          state.selectedIds.clear();
+          state.notes.filter(n => n.voiceId === state.activeVoiceId).forEach(n => state.selectedIds.add(n.id));
+          updateSelectionBadge();
+          drawAllCanvases();
+        });
+
+        on('btnZoomXOut', 'click', () => setZoomX(state.tickWidth * 0.85));
+        on('btnZoomXIn', 'click', () => setZoomX(state.tickWidth * 1.18));
+        on('btnZoomYOut', 'click', () => setZoomY(state.rowHeight - 2));
+        on('btnZoomYIn', 'click', () => setZoomY(state.rowHeight + 2));
+        on('btnZoomFit', 'click', fitZoomToViewport);
+
+        on('btnAddVoice', 'click', () => {
+          pushUndo();
+          const idx = state.voices.length + 1;
+          const palette = ['#ec4899', '#14b8a6', '#eab308', '#8b5cf6', '#06b6d4', '#f97316'];
+          const v = {
+            id: 'voice_' + Date.now(),
+            short: 'V' + idx,
+            name: 'Voice ' + idx,
+            range: 'A0–C8',
+            color: palette[(idx - 1) % palette.length],
+            inst: 'vocal_aah',
+            volume: 0.85,
+            mute: false,
+            solo: false
+          };
+          state.voices.push(v);
+          state.activeVoiceId = v.id;
+          refreshAllViews();
+          saveProjectToStorage();
+        });
+
+        on('btnToggleSideCh', 'click', () => {
+          applySidePanelWidth(state.sidePanelWidth < 125 ? 205 : 74);
+          resizeRollCanvases();
+        });
+
+        const vResizer = document.getElementById('vertResizer');
+        if (vResizer) {
+          vResizer.addEventListener('pointerdown', (e) => {
+            vResizer.setPointerCapture(e.pointerId);
+            vResizer.classList.add('dragging');
+            const startX = e.clientX;
+            const startW = state.sidePanelWidth;
+            const onMove = (me) => {
+              applySidePanelWidth(startW + (me.clientX - startX));
+              resizeRollCanvases();
+            };
+            const onUp = (ue) => {
+              vResizer.classList.remove('dragging');
+              try { vResizer.releasePointerCapture(ue.pointerId); } catch (err) {}
+              vResizer.removeEventListener('pointermove', onMove);
+              vResizer.removeEventListener('pointerup', onUp);
+            };
+            vResizer.addEventListener('pointermove', onMove);
+            vResizer.addEventListener('pointerup', onUp);
+          });
+        }
+
+        const hResizer = document.getElementById('horizResizer');
+        if (hResizer) {
+          hResizer.addEventListener('pointerdown', (e) => {
+            hResizer.setPointerCapture(e.pointerId);
+            hResizer.classList.add('dragging');
+            const stageEl = document.getElementById('rightStage');
+            const onMove = (me) => {
+              if (!stageEl) return;
+              const rect = stageEl.getBoundingClientRect();
+              const ratio = Math.max(0.25, Math.min(0.78, (me.clientY - rect.top) / Math.max(100, rect.height)));
+              state.splitTopRatio = ratio;
+              document.getElementById('paneRoll').style.flex = String(ratio);
+              document.getElementById('paneSheet').style.flex = String(1 - ratio);
+              resizeRollCanvases();
+            };
+            const onUp = (ue) => {
+              hResizer.classList.remove('dragging');
+              try { hResizer.releasePointerCapture(ue.pointerId); } catch (err) {}
+              hResizer.removeEventListener('pointermove', onMove);
+              hResizer.removeEventListener('pointerup', onUp);
+            };
+            hResizer.addEventListener('pointermove', onMove);
+            hResizer.addEventListener('pointerup', onUp);
+          });
+        }
+
+        on('sheetVoiceFilter', 'change', (e) => {
+          state.sheetVoiceFilter = e.target.value;
+          renderLiveSheetMusic();
+        });
+
+        on('arrangementTypeSelect', 'change', (e) => {
+          state.arrangementType = e.target.value;
+          renderLiveSheetMusic();
+          saveProjectToStorage();
+        });
+
+        on('btnSheetZoomOut', 'click', () => {
+          state.sheetZoom = Math.max(0.6, Math.round((state.sheetZoom - 0.1) * 10) / 10);
+          document.getElementById('sheetZoomLabel').textContent = Math.round(state.sheetZoom * 100) + '%';
+          renderLiveSheetMusic();
+        });
+
+        on('btnSheetZoomIn', 'click', () => {
+          state.sheetZoom = Math.min(1.6, Math.round((state.sheetZoom + 0.1) * 10) / 10);
+          document.getElementById('sheetZoomLabel').textContent = Math.round(state.sheetZoom * 100) + '%';
+          renderLiveSheetMusic();
+        });
+
+        on('btnExportXmlScore', 'click', exportMusicXmlFile);
+        on('btnExportAbcScore', 'click', exportAbcFile);
+        on('btnPrintScore', 'click', () => window.print());
+
+        on('btnOpenImport', 'click', () => openModal('importModal'));
+        on('btnOpenExport', 'click', () => openModal('exportModal'));
+        on('btnOpenKeys', 'click', () => openModal('keysModal'));
+
+        document.querySelectorAll('[data-close-modal]').forEach(btn => {
+          btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close-modal')));
+        });
+
+        document.querySelectorAll('.modal-backdrop').forEach(bd => {
+          bd.addEventListener('click', (e) => {
+            if (e.target === bd) bd.classList.remove('open');
+          });
+        });
+
+        on('sheetFileInput', 'change', (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const name = file.name.toLowerCase();
+          if (name.endsWith('.mid') || name.endsWith('.midi')) {
+            const reader = new FileReader();
+            reader.onload = () => parseMidiBinary(reader.result);
+            reader.readAsArrayBuffer(file);
+          } else {
+            const reader = new FileReader();
+            reader.onload = () => {
+              const text = String(reader.result || '');
+              if (text.includes('<score-partwise') || name.endsWith('.xml') || name.endsWith('.musicxml')) {
+                parseMusicXml(text);
+              } else {
+                parseAbcNotation(text);
+              }
+            };
+            reader.readAsText(file);
+          }
+          e.target.value = '';
+        });
+
+        on('btnParseAbc', 'click', () => {
+          parseAbcNotation(document.getElementById('abcPasteArea')?.value || '');
+        });
+
+        on('btnLoadSampleAbc', 'click', () => {
+          const area = document.getElementById('abcPasteArea');
+          if (area) {
+            area.value = 'X:1\nT:Quartet Chorale Sample\nM:4/4\nL:1/8\nK:C\nV:1 name="Tenor"\nG4 A4 | B4 c4 | d4 c2 B2 | c8 |\nV:2 name="Lead"\nE4 F4 | G4 G4 | G4 F4 | E8 |\nV:3 name="Baritone"\nC4 C4 | D4 E4 | B,4 D4 | C8 |\nV:4 name="Bass"\nC,4 F,4 | G,4 E,4 | G,4 G,,4 | C,8 |';
+          }
+        });
+
+        on('btnExportWav', 'click', exportOfflineWav);
+        on('btnExportXmlModal', 'click', exportMusicXmlFile);
+        on('btnExportAbcModal', 'click', exportAbcFile);
+
+        on('btnSaveJson', 'click', () => {
+          saveProjectToStorage();
+          downloadTextFile((state.title || 'symphonix-project') + '.json', safeGetStorage(STORAGE_KEY) || '{}', 'application/json');
+          showToast('Saved .json project');
+        });
+
+        on('btnLoadJsonTrigger', 'click', () => document.getElementById('jsonFileInput')?.click());
+        on('jsonFileInput', 'change', (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            safeSetStorage(STORAGE_KEY, String(reader.result || ''));
+            if (loadProjectFromStorage()) {
+              syncControlsFromState();
+              refreshAllViews();
+              closeModal('exportModal');
+              showToast('Loaded .json project');
+            } else {
+              showToast('Invalid project file');
+            }
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+
+        on('btnDownloadApp', 'click', () => {
+          const docHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+          downloadTextFile('Symphonix-Offline.html', docHtml, 'text/html');
+          showToast('Downloaded offline app');
+        });
+
+        window.addEventListener('keydown', (e) => {
+          const tag = document.activeElement?.tagName;
+          if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
+            if (e.key === 'Escape') document.activeElement.blur();
+            return;
+          }
+
+          const ctrl = e.ctrlKey || e.metaKey;
+
+          if (e.code === 'Space') {
+            e.preventDefault();
+            togglePlayPause();
+          } else if (e.key === 'Enter' || e.key === 'Home') {
+            e.preventDefault();
+            stopPlayback(true);
+          } else if (!ctrl && (e.key === 'r' || e.key === 'R')) {
+            e.preventDefault();
+            rewindPlayback(e.shiftKey);
+          } else if (ctrl && (e.key === 'b' || e.key === 'B')) {
+            e.preventDefault();
+            splitAtPlayhead();
+          } else if (ctrl && (e.key === 'z' || e.key === 'Z')) {
+            e.preventDefault();
+            if (e.shiftKey) redo(); else undo();
+          } else if (ctrl && (e.key === 'y' || e.key === 'Y')) {
+            e.preventDefault();
+            redo();
+          } else if (ctrl && (e.key === 'c' || e.key === 'C')) {
+            e.preventDefault();
+            copySelectedNotes();
+          } else if (ctrl && (e.key === 'x' || e.key === 'X')) {
+            e.preventDefault();
+            cutSelectedNotes();
+          } else if (ctrl && (e.key === 'v' || e.key === 'V')) {
+            e.preventDefault();
+            pasteClipboardNotes();
+          } else if (ctrl && (e.key === 'd' || e.key === 'D')) {
+            e.preventDefault();
+            duplicateSelectedNotes();
+          } else if (ctrl && (e.key === 'a' || e.key === 'A')) {
+            e.preventDefault();
+            state.selectedIds.clear();
+            state.notes.filter(n => n.voiceId === state.activeVoiceId).forEach(n => state.selectedIds.add(n.id));
+            updateSelectionBadge();
+            drawAllCanvases();
+          } else if (e.key === 'Delete' || e.key === 'Backspace') {
+            e.preventDefault();
+            deleteSelectedNotes();
+          } else if (e.key === 'Escape') {
+            state.selectedIds.clear();
+            updateSelectionBadge();
+            drawAllCanvases();
+            document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            transposeNotes(e.shiftKey ? 12 : 1, true);
+          } else if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            transposeNotes(e.shiftKey ? -12 : -1, true);
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            nudgeSelectedTiming(-1);
+          } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            nudgeSelectedTiming(1);
+          } else if (e.key === '[') {
+            e.preventDefault();
+            adjustDuration(-1);
+          } else if (e.key === ']') {
+            e.preventDefault();
+            adjustDuration(1);
+          } else if (!ctrl && (e.key === 'b' || e.key === 'B')) {
+            setTool('draw');
+          } else if (!ctrl && (e.key === 'v' || e.key === 'V')) {
+            setTool('select');
+          } else if (!ctrl && (e.key === 'e' || e.key === 'E')) {
+            setTool('erase');
+          } else if (!ctrl && (e.key === 'h' || e.key === 'H')) {
+            setTool('pan');
+          } else if (!ctrl && (e.key === 'g' || e.key === 'G')) {
+            document.getElementById('btnGhost')?.click();
+          } else if (!ctrl && (e.key === 'l' || e.key === 'L')) {
+            document.getElementById('btnLoop')?.click();
+          } else if (!ctrl && (e.key === 'm' || e.key === 'M')) {
+            const v = state.voices.find(x => x.id === state.activeVoiceId);
+            if (v) { v.mute = !v.mute; renderSideChannels(); }
+          } else if (!ctrl && (e.key === 's' || e.key === 'S')) {
+            const v = state.voices.find(x => x.id === state.activeVoiceId);
+            if (v) { v.solo = !v.solo; renderSideChannels(); }
+          } else if (e.key === 'Tab') {
+            e.preventDefault();
+            document.getElementById('btnToggleSideCh')?.click();
+          } else if (e.key === 'F7') {
+            e.preventDefault();
+            setViewMode('roll');
+          } else if (e.key === 'F8') {
+            e.preventDefault();
+            setViewMode('split');
+          } else if (e.key === 'F9') {
+            e.preventDefault();
+            setViewMode('sheet');
+          } else if (e.key === '?' || e.key === 'F1') {
+            e.preventDefault();
+            openModal('keysModal');
+          }
+        });
+      }
+
+      function initStudio() {
+        state.voices = createEnsembleVoices('SATB');
+        state.activeVoiceId = state.voices[0].id;
+        applySidePanelWidth(205);
+        syncControlsFromState();
+        bindUiEvents();
+        setupCanvasEvents();
+        refreshAllViews();
+
+        const scrollArea = document.getElementById('rollScrollArea');
+        if (scrollArea) {
+          const c4Row = MAX_MIDI - 60;
+          scrollArea.scrollTop = Math.max(0, c4Row * state.rowHeight - 140);
+        }
+
+        runStartupSequence();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initStudio);
+      } else {
+        initStudio();
+      }
+    })();
+  </script>
+</body>
+</html>
