@@ -1,0 +1,63 @@
+name: Send signed artifacts to internal testing
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Successful tagged build run ID
+        required: true
+        type: string
+      platform:
+        type: choice
+        options: [android, ios]
+        required: true
+permissions:
+  actions: read
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify selected build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.run_id }}
+        run: |
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" | jq -e '.event=="push" and .conclusion=="success" and .path==".github/workflows/build.yml" and (.head_branch|startswith("v"))'
+  play:
+    if: inputs.platform == 'android'
+    needs: check
+    environment: internal-testing
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: play-bundle
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: ${{ vars.APP_ID }}
+          releaseFiles: Symphonix.aab
+          track: internal
+          status: draft
+  testflight:
+    if: inputs.platform == 'ios'
+    needs: check
+    environment: internal-testing
+    runs-on: macos-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: apple-store
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - env:
+          KEY_ID: ${{ secrets.APPSTORE_KEY_ID }}
+          ISSUER: ${{ secrets.APPSTORE_ISSUER_ID }}
+          PRIVATE_KEY: ${{ secrets.APPSTORE_KEY_P8_B64 }}
+        run: |
+          mkdir -p "$HOME/.appstoreconnect/private_keys"
+          echo "$PRIVATE_KEY" | base64 -D > "$HOME/.appstoreconnect/private_keys/AuthKey_$KEY_ID.p8"
+          xcrun altool --upload-app --type ios --file Symphonix.ipa --apiKey "$KEY_ID" --apiIssuer "$ISSUER"

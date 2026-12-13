@@ -1,0 +1,45 @@
+{
+  "productName": "Symphonix Studio",
+  "version": "1.0.0",
+  "identifier": "com.symphonix.studio",
+  "build": {
+    "frontendDist": "../build/desktop"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Symphonix Studio",
+        "width": 1360,
+        "height": 850,
+        "minWidth": 880,
+        "minHeight": 560
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' ipc: http://ipc.localhost https://api.github.com; media-src 'self' blob: data:"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis",
+      "msi"
+    ],
+    "icon": [
+      "icons/icon.ico",
+      "icons/icon.png"
+    ],
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "",
+      "endpoints": []
+    }
+  }
+}

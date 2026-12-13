@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0e14" />
+  <meta name="description" content="Symphonix — Offline Acapella & Quartet Vocal Arranger, 88-Key 32nd-Note Piano Roll, and Vocal and Instrument Scores for PC, Android, and iOS." />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Symphonix" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23121622'/%3E%3Cpath d='M24 46V16l26-5v30' fill='none' stroke='%23f97316' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='18' cy='46' r='7' fill='%23fdba74'/%3E%3Ccircle cx='44' cy='41' r='7' fill='%23fdba74'/%3E%3C/svg%3E" />
+  <title>Symphonix — Acapella &amp; Quartet Arranger</title>
+
+<!-- STYLES -->
+</head>
+<body>
+  <div id="loadingScreen" class="startup-overlay">
+    <div class="loading-box">
+      <div class="loading-logo-badge">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18V5l12-2v13"></path>
+          <circle cx="6" cy="18" r="3"></circle>
+          <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+      </div>
+      <div class="loading-title">Symphonix</div>
+      <div class="loading-sub">Acapella &amp; Quartet Vocal Arranger Studio</div>
+      <div class="loading-bar-track">
+        <div id="loadingBarFill" class="loading-bar-fill"></div>
+      </div>
+      <div id="loadingStatusText" class="loading-status">Initializing 88-key audio engine...</div>
+    </div>
+  </div>
+
+  <div id="projectChooserScreen" class="startup-overlay hidden">
+    <div class="chooser-card">
+      <div class="chooser-header">
+        <div>
+          <div class="chooser-heading">Start a New Arrangement</div>
+          <div class="chooser-desc">Choose an ensemble template to open a clean 88-key workspace. All voice names can be customized anytime.</div>
+        </div>
+        <span class="brand-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+          Symphonix
+        </span>
+      </div>
+
+      <div class="chooser-title-row">
+        <label for="chooserSongTitle">Project Name</label>
+        <input type="text" id="chooserSongTitle" value="Untitled Arrangement" placeholder="Enter song or arrangement title..." />
+      </div>
+
+      <div class="template-grid">
+        <button type="button" class="template-card" data-start-template="SATB">
+          <div class="template-card-top">
+            <span class="template-badge">CHOIR</span>
+            <span style="font-size:11px; color:var(--text-dim); font-weight:700;">5 Tracks</span>
+          </div>
+          <div class="template-card-title">SATB Project</div>
+          <div class="template-card-desc">Standard four-part mixed choir voicing plus vocal beatbox channel on an empty canvas.</div>
+          <div class="template-voices-pills">
+            <span class="t-pill" style="background:#f43f5e;">Soprano</span>
+            <span class="t-pill" style="background:#f59e0b;">Alto</span>
+            <span class="t-pill" style="background:#10b981;">Tenor</span>
+            <span class="t-pill" style="background:#3b82f6;">Bass</span>
+            <span class="t-pill" style="background:#a855f7;">Beatbox</span>
+          </div>
+        </button>
+
+        <button type="button" class="template-card" data-start-template="QUARTET">
+          <div class="template-card-top">
+            <span class="template-badge" style="background:rgba(56,189,248,0.16); color:#7dd3fc; border-color:rgba(56,189,248,0.35);">QUARTET</span>
+            <span style="font-size:11px; color:var(--text-dim); font-weight:700;">5 Tracks</span>
+          </div>
+          <div class="template-card-title">TLBB Project</div>
+          <div class="template-card-desc">Close-harmony barbershop &amp; vocal quartet voicing with 88-key piano accompaniment reference.</div>
+          <div class="template-voices-pills">
+            <span class="t-pill" style="background:#ec4899;">Tenor</span>
+            <span class="t-pill" style="background:#f97316;">Lead</span>
+            <span class="t-pill" style="background:#14b8a6;">Baritone</span>
+            <span class="t-pill" style="background:#6366f1;">Bass</span>
+            <span class="t-pill" style="background:#eab308;">Piano</span>
+          </div>
+        </button>
+
+        <button type="button" class="template-card" data-start-template="EMPTY">
+          <div class="template-card-top">
+            <span class="template-badge" style="background:rgba(34,197,94,0.16); color:#86efac; border-color:rgba(34,197,94,0.35);">BLANK</span>
+            <span style="font-size:11px; color:var(--text-dim); font-weight:700;">1+ Tracks</span>
+          </div>
+          <div class="template-card-title">Empty Project</div>
+          <div class="template-card-desc">Blank 88-key studio starting with a single renameable voice and no preset arrangement label.</div>
+          <div class="template-voices-pills">
+            <span class="t-pill" style="background:#f43f5e;">Voice 1</span>
+            <span class="t-pill" style="background:#334155;">+ Custom</span>
+          </div>
+        </button>
+      </div>
+
+<button class="btn" id="startProjects">Open projects</button><button class="btn" id="startJSON">Load JSON</button>
+        <span style="font-size:11px; color:var(--text-dim);">Offline Ready • PC, Android &amp; iOS</span>
+        <button type="button" class="btn btn-xs" id="btnResumeSaved" style="display:none;">Resume Last Session</button>
+      </div>
+    </div>
+  </div>
+<dialog id="studioDialog"><header><h2 id="dialogTitle"></h2><button class="btn" id="dismiss" aria-label="Close">✕</button></header><div id="dialogBody"></div></dialog>
+<div id="printPages"></div>
+<div class="app-shell">
+<nav id="ribbon" aria-label="Studio ribbon">
+<div class="tabs"><div id="tabGroup"></div><button id="saveStatus" title="Manage projects">Saved locally</button><button id="fold" title="Toggle ribbon" aria-label="Toggle ribbon">⌃</button></div>
+<div id="commands"></div>
+</nav>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-pill" id="studioBrand">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+        Symphonix
+      </div>
+
+      <div class="bar-group">
+        <input type="text" id="songTitleInput" class="title-input" value="Untitled Arrangement" title="Song Title" />
+      </div>
+
+      <div class="bar-group">
+        <span style="color:var(--text-muted); font-size:10.5px; font-weight:700;">BPM</span>
+        <input type="number" id="bpmInput" min="40" max="240" value="104" title="Tempo (BPM)" />
+        <select id="timeSigSelect" title="Time Signature">
+          <option value="4/4" selected>4/4</option>
+          <option value="3/4">3/4</option>
+          <option value="6/8">6/8</option>
+          <option value="2/4">2/4</option>
+        </select>
+        <span style="color:var(--text-muted); font-size:10.5px; font-weight:700; margin-left:2px;">Bars</span>
+        <button class="btn btn-xs" id="btnBarDec" title="Remove Last Bar">−</button>
+        <span id="barCountBadge" class="mono" style="font-weight:800; padding:0 3px;">4</span>
+        <button class="btn btn-xs" id="btnBarInc" title="Add Bar">+</button>
+        <button class="btn btn-xs icon-btn-xs" id="btnSplitBar" title="Slice Region Anywhere at Playhead (Ctrl+B)" aria-label="Slice Region at Playhead">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><line x1="20" y1="4" x2="8.12" y2="15.88"></line><line x1="14.47" y1="14.48" x2="20" y2="20"></line><line x1="8.12" y1="8.12" x2="12" y2="12"></line></svg>
+        </button>
+      </div>
+
+      <div class="bar-group">
+        <span id="regionKeyBadge" style="color:#fdba74; font-size:10.5px; font-weight:800; padding:0 3px;" title="Active Region at Playhead">Key</span>
+        <select id="songKeySelect" title="Region Key & Scale (Applies to Region at Playhead)">
+          <option value="C_maj" selected>C Major</option>
+          <option value="G_maj">G Major</option>
+          <option value="D_maj">D Major</option>
+          <option value="A_maj">A Major</option>
+          <option value="E_maj">E Major</option>
+          <option value="B_maj">B Major</option>
+          <option value="Fs_maj">F# Major</option>
+          <option value="F_maj">F Major</option>
+          <option value="Bb_maj">Bb Major</option>
+          <option value="Eb_maj">Eb Major</option>
+          <option value="Ab_maj">Ab Major</option>
+          <option value="Db_maj">Db Major</option>
+          <option value="A_min">A Minor</option>
+          <option value="E_min">E Minor</option>
+          <option value="B_min">B Minor</option>
+          <option value="Fs_min">F# Minor</option>
+          <option value="Cs_min">C# Minor</option>
+          <option value="D_min">D Minor</option>
+          <option value="G_min">G Minor</option>
+          <option value="C_min">C Minor</option>
+          <option value="F_min">F Minor</option>
+          <option value="Bb_min">Bb Minor</option>
+        </select>
+        <button class="btn btn-xs" id="btnTransposeToKey" title="Transpose Notes in Active Region to New Key">Transpose ↕</button>
+      </div>
+
+      <div class="bar-group">
+        <button class="btn icon-btn" id="btnRewind" title="Rewind 1 Bar (R) • Shift+Click: Start" aria-label="Rewind">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5" stroke-width="2.4" stroke-linecap="round"></line></svg>
+        </button>
+        <button class="btn btn-play icon-btn" id="btnPlayPause" title="Play / Pause (Space)" aria-label="Play or Pause">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+        </button>
+        <button class="btn icon-btn" id="btnStop" title="Stop & Rewind (Enter)" aria-label="Stop">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"></rect></svg>
+        </button>
+        <button class="btn icon-btn btn-active-orange" id="btnLoop" title="Toggle Loop (L)" aria-label="Toggle Loop">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+        </button>
+<button id="posReadout" class="pos-readout mono" title="Go to time in milliseconds">00:00.000</button>
+      </div>
+<button id="liveChord" title="Chord at playhead · Open harmony analysis">—</button><button id="rangePill" title="Vocal range report">Range</button>
+
+      <div class="view-tabs" role="tablist">
+        <button class="view-tab active" data-view="roll" title="Tile Editor (F7)">Tiles</button>
+        <button class="view-tab" data-view="split" title="Tiles + Live Sheet Music (F8)">Tiles + Sheet</button>
+        <button class="view-tab" data-view="sheet" title="Full Choral Sheet Music (F9)">Sheet Music</button>
+      </div>
+
+      <div class="spacer"></div>
+
+<div style="display:none">
+        <button class="btn icon-btn" id="btnOpenChooser" title="New Project / Template Chooser" aria-label="New Project">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+        </button>
+        <button class="btn icon-btn" id="btnOpenImport" title="Import Sheet Music (MusicXML, MIDI, ABC)" aria-label="Import Sheet Music">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        </button>
+        <button class="btn btn-primary icon-btn" id="btnOpenExport" title="Export WAV / Project / Offline App" aria-label="Export or Save Offline App">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+        </button>
+        <button class="btn icon-btn" id="btnOpenKeys" title="Keyboard Shortcuts (?)" aria-label="Keyboard Shortcuts">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect><line x1="6" y1="8" x2="6.01" y2="8"></line><line x1="10" y1="8" x2="10.01" y2="8"></line><line x1="14" y1="8" x2="14.01" y2="8"></line><line x1="18" y1="8" x2="18.01" y2="8"></line><line x1="8" y1="12" x2="8.01" y2="12"></line><line x1="12" y1="12" x2="12.01" y2="12"></line><line x1="16" y1="12" x2="16.01" y2="12"></line><line x1="7" y1="16" x2="17" y2="16"></line></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="main-side-layout" id="mainSideLayout">
+      <aside class="side-channels-panel density-medium" id="sideChannelsPanel">
+        <div class="side-ch-header">
+          <span class="side-ch-title">Channels</span>
+          <div style="display:flex; gap:3px;">
+            <button class="btn btn-xs" id="btnAddVoice" title="Add Custom Voice Track">+ Voice</button>
+            <button class="btn btn-xs" id="btnToggleSideCh" title="Expand / Collapse Channels (Tab)">«</button>
+          </div>
+        </div>
+
+        <div class="side-channel-list" id="sideChannelList"></div>
+      </aside>
+
+      <div class="vertical-resizer" id="vertResizer" title="Drag to adjust Channels panel width"></div>
+
+      <main class="right-stage" id="rightStage">
+        <section class="stage-pane visible" id="paneRoll" style="flex:1;">
+          <div class="roll-toolbar">
+            <span id="activeVoiceBadge" class="active-voice-pill" style="color:#f43f5e;">SOP</span>
+
+            <div class="bar-group">
+              <button class="btn btn-xs icon-btn-xs tool-btn active" data-tool="draw" title="Draw & Drag-Length Tool (B)" aria-label="Draw Tool">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg>
+              </button>
+              <button class="btn btn-xs icon-btn-xs tool-btn" data-tool="select" title="Select / Marquee Tool (V)" aria-label="Select Tool">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="4 3"></rect></svg>
+              </button>
+              <button class="btn btn-xs icon-btn-xs tool-btn" data-tool="erase" title="Erase Tool (E)" aria-label="Erase Tool">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20H7L3 16c-.8-.8-.8-2 0-2.8L13.4 2.8c.8-.8 2-.8 2.8 0l5 5c.8.8.8 2 0 2.8L12 20"></path><path d="M6 11l7 7"></path></svg>
+              </button>
+              <button class="btn btn-xs icon-btn-xs tool-btn" data-tool="pan" title="Pan / Hand Tool (H)" aria-label="Pan Tool">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"></path><path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"></path><path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"></path><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path></svg>
+              </button>
+            </div>
+
+            <div class="bar-group">
+              <span style="color:var(--text-muted); font-size:10.5px; font-weight:700;">Grid</span>
+<select id="snapSelect" title="Align to the nearest grid line or visible note edge within 10 ms. Alt bypasses alignment.">
+                <option value="1">1/32</option>
+                <option value="2">1/16</option>
+                <option value="4" selected>1/8</option>
+                <option value="8">1/4</option>
+                <option value="16">1/2</option>
+                <option value="32">1/1</option>
+<option value="0">Free</option>
+</select><span id="magnetLabel" style="font-size:10px;color:#fdba74;white-space:nowrap" title="Automatic alignment distance">±10 ms</span>
+            </div>
+
+            <div class="bar-group">
+              <button class="btn btn-xs" id="btnDurDec" title="Shorten Selected / Default Length by 1/32 ([)">Len −</button>
+              <button class="btn btn-xs" id="btnDurInc" title="Lengthen Selected / Default Length by 1/32 (])">Len +</button>
+              <button class="btn btn-xs" id="btnOctDown" title="Transpose -1 Octave (Shift+Down)">-8va</button>
+              <button class="btn btn-xs" id="btnSemiDown" title="Transpose -1 Semitone (Down)">-1</button>
+              <button class="btn btn-xs" id="btnSemiUp" title="Transpose +1 Semitone (Up)">+1</button>
+              <button class="btn btn-xs" id="btnOctUp" title="Transpose +1 Octave (Shift+Up)">+8va</button>
+            </div>
+
+            <div class="bar-group">
+              <button class="btn btn-xs icon-btn-xs btn-active-indigo" id="btnGhost" title="Toggle Ghost Notes from Other Voices (G)" aria-label="Toggle Ghost Notes">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 10h.01"></path><path d="M15 10h.01"></path><path d="M12 2a8 8 0 0 0-8 8v12l3-3 2.5 2.5L12 19l2.5 2.5L17 19l3 3V10a8 8 0 0 0-8-8z"></path></svg>
+              </button>
+              <button class="btn btn-xs icon-btn-xs" id="btnUndo" title="Undo (Ctrl+Z)" aria-label="Undo">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"></path><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path></svg>
+              </button>
+              <button class="btn btn-xs icon-btn-xs" id="btnRedo" title="Redo (Ctrl+Y)" aria-label="Redo">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7v6h-6"></path><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"></path></svg>
+              </button>
+              <button class="btn btn-xs" id="btnSelectAll" title="Select All Notes in Voice (Ctrl+A)">All</button>
+<button class="btn btn-xs" id="selectionBadge" title="Select one note to edit its start and length in milliseconds">0 sel</button>
+            </div>
+
+            <div class="bar-group">
+              <button class="btn btn-xs" id="btnZoomXOut" title="Zoom Out Horizontally (-)">X−</button>
+              <span id="zoomXLabel" class="mono" style="font-size:10px; color:var(--text-muted);">100%</span>
+              <button class="btn btn-xs" id="btnZoomXIn" title="Zoom In Horizontally (+)">X+</button>
+              <button class="btn btn-xs" id="btnZoomYOut" title="Zoom Out Vertically (Shift+-)">Y−</button>
+              <span id="zoomYLabel" class="mono" style="font-size:10px; color:var(--text-muted);">100%</span>
+              <button class="btn btn-xs" id="btnZoomYIn" title="Zoom In Vertically (Shift++)">Y+</button>
+              <button class="btn btn-xs" id="btnZoomFit" title="Fit Song Width">Fit</button>
+            </div>
+          </div>
+
+          <div class="roll-scroll-area" id="rollScrollArea">
+            <div class="roll-stage" id="rollStage">
+<div id="rulerMarker"><i id="rulerNeedle"></i></div><div id="rollLine"></div>
+              <div class="sticky-corner">88 KEYS</div>
+              <canvas id="rulerCanvas" class="sticky-ruler"></canvas>
+              <div class="roll-body-row">
+                <canvas id="keysCanvas" class="sticky-piano-keys"></canvas>
+                <canvas id="gridCanvas"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="roll-status-bar">
+<span id="statusLeft">Drag the green line freely · Click the clock to seek · Alt + ← / → 1 ms</span>
+            <span id="statusRight" class="mono">32nd Grid • 4 Bars (4/4)</span>
+          </div>
+        </section>
+
+        <div class="horizontal-resizer" id="horizResizer" title="Drag to resize Tiles vs Sheet Music"></div>
+
+        <section class="stage-pane" id="paneSheet" style="flex:1;">
+          <div class="sheet-toolbar">
+<div class="score-tabs" role="group" aria-label="Sheet music">
+<button id="showFull" aria-pressed="true">Full score</button>
+<button id="showVocals" aria-pressed="false">Vocals</button>
+  <button id="showInstruments" aria-pressed="false">Instruments</button>
+</div>
+<select id="sheetVoiceFilter" aria-label="Show parts on this sheet"><option value="ALL">All vocals</option>
+
+
+            </select>
+            <select id="arrangementTypeSelect" title="Score Arrangement Subtitle">
+              <option value="">Arrangement Label: None</option>
+              <option value="SATB Acapella Arrangement">SATB Acapella Arrangement</option>
+              <option value="TLBB Barbershop Quartet">TLBB Barbershop Quartet</option>
+              <option value="Vocal Acapella Arrangement">Vocal Acapella Arrangement</option>
+              <option value="Choral Arrangement">Choral Arrangement</option>
+              <option value="Duet / Trio Arrangement">Duet / Trio Arrangement</option>
+              <option value="Solo Vocal Arrangement">Solo Vocal Arrangement</option>
+</select>
+<button class="btn btn-xs" id="addInstrument" hidden>+ Instrument</button>
+            <button class="btn btn-xs" id="btnSheetZoomOut">Score −</button>
+            <span id="sheetZoomLabel" class="mono" style="font-size:10px; color:var(--text-muted);">100%</span>
+            <button class="btn btn-xs" id="btnSheetZoomIn">Score +</button>
+            <div class="spacer"></div>
+<button class="btn btn-xs" id="btnExportXmlScore" title="Export this sheet as MusicXML">MusicXML</button>
+<button class="btn btn-xs" id="btnExportAbcScore" title="Export this sheet as ABC">ABC</button>
+<button class="btn btn-xs btn-primary" id="btnPrintScore">Print / PDF</button>
+
+
+          </div>
+
+          <div class="sheet-scroll-wrap" id="sheetScrollWrap">
+            <div class="sheet-paper" id="sheetPaper">
+              <div class="sheet-paper-header">
+                <div class="sheet-paper-title" id="sheetTitleDisplay">Untitled Arrangement</div>
+                <div class="sheet-paper-meta" id="sheetMetaDisplay">Key of C Major • ♩ = 104 BPM • 4/4 Time</div>
+                <div class="sheet-legend" id="sheetLegend"></div>
+<div id="emptyScore" hidden></div>
+              </div>
+              <div id="sheetSvgContainer"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="importModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="modal-title">Import Sheet Music (Offline)</span>
+        <button class="btn btn-xs" data-close-modal="importModal">✕</button>
+      </div>
+      <div class="modal-section">
+        <span class="modal-section-title">1. Import File (.musicxml, .xml, .mid, .midi, .abc)</span>
+        <input type="file" id="sheetFileInput" accept=".musicxml,.xml,.mid,.midi,.abc,.txt" />
+      </div>
+      <div class="modal-section">
+        <span class="modal-section-title">2. Or Paste ABC Notation</span>
+        <textarea id="abcPasteArea" class="abc-box">X:1
+T:Quartet Chorale Sample
+M:4/4
+L:1/8
+K:C
+V:1 name="Tenor"
+G4 A4 | B4 c4 | d4 c2 B2 | c8 |
+V:2 name="Lead"
+E4 F4 | G4 G4 | G4 F4 | E8 |
+V:3 name="Baritone"
+C4 C4 | D4 E4 | B,4 D4 | C8 |
+V:4 name="Bass"
+C,4 F,4 | G,4 E,4 | G,4 G,,4 | C,8 |</textarea>
+        <div class="modal-row">
+          <button class="btn btn-primary" id="btnParseAbc">Import ABC Score</button>
+          <button class="btn" id="btnLoadSampleAbc">Reset Sample ABC</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="exportModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="modal-title">Export Audio, Score &amp; Offline App</span>
+        <button class="btn btn-xs" data-close-modal="exportModal">✕</button>
+      </div>
+      <div class="modal-section">
+        <span class="modal-section-title">Offline Audio Mixdown</span>
+        <div class="modal-row">
+          <button class="btn btn-primary" id="btnExportWav">Render &amp; Download .WAV Audio</button>
+        </div>
+      </div>
+      <div class="modal-section">
+        <span class="modal-section-title">Project &amp; Sheet Music Files</span>
+        <div class="modal-row">
+          <button class="btn" id="btnSaveJson">Save Project (.json)</button>
+          <button class="btn" id="btnLoadJsonTrigger">Load Project (.json)</button>
+          <input type="file" id="jsonFileInput" accept=".json" style="display:none;" />
+          <button class="btn" id="btnExportXmlModal">Export .musicxml</button>
+          <button class="btn" id="btnExportAbcModal">Export .abc</button>
+<button class="btn" id="exportMidi">Export MIDI</button><button class="btn" id="exportPrint">Print / PDF</button>
+        </div>
+      </div>
+      <div class="modal-section">
+        <span class="modal-section-title">Standalone Offline App (PC / Android / iOS)</span>
+        <p style="margin:0; font-size:11px; color:var(--text-muted);">
+          Download this self-contained HTML file to run Symphonix completely offline on Windows, macOS, Linux, Android, or iOS.
+        </p>
+        <div class="modal-row">
+          <button class="btn btn-primary" id="btnDownloadApp">Offline version</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="keysModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="modal-title">PC Keyboard &amp; Touchpad Shortcuts</span>
+        <button class="btn btn-xs" data-close-modal="keysModal">✕</button>
+      </div>
+      <div class="shortcut-grid">
+        <div class="shortcut-item"><span>Play / Pause</span><span class="kbd">Space</span></div>
+        <div class="shortcut-item"><span>Rewind 1 Bar / Start</span><span class="kbd">R / Enter</span></div>
+        <div class="shortcut-item"><span>Slice Anywhere at Playhead</span><span class="kbd">Ctrl + B</span></div>
+<div class="shortcut-item"><span>Seek by one millisecond</span><span class="kbd">Alt + ← / →</span></div>
+        <div class="shortcut-item"><span>Draw / Select / Erase / Pan</span><span class="kbd">B / V / E / H</span></div>
+        <div class="shortcut-item"><span>Fine 1/64 Draw &amp; Resize</span><span class="kbd">Hold Alt</span></div>
+        <div class="shortcut-item"><span>Shorten / Lengthen 1/32</span><span class="kbd">[ / ]</span></div>
+        <div class="shortcut-item"><span>Undo / Redo</span><span class="kbd">Ctrl + Z / Y</span></div>
+        <div class="shortcut-item"><span>Copy / Cut / Paste</span><span class="kbd">Ctrl + C / X / V</span></div>
+        <div class="shortcut-item"><span>Duplicate / Select All</span><span class="kbd">Ctrl + D / A</span></div>
+        <div class="shortcut-item"><span>Pitch ±1 st / ±1 oct</span><span class="kbd">↑↓ / Shift+↑↓</span></div>
+<div class="shortcut-item"><span>Pan with no tile selected · Shift for faster movement</span><span class="kbd">← ↑ ↓ →</span></div>
+<div class="shortcut-item"><span>Move selected tiles by 1 ms</span><span class="kbd">← / →</span></div>
+<div class="shortcut-item"><span>Move by a 32nd note</span><span class="kbd">Shift + ← / →</span></div>
+<div class="shortcut-item"><span>Ignore 10 ms alignment</span><span class="kbd">Alt + drag</span></div>
+        <div class="shortcut-item"><span>Ghost / Loop / Mute / Solo</span><span class="kbd">G / L / M / S</span></div>
+        <div class="shortcut-item"><span>Expand / Collapse Channels</span><span class="kbd">Tab</span></div>
+        <div class="shortcut-item"><span>Tiles / Split / Sheet View</span><span class="kbd">F7 / F8 / F9</span></div>
+        <div class="shortcut-item"><span>2D Pan Viewport</span><span class="kbd">2-Finger Scroll</span></div>
+        <div class="shortcut-item"><span>Zoom X / Zoom Y</span><span class="kbd">Ctrl / Alt + Wheel</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+<!-- SCRIPT -->
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "identifier": "studio",
+  "description": "Local editor only. Export paths are granted by native save dialogs.",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:default",
+    "dialog:default",
+    "fs:allow-write-file",
+    "opener:default",
+    "sql:default",
+    "sql:allow-execute",
+    "updater:default",
+    "process:allow-restart"
+  ]
+}

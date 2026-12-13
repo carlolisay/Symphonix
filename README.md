@@ -1,43 +1,57 @@
-# Symphonix
+# Symphonix Studio
 
-Symphonix is a self-contained, offline vocal arranger, 88-key (`A0-C8`) 32nd-note piano roll composer, and live choral sheet music studio designed for SATB choir, TLBB quartet, and custom vocal arrangements across desktop and mobile browsers.
+An offline-first arranger for SATB, quartet, and instrumental music. The full score places vocals above the accompanying instruments. All parts share the same time axis. Audio playback and editing work locally.
 
----
+## First run
 
-## Overview
+Open **preview/Symphonix-Studio.html** in a current version of Edge or Chrome. No server, Java installation, account or npm download is required for this preview. Use **File → Open** to import an existing Symphonix JSON project. Use **Save .symph** or Ctrl+S to keep a portable copy. Browser storage belongs to the browser profile and file path. Before moving from an older edition, save a JSON copy from that edition.
 
-Symphonix runs directly from `symphonix_studio_app.html` with no external runtime dependencies or build step required. Projects, voice configurations, region keys, and edits persist locally in browser storage, with full support for offline audio rendering and sheet music file exchange.
+The version in this package is 1.0.0. The Windows portable edition is supplied separately. A desktop or mobile release must be built for each platform.
 
----
+## Put the repository on GitHub
 
-## Core Capabilities
+Create an empty repository in your GitHub account. Extract the source ZIP and open a terminal **in the folder containing package.json**. Substitute your own GitHub URL. Include the hidden .github directory.
 
-- **Project Templates**: Start a clean session with **SATB** (`SOP`, `ALT`, `TEN`, `BAS`, `BBX`), **TLBB Quartet** (`TEN`, `LEAD`, `BARI`, `BASS`, `PNO`), or an **Empty Project** (`Voice 1` plus custom tracks), with optional session resume.
-- **88-Key 32nd-Note Piano Roll**:
-  - Click and drag horizontally to draw note tiles to any exact `1/32`-step length (hold `Alt` for `1/64` sub-steps), or drag left and right tile edges to adjust duration.
-  - Supports 2D trackpad and mouse wheel scrolling with sticky pitch keys and bar ruler, cursor-anchored `Ctrl/Cmd + Wheel` and `Alt + Wheel` zooming, two-finger pinch zoom on touchscreens, ghost notes from other voices, and marquee multi-selection.
-- **Region Slicing, Key Selection, and Draggable Playhead**:
-  - **Slice (`Ctrl/Cmd + B`)** splits a region at any bar or mid-bar playhead position (and divides sustained notes crossing the split point), allowing each region to use an independent key and transpose region notes with **Transpose**.
-  - Drag the playhead directly across the grid or ruler to scrub positions, alongside **Rewind (`R`)**, **Play/Pause (`Space`)**, **Stop (`Enter`)**, and **Loop (`L`)**.
-- **Adjustable Channels Panel**:
-  - Drag the vertical divider (or press `Tab`) to resize the sidebar across compact, medium, and full layouts.
-  - Inline voice renaming (double-click or select the edit control), mute and solo toggles, volume controls, and synthesized vocal formants (`Ooh`, `Aah`, `Mmm`, `Doo`), grand piano, acoustic/electric guitar, and vocal beatbox.
-- **Live Choral Sheet Music**:
-  - Grand staff notation (treble and bass clefs) with key signatures, mid-piece/mid-bar key changes, ledger lines across the 88-key range, dotted note indicators, click-to-edit syllables/lyrics, synchronized playhead, and print/PDF output.
-- **Import and Export**:
-  - **Import**: `.musicxml`, `.xml`, `.mid`, `.midi`, and `.abc` notation files.
-  - **Export**: Offline rendered `.wav` audio mixdown, `.musicxml`, `.abc`, `.json` project files, and a standalone `.html` copy of the studio.
+```sh
+git init -b main
+git add .
+git status
+git commit -m "Import Symphonix Studio 1.0.0"
+git remote add origin https://github.com/YOUR-ACCOUNT/YOUR-REPOSITORY.git
+git push -u origin main
+```
 
----
+If you already have a repository with files, clone it first, copy these files into a new branch, review differences, then commit and push that branch. Do not force-push. The browser upload interface may omit dot folders. Check that **.github/workflows/build.yml** appears on GitHub.
 
-## Keyboard Shortcuts
+A main branch push runs checks and requests platform builds. In Actions, open the run to find the artifacts. Review the native build logs before creating a release. Enable Actions if it is disabled. GitHub-hosted Windows and macOS builds use runner minutes.
 
-| Action | Shortcut | Action | Shortcut |
-| :--- | :--- | :--- | :--- |
-| Play / Pause | `Space` | Rewind 1 Bar / Start | `R` / `Enter` |
-| Slice at Playhead | `Ctrl/Cmd + B` | Undo / Redo | `Ctrl/Cmd + Z` / `Y` |
-| Copy / Cut / Paste | `Ctrl/Cmd + C / X / V` | Duplicate / Select All | `Ctrl/Cmd + D / A` |
-| Lengthen / Shorten (`1/32`) | `]` / `[` | Fine `1/64` Draw & Resize | `Hold Alt` |
-| Pitch `+/-1` Semitone / Octave | `Up/Down` / `Shift + Up/Down` | Nudge Timing (`1/32`) | `Left` / `Right` |
-| Draw / Select / Erase / Pan | `B` / `V` / `E` / `H` | Ghost / Loop / Mute / Solo | `G` / `L` / `M` / `S` |
-| Toggle Channels Panel | `Tab` | Tiles / Split / Sheet View | `F7` / `F8` / `F9` |
+**Read [the release guide](docs/RELEASE.md) before the first public build.** Choose a permanent application ID and configure signing first. Release builds read the repository name from GitHub Actions. For local browser copies use File → Preferences to set a public owner/repo. For custom local builds edit studio.json. Never include a GitHub access token in client code.
+
+## Develop
+
+Use Node 24 LTS with npm. The development source is in src/, native/, src-tauri/, scripts/ and windows/. The preview is a generated snapshot, so edit the source files.
+
+| Command | What it does |
+| --- | --- |
+| node scripts/build.mjs | Build dist/ with both a self-contained HTML file and PWA assets. No npm packages required. |
+| node scripts/test.mjs | Run the browser suite on Windows with Edge. On other systems install npm packages and Chromium first. |
+| node scripts/check.mjs | Check project configuration, native TypeScript syntax and icons after building. |
+| npm install | Resolve native dependencies and test tooling. Keep the generated package-lock.json after review. |
+| npx playwright install --with-deps chromium | Install Chromium for the non-Windows browser test path. |
+| npm run desktop | Build Windows EXE and MSI with Tauri, Rust stable, MSVC C++ tools, WebView2 and the Windows SDK. |
+| npm run android | Build the shared editor, generate or sync the Android Studio project and add native integrations. |
+| npm run ios | On macOS with Xcode and CocoaPods, generate or sync the iOS workspace. |
+| ./windows/build.ps1 | From Windows PowerShell with a full JDK 26 and Node 24, create a portable app image with a bundled runtime. |
+
+Android and iOS project shells come from the installed Capacitor CLI. They are generated folders, excluded from Git. Keep customizations in native/ and scripts/mobile.mjs. Use a fresh checkout when changing the application ID. For Android set JAVA_HOME to JDK 21 for the Gradle build even if the portable PC build uses JDK 26.
+
+## Using Studio
+
+- **File** opens, saves and backs up projects. Projects contains the local recovery history.
+- **Library** creates arrangement templates, backup files and portable libraries of loaded vocal samples.
+- **Arrange** adds singers, guitars or piano. Full score, Vocals and Instruments are available from the sheet toolbar.
+- **Playback** offers a metronome, count-in, recorded voice input and WAV rendering. The default instruments use local synthesis. No commercial sound library is bundled.
+- **Preferences** controls 10 ms alignment, grid, playback follow, backup interval, retention, audio hints, navigation language and update checks. Exact sound latency and buffer size are determined by the audio device and WebView. Filipino localization covers navigation, not all dialogs.
+- **Help → Check for updates** works with a public release feed once a repository is set. You can disable automatic checks.
+
+See [architecture](docs/ARCHITECTURE.md), [releases](docs/RELEASE.md) and [validation](docs/VALIDATION.md).

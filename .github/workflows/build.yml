@@ -1,0 +1,163 @@
+name: Build and release Symphonix
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  APP_ID: ${{ vars.APP_ID }}
+  APPLE_STORE_URL: ${{ vars.APPLE_STORE_URL }}
+  PLAY_STORE_URL: ${{ vars.PLAY_STORE_URL }}
+  BUILD_NUMBER: ${{ github.run_number }}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - run: node scripts/check.mjs
+      - run: cd dist && zip -q ../Symphonix-PWA.zip *
+      - uses: actions/upload-artifact@v4
+        with:
+          name: publish-web
+          path: |
+            dist/Symphonix-Studio.html
+            Symphonix-PWA.zip
+  windows:
+    needs: test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: dtolnay/rust-toolchain@stable
+      - run: npm install
+      - name: Build EXE and MSI
+        env:
+          UPDATER_PUBLIC_KEY: ${{ vars.UPDATER_PUBLIC_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ startsWith(github.ref,'refs/tags/v') && secrets.TAURI_SIGNING_PRIVATE_KEY || '' }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ startsWith(github.ref,'refs/tags/v') && secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD || '' }}
+        run: |
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:UPDATER_PUBLIC_KEY -and -not $env:TAURI_SIGNING_PRIVATE_KEY) { throw 'Missing private updater key' }
+          if (-not $env:TAURI_SIGNING_PRIVATE_KEY) { $env:UPDATER_PUBLIC_KEY = '' }
+          npm run desktop
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          node scripts/release.mjs windows
+      - uses: actions/upload-artifact@v4
+        with:
+          name: publish-windows
+          path: release/*
+          if-no-files-found: error
+  android:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@v3
+      - run: npm install && npm run android
+      - name: Build Android
+        env:
+          KEYSTORE_B64: ${{ startsWith(github.ref,'refs/tags/v') && secrets.ANDROID_KEYSTORE_B64 || '' }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          cd android
+          chmod +x gradlew
+          if [ -z "$KEYSTORE_B64" ]; then
+            ./gradlew assembleDebug
+            mkdir ../debug
+            cp app/build/outputs/apk/debug/*.apk ../debug/Symphonix-debug.apk
+          else
+            export ANDROID_KEYSTORE="$RUNNER_TEMP/studio.jks"
+            echo "$KEYSTORE_B64" | base64 -d > "$ANDROID_KEYSTORE"
+            ./gradlew assembleRelease bundleRelease
+            mkdir ../release ../store
+            cp app/build/outputs/apk/release/app-release.apk ../release/Symphonix-Android.apk
+            cp app/build/outputs/bundle/release/*.aab ../store/Symphonix.aab
+          fi
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('debug/*.apk') != ''
+        with:
+          name: android-test-only
+          path: debug/*.apk
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('release/*.apk') != ''
+        with:
+          name: publish-android
+          path: release/*.apk
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('store/*.aab') != ''
+        with:
+          name: play-bundle
+          path: store/*.aab
+  ios:
+    needs: test
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install && npm run ios
+      - name: Build simulator version
+        run: |
+          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build/Xcode CODE_SIGNING_ALLOWED=NO build
+          ditto -c -k --keepParent build/Xcode/Build/Products/Debug-iphonesimulator/App.app Simulator.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios-simulator
+          path: Simulator.zip
+      - name: Sign App Store build
+        if: startsWith(github.ref,'refs/tags/v') && vars.APPLE_TEAM_ID != ''
+        env:
+          TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+          IOS_P12_B64: ${{ secrets.IOS_P12_B64 }}
+          IOS_P12_PASSWORD: ${{ secrets.IOS_P12_PASSWORD }}
+          IOS_PROFILE_B64: ${{ secrets.IOS_PROFILE_B64 }}
+        run: bash native/ios/archive.sh
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('store/*.ipa') != ''
+        with:
+          name: apple-store
+          path: store/*.ipa
+  release:
+    if: startsWith(github.ref,'refs/tags/v')
+    needs: [windows, android, test]
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: publish-*
+          path: release
+          merge-multiple: true
+      - run: node scripts/release.mjs
+      - name: Publish versioned assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          opts=()
+          if [[ "$GITHUB_REF_NAME" == *-beta.* ]]; then opts+=(--prerelease); fi
+          gh release create "$GITHUB_REF_NAME" release/* --verify-tag --generate-notes "${opts[@]}"

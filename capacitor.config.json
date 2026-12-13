@@ -1,0 +1,10 @@
+{
+  "appId": "com.symphonix.studio",
+  "appName": "Symphonix Studio",
+  "webDir": "build/mobile",
+  "plugins": {
+    "CapacitorSQLite": {
+      "iosDatabaseLocation": "Library/CapacitorDatabase"
+    }
+  }
+}

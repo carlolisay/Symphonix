@@ -1,0 +1,32 @@
+html[data-theme=Ocean]{--bg-panel:#0b2535;--bg-app:#031826;--bg-elevated:#143648;--accent:#22d3ee;--border:#205168}
+html[data-theme=Plum]{--bg-panel:#271e38;--bg-app:#171122;--bg-elevated:#382a48;--accent:#e879f9;--border:#503867}
+html:not([data-theme=Midnight]) #ribbon,html:not([data-theme=Midnight]) #commands{background:var(--bg-panel)}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#commands,.tabs,#tabGroup{scrollbar-width:thin}
+#dialogBody input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}
+#dialogBody input:not([type=checkbox]),#dialogBody select{background:#0d1526;color:#e2e8f0;border:1px solid #44516b;border-radius:5px;padding:7px}
+@media(max-width:900px),(max-height:540px){
+ .startup-overlay{overflow:auto;align-items:safe center;padding:10px}
+ .chooser-card{max-height:95dvh;overflow:auto;padding:14px}
+ .sheet-toolbar,.top-bar,.roll-toolbar,.editor-toolbar,.tools-bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+ .sheet-toolbar>*,.roll-toolbar>*,.editor-toolbar>*{flex-shrink:0}
+ .sheet-paper{padding:12px;min-width:620px}
+ #commands button,.view-tab,#tabGroup button,.btn{min-height:31px}
+ .roll-status-bar{overflow:hidden;white-space:nowrap}
+ #statusLeft{overflow:hidden;text-overflow:ellipsis}
+ .modal-card{max-width:94vw;max-height:90dvh;overflow:auto}
+ #studioDialog{max-height:94dvh}
+ #commands{padding-block:3px}
+ .app-shell{height:100%}
+}
+@media(max-width:580px){.template-grid,.chooser-grid,.template-cards{display:grid!important;grid-template-columns:1fr!important}.chooser-footer{gap:7px}#statusRight{display:none}}
+@media(max-height:490px){#commands{padding:0} .top-bar{padding:2px 5px}.roll-status-bar{display:none}}
+@media(max-width:900px),(max-height:540px){
+  .top-bar .bar-group:has(#btnPlayPause){order:-1}
+  #ribbon #commands,.top-bar,.roll-toolbar,.sheet-toolbar{scrollbar-width:thin}
+  #posReadout{min-width:86px}
+  .side-channels-panel.compact .side-header{padding:3px}
+  .chooser-card{max-width:calc(100vw - 20px)}
+  .template-card{min-height:auto;padding:12px}
+  .template-card-desc{margin:3px 0}
+}
