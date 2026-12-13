@@ -1,8 +1,8 @@
 node_modules/
 dist/
 build/
-android/
-ios/
+/android/
+/ios/
 src-tauri/icons/
 src-tauri/target/
 .env*
