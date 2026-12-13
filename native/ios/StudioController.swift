@@ -5,7 +5,9 @@ import UIKit
 public class StudioPrint: CAPPlugin, CAPBridgedPlugin {
     public let identifier = "StudioPrint"
     public let jsName = "StudioPrint"
-    public let pluginMethods = [CAPPluginMethod(name:"print", returnType:CAPPluginReturnPromise)]
+    public let pluginMethods: [CAPPluginMethod] = [
+        CAPPluginMethod(name: "print", returnType: CAPPluginReturnPromise)
+    ].compactMap { $0 }
     @objc public func print(_ call: CAPPluginCall) {
         DispatchQueue.main.async {
             guard let view = self.bridge?.webView else { call.reject("No score"); return }
