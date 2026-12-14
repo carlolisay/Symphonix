@@ -1,6 +1,6 @@
 # Symphonix Studio
 
-[Open the studio](https://carlolisay.github.io/Symphonix/) · [Downloads and updates](https://github.com/carlolisay/Symphonix/releases) · [Build from source](#build)
+[Web app](https://carlolisay.github.io/Symphonix/) · [releases](https://github.com/carlolisay/Symphonix/releases) · [Build from source](#build)
 
 Symphonix Studio is an offline music editor for choirs, quartets and instrumental ensembles. Write each part on a piano roll, hear the voices together, then print a score or share a WAV recording for rehearsal. Your arrangements stay on your device.
 
