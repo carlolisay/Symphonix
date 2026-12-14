@@ -25,7 +25,7 @@ if(platform==='android'){
   for(const name of ['ic_launcher','ic_launcher_round','ic_launcher_foreground']){
     const dir=res+'mipmap-'+d
     fs.mkdirSync(dir,{recursive:true})
-    fs.writeFileSync(dir+'/'+name+'.png',png(name.endsWith('foreground')?size*2:size))
+    fs.writeFileSync(dir+'/'+name+'.png',name.endsWith('foreground')?png(size*2.25,false,0.68):png(size))
   }
  }
 }else{
@@ -39,3 +39,4 @@ if(platform==='android'){
  for(const item of JSON.parse(read(icon+'Contents.json')).images)if(item.filename)fs.writeFileSync(icon+item.filename,png(Math.round(parseFloat(item.size)*parseFloat(item.scale||'1')) ,true))
 }
 cap('sync')
+
