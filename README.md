@@ -14,23 +14,23 @@ Symphonix Studio is an offline music editor for choirs, quartets and instrumenta
 
 ## Install
 
-The [1.0.0 preview](https://github.com/carlolisay/Symphonix/releases/tag/1.0.0-preview.1) uses manual updates. Save a **.symph** copy before switching devices or reinstalling. Open that file using **File → Open** on the new device.
+The [1.0.0 Preview 2](https://github.com/carlolisay/Symphonix/releases/tag/1.0.0-preview.2) uses manual updates. Save a **.symph** copy before switching devices or reinstalling. Open that file using **File → Open** on the new device.
 
 ### Web
 
-[Launch Symphonix Studio](https://carlolisay.github.io/Symphonix/) and let it load once while online. Choose the browser’s install option if available. For a single file you can keep offline, [download the HTML edition](https://github.com/carlolisay/Symphonix/releases/download/1.0.0-preview.1/Symphonix-Studio.html) and open it in Edge or Chrome.
+[Launch Symphonix Studio](https://carlolisay.github.io/Symphonix/) and let it load once while online. Choose the browser’s install option if available. For a single file you can keep offline, [download the HTML edition](https://github.com/carlolisay/Symphonix/releases/download/1.0.0-preview.2/Symphonix-Studio.html) and open it in Edge or Chrome.
 
 ### Desktop
 
-On **Windows x64**, download the [EXE](https://github.com/carlolisay/Symphonix/releases/download/1.0.0-preview.1/Symphonix-Setup.exe) or [MSI](https://github.com/carlolisay/Symphonix/releases/download/1.0.0-preview.1/Symphonix.msi) and run one installer. Both preview installers are unsigned. On **macOS or Linux**, use the [web app](https://carlolisay.github.io/Symphonix/) or the offline HTML edition.
+On **Windows x64**, download the [EXE](https://github.com/carlolisay/Symphonix/releases/download/1.0.0-preview.2/Symphonix-Setup.exe) or [MSI](https://github.com/carlolisay/Symphonix/releases/download/1.0.0-preview.2/Symphonix.msi) and run one installer. Both preview installers are unsigned. On **macOS or Linux**, use the [web app](https://carlolisay.github.io/Symphonix/) or the offline HTML edition.
 
 ### Android
 
-Open the [web app](https://carlolisay.github.io/Symphonix/) in Chrome and choose **Install app** or **Add to Home screen**. To test the native version, download and open the [debug APK](https://github.com/carlolisay/Symphonix/releases/download/1.0.0-preview.1/Symphonix-debug.apk). Back up your projects before replacing the test build.
+Open the [web app](https://carlolisay.github.io/Symphonix/) in Chrome and choose **Install app** or **Add to Home screen**. To test the native version, download and open the [debug APK](https://github.com/carlolisay/Symphonix/releases/download/1.0.0-preview.2/Symphonix-debug.apk). Back up your projects before replacing the test build.
 
 ### iOS
 
-On an iPhone or iPad, open [Symphonix in Safari](https://carlolisay.github.io/Symphonix/) and tap **Share → Add to Home Screen → Add**. The [iOS simulator ZIP](https://github.com/carlolisay/Symphonix/releases/download/1.0.0-preview.1/Symphonix-iOS-Simulator.zip) is for developers using Xcode on a Mac. It cannot be installed on a physical device.
+On an iPhone or iPad, open [Symphonix in Safari](https://carlolisay.github.io/Symphonix/) and tap **Share → Add to Home Screen → Add**. The [iOS simulator ZIP](https://github.com/carlolisay/Symphonix/releases/download/1.0.0-preview.2/Symphonix-iOS-Simulator.zip) is for developers using Xcode on a Mac. It cannot be installed on a physical device.
 
 ## Build
 
@@ -69,3 +69,4 @@ See the [architecture overview](docs/ARCHITECTURE.md), [validation notes](docs/V
 ## License
 
 This repository does not currently include a software license. [Contact the maintainer](https://github.com/carlolisay/Symphonix/issues) about permission to reuse or redistribute the code.
+
