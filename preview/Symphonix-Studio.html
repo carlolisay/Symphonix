@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Symphonix" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23121622'/%3E%3Cpath d='M24 46V16l26-5v30' fill='none' stroke='%23f97316' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='18' cy='46' r='7' fill='%23fdba74'/%3E%3Ccircle cx='44' cy='41' r='7' fill='%23fdba74'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20416%20416%22%3E%3Crect%20width%3D%22416%22%20height%3D%22416%22%20rx%3D%2296%22%20fill%3D%22%23020d36%22%2F%3E%3Cpath%20fill%3D%22%2348f9a0%22%20d%3D%22M309%2C136%20C334%2C106%2C331%2C53%2C273%2C45%20212%2C35%2C111%2C71%2C99%2C136%2090%2C183%2C131%2C204%2C210%2C226%20210%2C248%2C210%2C270%2C210%2C292%20169%2C271%2C110%2C306%2C110%2C343%20110%2C390%2C225%2C381%2C227%2C318%20227%2C289%2C227%2C260%2C227%2C231%20317%2C263%2C325%2C300%2C227%2C345%20287%2C330%2C349%2C292%2C338%2C234%20328%2C181%2C246%2C177%2C166%2C138%20138%2C124%2C145%2C115%2C171%2C105%20222%2C83%2C309%2C82%2C309%2C136%20Z%22%2F%3E%3C%2Fsvg%3E" />
   <title>Symphonix — Acapella &amp; Quartet Arranger</title>
 
 <style>
@@ -1240,18 +1240,23 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 }
 
 </style>
+<style>
+  .brand-pill {background:#020d36;color:#effff8;border-color:#48f9a050;padding:3px 9px 3px 4px;gap:4px}
+  .studio-mark {display:block;width:24px;height:24px;flex:none}
+  .loading-logo-badge {background:none;border:0;animation:none;box-shadow:0 8px 26px #48f9a024}
+  .loading-logo-badge .studio-mark {width:100%;height:100%}
+  @media(max-width:850px){
+    #ribbon #studioBrand {display:flex;font-size:0;gap:0;padding:1px}
+  }
+</style>
 </head>
 <body>
   <div id="loadingScreen" class="startup-overlay">
     <div class="loading-box">
       <div class="loading-logo-badge">
-        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M9 18V5l12-2v13"></path>
-          <circle cx="6" cy="18" r="3"></circle>
-          <circle cx="18" cy="16" r="3"></circle>
-        </svg>
+        <img class="studio-mark" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20416%20416%22%3E%3Crect%20width%3D%22416%22%20height%3D%22416%22%20rx%3D%2296%22%20fill%3D%22%23020d36%22%2F%3E%3Cpath%20fill%3D%22%2348f9a0%22%20d%3D%22M309%2C136%20C334%2C106%2C331%2C53%2C273%2C45%20212%2C35%2C111%2C71%2C99%2C136%2090%2C183%2C131%2C204%2C210%2C226%20210%2C248%2C210%2C270%2C210%2C292%20169%2C271%2C110%2C306%2C110%2C343%20110%2C390%2C225%2C381%2C227%2C318%20227%2C289%2C227%2C260%2C227%2C231%20317%2C263%2C325%2C300%2C227%2C345%20287%2C330%2C349%2C292%2C338%2C234%20328%2C181%2C246%2C177%2C166%2C138%20138%2C124%2C145%2C115%2C171%2C105%20222%2C83%2C309%2C82%2C309%2C136%20Z%22%2F%3E%3C%2Fsvg%3E" alt="">
       </div>
-      <div class="loading-title">Symphonix</div>
+      <div class="loading-title">Symphonix Studio</div>
       <div class="loading-sub">Acapella &amp; Quartet Vocal Arranger Studio</div>
       <div class="loading-bar-track">
         <div id="loadingBarFill" class="loading-bar-fill"></div>
@@ -1268,7 +1273,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
           <div class="chooser-desc">Choose an ensemble template to open a clean 88-key workspace. All voice names can be customized anytime.</div>
         </div>
         <span class="brand-pill">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+          <img class="studio-mark" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20416%20416%22%3E%3Crect%20width%3D%22416%22%20height%3D%22416%22%20rx%3D%2296%22%20fill%3D%22%23020d36%22%2F%3E%3Cpath%20fill%3D%22%2348f9a0%22%20d%3D%22M309%2C136%20C334%2C106%2C331%2C53%2C273%2C45%20212%2C35%2C111%2C71%2C99%2C136%2090%2C183%2C131%2C204%2C210%2C226%20210%2C248%2C210%2C270%2C210%2C292%20169%2C271%2C110%2C306%2C110%2C343%20110%2C390%2C225%2C381%2C227%2C318%20227%2C289%2C227%2C260%2C227%2C231%20317%2C263%2C325%2C300%2C227%2C345%20287%2C330%2C349%2C292%2C338%2C234%20328%2C181%2C246%2C177%2C166%2C138%20138%2C124%2C145%2C115%2C171%2C105%20222%2C83%2C309%2C82%2C309%2C136%20Z%22%2F%3E%3C%2Fsvg%3E" alt="">
           Symphonix
         </span>
       </div>
@@ -1340,8 +1345,8 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 </nav>
   <div class="app-shell">
     <header class="top-bar">
-      <div class="brand-pill" id="studioBrand">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+      <div class="brand-pill" id="studioBrand" aria-label="Symphonix Studio" title="Symphonix Studio">
+        <img class="studio-mark" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20416%20416%22%3E%3Crect%20width%3D%22416%22%20height%3D%22416%22%20rx%3D%2296%22%20fill%3D%22%23020d36%22%2F%3E%3Cpath%20fill%3D%22%2348f9a0%22%20d%3D%22M309%2C136%20C334%2C106%2C331%2C53%2C273%2C45%20212%2C35%2C111%2C71%2C99%2C136%2090%2C183%2C131%2C204%2C210%2C226%20210%2C248%2C210%2C270%2C210%2C292%20169%2C271%2C110%2C306%2C110%2C343%20110%2C390%2C225%2C381%2C227%2C318%20227%2C289%2C227%2C260%2C227%2C231%20317%2C263%2C325%2C300%2C227%2C345%20287%2C330%2C349%2C292%2C338%2C234%20328%2C181%2C246%2C177%2C166%2C138%20138%2C124%2C145%2C115%2C171%2C105%20222%2C83%2C309%2C82%2C309%2C136%20Z%22%2F%3E%3C%2Fsvg%3E" alt="">
         Symphonix
       </div>
 
@@ -1692,7 +1697,7 @@ C,4 F,4 | G,4 E,4 | G,4 G,,4 | C,8 |</textarea>
 ;
 (function () {
 "use strict";
-const BUILD={"repo":"","appId":"com.symphonix.studio","appleURL":"","playURL":"","updaterPublicKey":"","version":"1.0.0","target":"web","updater":false};
+const BUILD={"repo":"carlolisay/Symphonix","appId":"com.symphonix.studio","appleURL":"","playURL":"","updaterPublicKey":"","version":"1.0.0","target":"web","updater":false};
 // src/core/state.js
 const originalApp='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
       const STORAGE_KEY = 'symphonix_studio_v1';
@@ -5895,3 +5900,4 @@ runStartupSequence();startUpdates();window.dispatchEvent(new Event("studio-ready
   </script>
 </body>
 </html>
+
