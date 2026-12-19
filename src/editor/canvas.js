@@ -36,7 +36,7 @@
         drawAllCanvases();
       }
 
-      function drawAllCanvases() {
+      function drawAllCanvases() {paintLoop();syncLength();
         drawRulerCanvas();
         drawKeysCanvas();
         drawGridCanvas();

@@ -338,7 +338,7 @@ const lane=n.start+'/'+isTreble;
         svgParts.push(`</svg>`);
 sheetBars.forEach((b,i)=>{const next=sheetBars[i+1];b.to=next?.system===b.system?next.x:b.right});
 
-        container.innerHTML = svgParts.join('');
+        container.innerHTML = svgParts.join('');paintSheetLoop();
         bindSheetSeek(byId('choralScoreSvg'));
 
         container.querySelectorAll('.sheet-note-group').forEach(el => {

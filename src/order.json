@@ -24,5 +24,8 @@
   "formats/package.ts",
   "platform/preferences.ts",
   "platform/update.ts",
+  "editor/rehearsal.js",
+  "formats/staves.js",
+  "formats/pdf.js",
   "core/start.js"
 ]

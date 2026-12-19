@@ -1,0 +1,19 @@
+#loopGripA,#loopLineA{--edge:#38d8f8}
+#loopGripB,#loopLineB{--edge:#fb739a}
+.edgeLine{position:absolute;pointer-events:none;top:36px;bottom:0;width:2px;background:var(--edge);z-index:10}
+.edge{pointer-events:auto;position:absolute;top:12px;touch-action:none;cursor:ew-resize;background:var(--edge);color:#0b1020;font:bold 12px system-ui;border:none;height:23px;width:23px;padding:0;border-radius:0 6px 6px 0;z-index:2}
+#loopGripB{transform:translateX(-100%);border-radius:6px 0 0 6px}
+#loopBand{position:absolute;height:4px;top:32px;background:linear-gradient(90deg,#38d8f8,#fb739a)}
+#loopInfo{color:#7dd3fc;font-variant-numeric:tabular-nums}
+#loopInfo[hidden],.edge[hidden],#pdfReference[hidden]{display:none!important}
+#drawLength{color:#fdba74;max-width:113px}
+#studioDialog:has(#pdfReview){width:min(1120px,96vw);max-height:95dvh}
+.pdfTools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
+.pdfTools input,.pdfTools select,#abForm input{padding:5px;background:#0e1522;color:#eee;border:1px solid #475569;border-radius:5px}
+.pdfTools label{display:flex;align-items:center;gap:5px}
+#pdfPaper{max-height:44dvh;overflow:auto;border-radius:7px;background:#fff}
+#pdfCanvas{display:block;width:100%;min-width:720px;cursor:crosshair}
+#pdfName{overflow-wrap:anywhere}#pdfSummary{color:#7dd3fc}
+#pdfReference{position:fixed;bottom:12px;right:12px;width:min(38vw,490px);min-width:210px;height:46vh;overflow:auto;resize:both;background:#151c2a;border:1px solid #64748b;border-radius:12px;z-index:70}
+#pdfReference img{width:100%}#pdfReference button{position:sticky;top:0}
+@media print{#pdfReference,.edge,.edgeLine,#loopBand,#sheetLoop0,#sheetLoop1{display:none!important}}

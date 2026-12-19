@@ -120,7 +120,7 @@ start:n.start+span,
           saveProjectToStorage();
         } else {
           state.defaultDuration = Math.max(0.5, Math.min(32, (state.defaultDuration || 4) + deltaTicks));
-          showToast('Default draw length: ' + state.defaultDuration + '/32');
+          syncLength();showToast('Default draw length: ' + state.defaultDuration + '/32');
         }
       }
 

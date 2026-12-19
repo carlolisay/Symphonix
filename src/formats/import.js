@@ -109,7 +109,7 @@ pushUndo();state.voices=importedVoices;if(abcKey)state.songKey=abcKey;if(abcBpm>
         const tpb = getTicksPerBar();
         state.bars = Math.max(1, Math.min(64, Math.ceil(maxTick / tpb)));
         state.regions = [{ id: 'reg_1', startTick: 0, endTick: getTotalTicks(), key: state.songKey }];
-        state.notes = importedNotes;
+        state.loopEnabled=false;state.loopA=0;state.loopB=null;state.loopFull=false;state.notes = importedNotes;
         state.selectedIds.clear();
         syncControlsFromState();
         refreshAllViews();
@@ -195,7 +195,7 @@ if(fifth)state.songKey=Object.keys(SONG_KEYS).find(k=>SONG_KEYS[k].fifths===Numb
         const tpb = getTicksPerBar();
         state.bars = Math.max(1, Math.min(64, Math.ceil(maxTick / tpb)));
         state.regions = [{ id: 'reg_1', startTick: 0, endTick: getTotalTicks(), key: state.songKey }];
-        state.notes = importedNotes;
+        state.loopEnabled=false;state.loopA=0;state.loopB=null;state.loopFull=false;state.notes = importedNotes;
         state.selectedIds.clear();
         syncControlsFromState();
         refreshAllViews();
@@ -303,7 +303,7 @@ pushUndo();state.voices=importedVoices;if(midiTempo>=40&&midiTempo<=240)state.bp
         const tpb = getTicksPerBar();
         state.bars = Math.max(1, Math.min(64, Math.ceil(maxTick / tpb)));
         state.regions = [{ id: 'reg_1', startTick: 0, endTick: getTotalTicks(), key: state.songKey }];
-        state.notes = importedNotes;
+        state.loopEnabled=false;state.loopA=0;state.loopB=null;state.loopFull=false;state.notes = importedNotes;
         state.selectedIds.clear();
         syncControlsFromState();
         refreshAllViews();

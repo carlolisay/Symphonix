@@ -4,6 +4,14 @@
 
 Symphonix Studio is an offline music editor for choirs, quartets and instrumental ensembles. Write each part on a piano roll, hear the voices together, then print a score or share a WAV recording for rehearsal. Your arrangements stay on your device.
 
+## Rehearsal and PDF import
+
+- Press **1–7** to set the next drawn tile to a whole, half, quarter, eighth, sixteenth, thirty-second or sixty-fourth note. The adjacent snap menu controls alignment separately.
+- Press **L** to repeat the current bar. Drag **A** and **B** in the ruler or choose **Playback → Loop range** to enter seconds. Turning the loop off hides both markers. Projects retain the range.
+- Choose **File → Import PDF**. Set the number of staves per system, clefs, key and meter. Check the blue circles, add or remove notes, adjust durations and gaps, then choose **Create new score**. Scan all pages for a multi-page score. The current page can also be pinned as a temporary reference.
+
+PDF recognition is experimental. It works best with clear, straight, five-line staves. Check accidental signs, voice assignments and rhythms manually. The detector estimates quarter and half notes and does not interpret lyrics, beams, ties or repeats. Prefer embedded MusicXML when available. The bundled PDF.js reader runs locally.
+
 ## Features
 
 - **Arrange voices and instruments.** Write four-part harmony for soprano, alto, tenor and bass, or set up a quartet with piano or guitar accompaniment.

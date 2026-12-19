@@ -164,6 +164,30 @@ state.title='Backup A';backup();state.title='Backup B';backup()
 ok(JSON.parse(safeGetStorage(archivePrefix+projectId+'.bak2')).title==='Backup A','backup rotation')
 state.title=automatic
 preferences();ok(byId('dialogBody').querySelectorAll('select').length>=7,'preferences');hit('dismiss')
+startEmptyProject('QUARTET','Rehearsal controls')
+document.activeElement?.blur()
+for(let i=1;i<=7;i++){
+  window.dispatchEvent(new KeyboardEvent('keydown',{key:String(i)}))
+  ok(state.defaultDuration===32/2**(i-1),'duration key '+i)
+}
+ok(byId('loopGripA').hidden&&byId('loopLineB').hidden,'loop hidden initially')
+hit('btnLoop')
+ok(!byId('loopGripA').hidden&&!byId('loopLineB').hidden,'loop markers visible')
+changeEdge('A',8);changeEdge('B',16)
+ok(wrapTime(16)===8&&wrapTime(41)===9,'wrap into A–B range')
+const savedLoop=validateScore(snapshot())
+ok(savedLoop.loopEnabled&&savedLoop.loopA===8&&savedLoop.loopB===16,'loop saved')
+hit('btnLoop')
+ok(byId('loopGripA').hidden&&byId('loopLineB').hidden&&wrapTime(21)===21,'loop disabled')
+const staff=document.createElement('canvas')
+staff.width=600;staff.height=150
+const pen=staff.getContext('2d')
+for(let i=0;i<5;i++)pen.fillRect(15,40+i*12,570,1)
+for(let i=0;i<4;i++){
+ pen.beginPath();pen.ellipse(100+i*90,40+i*6,7,5.6,0,0,2*Math.PI);pen.fill()
+}
+const detected=readStaves(pen)
+ok(detected.length===1&&detected[0].heads.length===4,'PDF staff detector')
 await flushVault()
 }catch(e){r.push(e.stack)}
 document.body.innerHTML='';document.body.textContent=JSON.stringify(r);document.body.dataset.finished='yes'

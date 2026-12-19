@@ -132,6 +132,7 @@ const scope=movedCount+' notes';
         on('btnStop', 'click', () => stopPlayback(true));
         on('btnLoop', 'click', () => {
           state.loopEnabled = !state.loopEnabled;
+          if(state.loopEnabled&&state.loopB==null&&state.loopA===0&&!state.loopFull){const a=Math.min(getTotalTicks()-1,Math.floor(state.playheadTick/getTicksPerBar())*getTicksPerBar());state.loopA=a;state.loopB=Math.min(getTotalTicks(),a+getTicksPerBar())}loopChanged();
           updateTransportUI();
         });
 
@@ -299,6 +300,7 @@ on('btnPrintScore','click',printScore);
         });
 
         on('sheetFileInput', 'change', (e) => {
+          if(/\.pdf$/i.test(e.target.files?.[0]?.name)){readPDF(e.target.files[0]);e.target.value='';return}
           const file = e.target.files?.[0];
           if (!file) return;
           const name = file.name.toLowerCase();
@@ -375,6 +377,7 @@ if(byId('studioDialog').open||document.querySelector('.modal-backdrop.open')||!b
             if (e.key === 'Escape') document.activeElement.blur();
             return;
           }
+          if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.shiftKey&&/^[1-7]$/.test(e.key)&&!e.target.isContentEditable){e.preventDefault();chooseLength(+e.key-1);return}
           if(panWithArrows(e))return;
           const ctrl = e.ctrlKey || e.metaKey;
 

@@ -66,7 +66,7 @@ const originalApp='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
         snap: 4,
         defaultDuration: 4,
         ghostEnabled: true,
-        loopEnabled: true,
+        loopEnabled: false, loopA:0, loopB:null,
         isPlaying: false,
         playheadTick: 0,
         viewMode: 'roll',

@@ -1,5 +1,5 @@
       const byId = id => document.getElementById(id);
-      const fields = 'title arrangementType bpm timeSig bars songKey regions ensembleType activeVoiceId voices notes'.split(' ');
+      const fields = 'title arrangementType bpm timeSig bars songKey regions ensembleType activeVoiceId voices notes loopA loopB loopEnabled loopFull'.split(' ');
       const snapshot = () => JSON.stringify(Object.fromEntries(fields.map(k=>[k,state[k]])));
       const archivePrefix=STORAGE_KEY+'.project.';
       let projectId='', lastBackup=0, lastAuto='', storageIssue=false;
@@ -38,13 +38,13 @@
         if(!ids.has(d.activeVoiceId))d.activeVoiceId=d.voices[0].id;
         d.arrangementType=typeof d.arrangementType==='string'?d.arrangementType:'';
         d.ensembleType=d.ensembleType||'SATB';
-        return d;
+        d.loopEnabled=d.loopEnabled===true;d.loopA=Number.isFinite(d.loopA)?d.loopA:0;d.loopB=Number.isFinite(d.loopB)?d.loopB:null;return d;
       }
       function applyScore(d,reset=true){
         stopPlayback(reset);
         fields.forEach(k=>state[k]=d[k]);
         state.selectedIds.clear();state.playheadTick=Math.min(state.playheadTick,getTotalTicks());
-if(reset)resetSheets();
+if(reset){resetSheets();byId("pdfReference").hidden=true}
         if(reset){state.undoStack.length=state.redoStack.length=0;state.clipboard=[]}
         normalizeRegions();syncControlsFromState();refreshAllViews();
       }
@@ -81,7 +81,7 @@ byId('saveStatus').textContent=storageIssue?'Export a copy':'Saving…';
         return ok;
       }
 
-      function startEmptyProject(templateType, customTitle) {
+      function startEmptyProject(templateType, customTitle) {byId("pdfReference").hidden=true;
 
         if(!projectId&&safeGetStorage(STORAGE_KEY)&&!safeGetStorage(STORAGE_KEY+'.id'))writeLocal(archivePrefix+genId(),safeGetStorage(STORAGE_KEY));
         projectId=genId();lastAuto='';lastBackup=0;resetSheets();
@@ -91,7 +91,7 @@ byId('saveStatus').textContent=storageIssue?'Export a copy':'Saving…';
         state.arrangementType = templateType === 'SATB'
           ? 'SATB Acapella Arrangement'
           : (templateType === 'QUARTET' ? 'TLBB Barbershop Quartet' : '');
-        state.bpm = 104;
+        state.loopEnabled=false;state.loopA=0;state.loopB=null;state.loopFull=false;state.bpm = 104;
         state.timeSig = '4/4';
         state.bars = 4;
         state.songKey = 'C_maj';

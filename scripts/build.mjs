@@ -10,7 +10,7 @@ if(!/^[a-z][a-z0-9]*(\.[a-z][a-z0-9]*){2,}$/.test(spec.appId))throw Error('Use l
 export async function build(target='web'){
  const dir=target==='web'?'dist':'build/'+target
  fs.mkdirSync(dir,{recursive:true})
- const css=['base','mobile'].map(p=>read('src/ui/'+p+'.css')).join('\n')
+ const css=['base','mobile','rehearsal'].map(p=>read('src/ui/'+p+'.css')).join('\n')
  const parts=JSON.parse(read('src/order.json')).map(name=>{
   let code=read('src/'+name)
   if(name.endsWith('.ts'))code=stripTypeScriptTypes(code)
@@ -24,7 +24,19 @@ export async function build(target='web'){
  const settings={...spec,target,updater:!!spec.updaterPublicKey}
  const js=bridge+';'+'\n(function () {\n"use strict";\nconst BUILD='+JSON.stringify(settings)+';\n'+parts.join('\n')+'\n    })();'
  new Function(js)
- const html=read('src/index.html').replaceAll('{{STUDIO_LOGO}}',logoURL).replace('<!-- STYLES -->',()=>'<style>\n'+css+'\n</style>').replace('<!-- SCRIPT -->',()=>'<script>\n'+js.replace(/<\/script/gi,'<\\/script')+'\n  </script>')
+ // Keep the web download self-contained. Native WebViews load local modules under their CSP.
+ const pdfFiles={'pdfModule':'pdf.min.mjs','pdfWorker':'pdf.worker.min.mjs'}
+ const vendor='vendor/pdfjs/'
+ let embedded=''
+ if(target==='web'){
+   embedded='<script type="text/plain" id="pdfLicense">'+read(vendor+'LICENSE')+'</script>\n'
+   for(const [id,name] of Object.entries(pdfFiles)){
+     embedded+='<script type="application/octet-stream" id="'+id+'">'+fs.readFileSync(vendor+name).toString('base64')+'</script>\n'
+   }
+ }else{
+   for(const name of [...Object.values(pdfFiles),'LICENSE'])fs.copyFileSync(vendor+name,dir+'/'+name)
+ }
+ const html=read('src/index.html').replaceAll('{{STUDIO_LOGO}}',logoURL).replace('<!-- STYLES -->',()=>'<style>\n'+css+'\n</style>').replace('<!-- SCRIPT -->',()=>embedded+'<script>\n'+js.replace(/<\/script/gi,'<\\/script')+'\n  </script>')
  const out=(path,value)=>fs.writeFileSync(dir+'/'+path,value)
  if(target==='web'){
    out('Symphonix-Studio.html',html)

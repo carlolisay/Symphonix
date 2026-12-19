@@ -23,7 +23,7 @@
   }
 </style>
 </head>
-<body>
+<body><aside id="pdfReference" hidden><button class="btn" id="closeReference">Close reference</button><img alt="Reference score page"></aside>
   <div id="loadingScreen" class="startup-overlay">
     <div class="loading-box">
       <div class="loading-logo-badge">
@@ -103,7 +103,7 @@
         </button>
       </div>
 
-<button class="btn" id="startProjects">Open projects</button><button class="btn" id="startJSON">Load JSON</button>
+<button class="btn" id="startProjects">Open projects</button><button class="btn" id="startJSON">Load JSON</button><button class="btn" id="startPDF">Import PDF</button>
         <span style="font-size:11px; color:var(--text-dim);">Offline Ready • PC, Android &amp; iOS</span>
         <button type="button" class="btn btn-xs" id="btnResumeSaved" style="display:none;">Resume Last Session</button>
       </div>
@@ -184,7 +184,7 @@
         <button class="btn icon-btn" id="btnStop" title="Stop & Rewind (Enter)" aria-label="Stop">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"></rect></svg>
         </button>
-        <button class="btn icon-btn btn-active-orange" id="btnLoop" title="Toggle Loop (L)" aria-label="Toggle Loop">
+        <button class="btn btn-xs" hidden id="loopInfo" title="Edit loop times"></button><button class="btn icon-btn" id="btnLoop" title="Toggle Loop (L)" aria-label="Toggle Loop">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
         </button>
 <button id="posReadout" class="pos-readout mono" title="Go to time in milliseconds">00:00.000</button>
@@ -203,7 +203,7 @@
         <button class="btn icon-btn" id="btnOpenChooser" title="New Project / Template Chooser" aria-label="New Project">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
         </button>
-        <button class="btn icon-btn" id="btnOpenImport" title="Import Sheet Music (MusicXML, MIDI, ABC)" aria-label="Import Sheet Music">
+        <button class="btn icon-btn" id="btnOpenImport" title="Import Sheet Music (PDF, MusicXML, MIDI, ABC)" aria-label="Import Sheet Music">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
         </button>
         <button class="btn btn-primary icon-btn" id="btnOpenExport" title="Export WAV / Project / Offline App" aria-label="Export or Save Offline App">
@@ -252,7 +252,7 @@
 
             <div class="bar-group">
               <span style="color:var(--text-muted); font-size:10.5px; font-weight:700;">Grid</span>
-<select id="snapSelect" title="Align to the nearest grid line or visible note edge within 10 ms. Alt bypasses alignment.">
+<select id="drawLength" title="New tile length · Keys 1–7" aria-label="New tile length"><option disabled value="custom">Custom</option></select><select id="snapSelect" title="Align to the nearest grid line or visible note edge within 10 ms. Alt bypasses alignment.">
                 <option value="1">1/32</option>
                 <option value="2">1/16</option>
                 <option value="4" selected>1/8</option>
@@ -299,7 +299,7 @@
 
           <div class="roll-scroll-area" id="rollScrollArea">
             <div class="roll-stage" id="rollStage">
-<div id="rulerMarker"><i id="rulerNeedle"></i></div><div id="rollLine"></div>
+<div id="rulerMarker"><i id="rulerNeedle"></i><div hidden id="loopBand"></div><button id="loopGripA" class="edge" role="slider" aria-label="Loop start" hidden>A</button><button id="loopGripB" class="edge" role="slider" aria-label="Loop end" hidden>B</button></div><div id="rollLine"></div><div hidden class="edgeLine" id="loopLineA"></div><div hidden class="edgeLine" id="loopLineB"></div>
               <div class="sticky-corner">88 KEYS</div>
               <canvas id="rulerCanvas" class="sticky-ruler"></canvas>
               <div class="roll-body-row">
@@ -372,8 +372,8 @@
         <button class="btn btn-xs" data-close-modal="importModal">✕</button>
       </div>
       <div class="modal-section">
-        <span class="modal-section-title">1. Import File (.musicxml, .xml, .mid, .midi, .abc)</span>
-        <input type="file" id="sheetFileInput" accept=".musicxml,.xml,.mid,.midi,.abc,.txt" />
+        <span class="modal-section-title">1. Import File (.pdf, .musicxml, .xml, .mid, .midi, .abc)</span>
+        <input type="file" id="sheetFileInput" accept=".pdf,.musicxml,.xml,.mid,.midi,.abc,.txt" />
       </div>
       <div class="modal-section">
         <span class="modal-section-title">2. Or Paste ABC Notation</span>
@@ -455,7 +455,7 @@ C,4 F,4 | G,4 E,4 | G,4 G,,4 | C,8 |</textarea>
 <div class="shortcut-item"><span>Move selected tiles by 1 ms</span><span class="kbd">← / →</span></div>
 <div class="shortcut-item"><span>Move by a 32nd note</span><span class="kbd">Shift + ← / →</span></div>
 <div class="shortcut-item"><span>Ignore 10 ms alignment</span><span class="kbd">Alt + drag</span></div>
-        <div class="shortcut-item"><span>Ghost / Loop / Mute / Solo</span><span class="kbd">G / L / M / S</span></div>
+        <div class="shortcut-item"><span>Draw whole, half, quarter, eighth, 16th, 32nd, 64th</span><span class="kbd">1 – 7</span></div><div class="shortcut-item"><span>Ghost / Loop / Mute / Solo</span><span class="kbd">G / L / M / S</span></div>
         <div class="shortcut-item"><span>Expand / Collapse Channels</span><span class="kbd">Tab</span></div>
         <div class="shortcut-item"><span>Tiles / Split / Sheet View</span><span class="kbd">F7 / F8 / F9</span></div>
         <div class="shortcut-item"><span>2D Pan Viewport</span><span class="kbd">2-Finger Scroll</span></div>

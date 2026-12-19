@@ -87,8 +87,8 @@ async function importPackage(file:File){
 }
 function openFile(){
   const f=document.createElement('input');f.type='file'
-  if(BUILD.target!=='mobile')f.accept='.symph,.symphbak,.symphtpl,.symphlib,.json,.zip'
-  f.onchange=async()=>{try{if(f.files[0]){await importPackage(f.files[0]);showToast('Opened file')}}catch(e){alert('Could not open file. '+e.message)}}
+  if(BUILD.target!=='mobile')f.accept='.symph,.symphbak,.symphtpl,.symphlib,.json,.zip,.pdf'
+  f.onchange=async()=>{try{if(f.files[0]){if(/\.pdf$/i.test(f.files[0].name))return readPDF(f.files[0]);await importPackage(f.files[0]);showToast('Opened file')}}catch(e){alert('Could not open file. '+e.message)}}
   f.click()
 }
 async function deliver(filename:string,blob:Blob){

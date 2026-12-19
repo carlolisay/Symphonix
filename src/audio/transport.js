@@ -50,6 +50,7 @@ function timePanel(){
   input.oninput();input.select()
 }
 function resetClock(){
+ if(state.loopEnabled){const [a,b]=loopSpan();if(state.playheadTick<a||state.playheadTick>=b)state.playheadTick=a}
   panUntil=0;
   muteBus();
   originTime=synth.ctx.currentTime;originTick=queuedThrough=state.playheadTick;
@@ -59,14 +60,15 @@ function queueAudio(cursor,chase=false){
   const total=getTotalTicks(),rate=1000/msPerTick();
   if(cursor>queuedThrough+.1*rate){queuedThrough=cursor;chase=true}
   const end=state.loopEnabled?cursor+.085*rate:Math.min(total,cursor+.085*rate);
+  const [a,b]=state.loopEnabled?loopSpan():[0,total],len=b-a;
   while(queuedThrough<end){
-    const base=Math.floor(queuedThrough/total)*total;
-    const until=Math.min(base+total,end);
-    scheduleNotesInRange(queuedThrough-base,until-base,originTime+(queuedThrough-originTick)/rate,chase);
+    const round=Math.floor((queuedThrough-a)/len+1e-10);
+    const from=Math.max(a,queuedThrough-round*len),until=Math.min(end,b+round*len);
+    if(until<=queuedThrough)break;
+    scheduleNotesInRange(from,Math.min(b,until-round*len),originTime+(queuedThrough-originTick)/rate,chase||Math.abs(from-a)<1e-7);
     queuedThrough=until;chase=false
   }
 }
-
       function isVoiceAudible(voice) {
         const anySolo = state.voices.some(v => v.solo);
         if (anySolo) return Boolean(voice.solo);
@@ -144,7 +146,7 @@ function playbackStep(){
   const cursor=originTick+Math.max(0,synth.ctx.currentTime-originTime)*1000/msPerTick(),total=getTotalTicks();
   if(cursor>=total&&!state.loopEnabled){stopPlayback();return}
   const old=getRegionIndexAtTick(state.playheadTick);
-  state.playheadTick=cursor%total;
+  state.playheadTick=wrapTime(cursor);
   queueAudio(cursor);
   if(old!==getRegionIndexAtTick(state.playheadTick))drawKeysCanvas();
   updateTransportUI();if(performance.now()>=panUntil){followRoll();updateSheetPlayhead(true)}else updateSheetPlayhead();
@@ -167,7 +169,7 @@ if((n.start>=fromTick&&n.start<toTick)||(chase&&n.start<fromTick&&n.start+n.dura
             if (!v || !isVoiceAudible(v)) continue;
             const offsetSec = Math.max(0, (n.start - fromTick) * secPerTick);
 if(n.start<fromTick&&v.inst==='beatbox')continue;
-            const duration=Math.min(getTotalTicks(),n.start+n.duration)-Math.max(fromTick,n.start);
+            const duration=Math.min(state.loopEnabled?loopSpan()[1]:getTotalTicks(),n.start+n.duration)-Math.max(fromTick,n.start);
             if(duration>0)synth.triggerNote(ctx,synth.noiseBuffer,v,n.midi,Math.max(ctx.currentTime,now+offsetSec),duration*secPerTick);
           }
         }

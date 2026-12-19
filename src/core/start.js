@@ -6,7 +6,7 @@ applySidePanelWidth(innerWidth<700?74:205);
         syncControlsFromState();
         bindUiEvents();
         setupCanvasEvents();
-setupRibbon();        refreshAllViews();
+setupRibbon();initMarkers();byId("closeReference").onclick=()=>byId("pdfReference").hidden=true;byId("startPDF").onclick=choosePDF;refreshAllViews();
 
         const scrollArea = document.getElementById('rollScrollArea');
         if (scrollArea) {
